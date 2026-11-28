@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>078. Bertaruh pada Tuhan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F0;
+      color: #88381C;
+      border: 1px solid #ECC8B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#078" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Teologi & Eksistensialisme</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 078</div>
+      <h1>Bertaruh pada Tuhan</h1>
+      <div class="en-title">Judul Asli: "Gambling on God" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>742 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Dan berfirmanlah Tuhan kepada sang filsuf, 'Akulah Tuhan, Allahmu, dan meskipun engkau tidak memiliki bukti bahwa Aku adalah sebagaimana yang Kukatakan, biarlah Kuberikan kepadamu sebuah alasan untuk percaya yang akan memikat keadaanmu yang fana ini: sebuah pertaruhan yang didasarkan pada kepentingan diri sendiri.</p><p>'Hanya ada dua kemungkinan: Aku ada atau Aku tidak ada. Jika engkau percaya kepada-Ku dan menuruti perintah-perintah-Ku dan Aku memang ada, engkau akan memperoleh kehidupan kekal. Namun jika Aku tidak ada, engkau tetap menjalani hidup yang fana, dengan sedikit kenyamanan batin dari beriman. Tentu saja, engkau telah menyia-nyiakan sebagian waktu di tempat ibadah dan melewatkan sejumlah kenikmatan duniawi, tetapi hal itu tidak lagi menjadi soal ketika engkau telah mati. Sebaliknya, jika Aku benar-benar ada, kebahagiaan abadi akan menjadi milikmu.</p><p>'Jika engkau tidak percaya kepada-Ku dan Aku tidak ada, engkau menikmati hidup yang bebas dan santai, tetapi engkau tetap akan mati dan tidak akan pernah merasakan ketenangan hidup berkat keyakinan pada yang ilahi. Namun jika Aku benar-benar ada, azab besi membara dan siksaan abadilah yang menantimu.</p><p>'Maka bertaruhlah bahwa Aku tidak ada: kemungkinan terbaikmu adalah hidup fana yang singkat, sedangkan kemungkinan terburukmu adalah kebinasaan kekal. Tetapi bertaruhlah bahwa Aku ada—betapapun kecilnya kemungkinan itu menurutmu—maka kemungkinan terburukmu hanyalah hidup fana yang singkat, sedangkan kemungkinan terbaikmu adalah kehidupan surgawi yang kekal. Engkau pasti gila jika menolak taruhan ini.'</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Pensées karya Blaise Pascal (1660)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Di seantero dunia ada orang-orang yang tidak beribadah secara teratur, tidak mempelajari kitab suci, atau bahkan tidak menaati ajaran agama mereka. Kendati demikian, mereka tidak melepaskan sama sekali keyakinan mereka kepada Tuhan atau para dewa. Sebagai contoh, mereka tetap membaptis anak-anak mereka, menyelenggarakan *bar mitzvah*, atau menggelar upacara pemakaman secara keagamaan. Mereka juga berdoa pada saat-saat genting. Orang-orang semacam ini mungkin tidak berpikir secermat 'Tuhan yang bertaruh' dalam kisah kita, namun prinsip mendasar yang sama melandasi perilaku mereka: lebih baik mempertahankan komitmen minimal kepada Tuhan, sekadar untuk berjaga-jaga. Ini adalah penalaran seorang agen asuransi sekaligus penjudi: tidak membutuhkan banyak waktu dan usaha, tetapi barangkali bisa menyelamatkan jiwa Anda.</p><p>Pertaruhan (*Pascal's Wager*) ini hanya masuk akal jika memang benar-benar hanya ada dua kemungkinan. Namun kenyataannya tidak demikian. Ada begitu banyak sesembahan untuk diimani dan berbagai macam cara untuk mengikutinya. Umat Kristen Evangelikal, misalnya, meyakini bahwa Anda akan masuk neraka jika tidak menerima Yesus Kristus sebagai juru selamat. Jadi, jika Anda menaruh taruhan ilahi Anda pada Islam, Hinduisme, Sikhisme, Jainisme, Buddhisme, Yudaisme, Konfusianisme, atau agama lainnya, Anda tetap kalah jika ternyata Kristuslah raja surga. Tentu saja taruhannya tetap sama: kebinasaan abadi adalah salah satu kemungkinan hasil dari salah memilih. Namun masalahnya kini adalah Anda tidak dapat mengasuransikan diri dari kemungkinan yang sangat kecil ini, karena jika Anda salah memilih agama, Anda tetap akan terkutuk.</p><p>Mungkin Anda berpikir bahwa Tuhan Yang Maha Pengasih tidak akan menghukum orang ke neraka hanya karena salah memilih agama, sehingga agama apa pun boleh saja. Namun Tuhan yang begitu baik dan memaklumi kekhilafan seperti ini tentu juga tidak akan mengutuk kaum ateis ke dalam api abadi. Satu-satunya sosok Tuhan yang patut diasuransikan adalah Tuhan yang fundamentalis, dan polis asuransi semacam itu hanya berlaku untuk satu entitas ilahi yang sangat spesifik.</p><p>Terlebih lagi, aneh rasanya jika Tuhan yang sanggup menembus relung terdalam jiwa kita bersedia menerima keyakinan yang didasarkan pada perhitungan kepentingan pribadi yang begitu dangkal. Seiring waktu, barangkali Anda akan benar-benar percaya secara tulus dan bukan sekadar menjalankan formalitas ritual. Dalam kesalehan beragama, latihan membawa pada kesempurnaan (*practice makes perfect*). Namun Tuhan tetap akan mengenali ketidaktulusan yang melandasi awal mula keyakinan Anda dan menghakimi Anda sesuai hal tersebut.</p><p>Oleh karena itu, taruhan ini perlu dirumuskan secara jauh lebih cermat. Pilihan Anda sesungguhnya adalah antara: mempercayai satu Tuhan tertentu yang pendendam dan gemar menghukum—yang menuntut keyakinan pada satu agama fundamentalis di antara sekian banyak agama pesaing lainnya; atau meyakini bahwa Tuhan itu tidak ada, atau jikapun ada, Dia tidak sedemikian egosentris hingga menuntut Anda menyembah-Nya sebelum memberi Anda kesempatan untuk menebus diri. Dan bahkan jika Anda bertaruh pada Tuhan yang kejam, ada banyak pilihan yang tersedia, dan masing-masing dari mereka akan sangat murka karena Anda telah memilih yang lain. Pada akhirnya, bertaruh seperti ini terbukti hanyalah permainan orang dungu.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Berhadapan dengan pertanyaan eksistensial dalam "Bertaruh pada Tuhan", bagaimana manusia semestinya memaknai keberadaan dan takdirnya?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Makna hidup tidak diberikan sejak lahir, melainkan diciptakan secara otentik melalui kebebasan pilihan kita sendiri.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Hidup memiliki tujuan intrinsik dan rancangan luhur yang telah digariskan oleh tatanan Ilahi semesta.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Dunia pada hakikatnya absurd dan hampa makna, namun manusia dapat menghadapinya dengan penerimaan tabah.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Makna hidup ditemukan dalam dedikasi etis untuk melayani sesama manusia dan merawat kehidupan bersama.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="024-squaring-the-circle.html" class="related-link-card"><span>№ 024</span> <span>Squaring the circle</span></a><a href="045-the-invisible-gardener.html" class="related-link-card"><span>№ 045</span> <span>The invisible gardener</span></a><a href="058-divine-command.html" class="related-link-card"><span>№ 058</span> <span>Divine command</span></a><a href="095-the-problem-of-evil.html" class="related-link-card"><span>№ 095</span> <span>The problem of evil</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="077-the-scapegoat.html" class="nav-arrow-btn">&larr; 077. Kambing Hitam</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="079-a-clockwork-orange.html" class="nav-arrow-btn">079. A Clockwork Orange &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

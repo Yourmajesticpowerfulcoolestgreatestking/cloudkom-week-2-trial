@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>083. The golden rule - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #083</div>
+      <h1>083. The golden rule</h1>
+      
+      <div class="nav-bar">
+  <div><a href="082-the-freeloader.html" class="nav-btn">← 082. The freeloader</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="084-the-pleasure-principle.html" class="nav-btn">084. The pleasure principle →</a></div>
+</div>
+
+      <div class="content">
+        <p>Constance had always tried to observe the golden rule of morality: do as you would be done by, or, as Kant rather inelegantly put it, &#x27;Act only on that maxim through which you can at the same time will that it should become a universal law.&#x27; Now, however, she is sorely tempted by something that would seem to go against that principle. She has the chance to run off with the husband of her best friend, taking their entire family fortune with them. On the face of it, that would not be doing as she would be done by. But, she reasoned, things are more complex than that. When we lock up a criminal, we are not saying we should also be locked up. We are saying that we should be locked up if we were in the same circumstances as the criminal. That proviso is crucial: context is all. So, the question she should be asking herself is this: can she &#x27;will that it should become a universal law&#x27; that people in her circumstances should run off with their best friend&#x27;s husband and fortune? Put like that, the answer seems to be yes. She&#x27;s not saying adultery and asset-stripping are usually good, only that in her specific circumstances they are. So that&#x27;s settled then: she can run away with a clear conscience.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>The Analects of Confucius (5th century BCE)</em>
+</div>
+        <p>; Groundwork for the Metaphysics of Morals by Immanuel Kant (1785) The golden rule of Confucius has emerged in various forms in virtually all the major ethical systems humankind has devised. In its simplicity it seems to offer a moral rule of thumb that we can all follow. The problem Constance&#x27;s situation highlights is not just a sophistical joke at the rule&#x27;s expense. It goes to the heart of what the principle actually means.</p>
+<p>For either one of two extreme interpretations, the principle is either ridiculous or empty. If it means that we should never do to anyone else what we would not have done to ourselves, no matter what the circumstance, then we would never do anything unpleasant, such as punish or restrain. Since we would object to being locked up ourselves, we would not lock up serial murderers. That is a nonsense. That is why Constance is right to see that circumstances have to come into it. But because every circumstance is slightly different, every case is in some sense unique. So anything we did could be justified on the grounds that we would agree to be treated in the same way in exactly the same circumstance. But then the universal aspect of the golden rule vanishes and the rule becomes empty. So, should we look for the middle path? This would have to involve some idea of relevant similarity. We should do as we would be done by in any situation which, though not exactly the same, is similar in the morally relevant ways. So, for example, although all unlawful killings are different, they are all relevantly similar in respect to the key moral issues. Something like this approach has to be taken for the golden rule to work, but what we now have is far from a simple, transparent rule at all. For identifying relevant similarities is not an easy task, and it is not just those looking for excuses for wrongdoing who might claim a crucial relevant difference. Human affairs are extremely complex and if we fail to attend to the particularities of each case, we risk failing to do justice to them. And so we come back to Constance. Her justification looks self-serving. But what if Constance&#x27;s best friend actually turned out to be a lying cheat who had already siphoned off thousands of pounds from her family&#x27;s bank account? What if she were making her husband&#x27;s life hell? Under those circumstances, Constance&#x27;s decision looks more like an act of heroism than selfishness. Constance&#x27;s dilemma reflects a challenge for anyone trying to observe moral principles: how to balance the need to follow general principles with the equally important need to be sensitive to the particularities of each situation.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="018-rationality-demands.html" class="see-also-card"><strong>018.</strong> Rationality demands</a>
+<a href="044-till-death-us-do-part.html" class="see-also-card"><strong>044.</strong> Till death us do part</a>
+<a href="080-hearts-and-heads.html" class="see-also-card"><strong>080.</strong> Hearts and heads</a>
+<a href="091-no-one-gets-hurt.html" class="see-also-card"><strong>091.</strong> No one gets hurt</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="082-the-freeloader.html" class="nav-btn">← 082. The freeloader</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="084-the-pleasure-principle.html" class="nav-btn">084. The pleasure principle →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

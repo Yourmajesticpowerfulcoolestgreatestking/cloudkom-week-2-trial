@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>061. Bulan Mozzarella — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF7F0;
+      color: #945800;
+      border: 1px solid #EAD6B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#061" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Epistemologi & Realitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 061</div>
+      <h1>Bulan Mozzarella</h1>
+      <div class="en-title">Judul Asli: "Mozzarella moon" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>715 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Bulan terbuat dari keju—keju mozarela, lebih tepatnya. Dengan mengatakan hal itu, saya mungkin baru saja menandatangani surat perintah kematian saya sendiri. Anda tahu, mereka tidak ingin kita mengetahuinya. Mereka akan mengklaim bahwa saya gila. Namun seperti kata Kurosawa, 'Di dunia yang gila, hanya orang gila yang waras.'</p><p>'Tetapi manusia pernah berjalan di bulan,' kata Anda. Salah. Itu semua rekayasa, direkam di sebuah studio oleh NASA. Belum pernahkah Anda menonton film *Capricorn One*? Jika bukan karena ancaman para pengacara, film itu pasti sudah diiklankan sebagai film dokumenter.</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>'Tetapi penjelajahan tanpa awak lainnya juga telah dilakukan ke bulan.' Sebagian besar di antaranya juga rekayasa. Beberapa memang nyata, dan itulah misi-misi yang membawa pulang sampel yang membuktikan teori mozarela tersebut. Namun tentu saja, bukti-buktinya telah dibungkam dan disembunyikan.</p><p>'Tetapi orang-orang bisa melihat bulan melalui teleskop.' Benar, dan Anda mau mengatakan kepada saya bahwa dari kejauhan Anda bisa membedakan apakah bulan itu batu keras atau keju lembut?</p><p>'Tetapi jika ini benar, rahasia sebesar ini pasti sudah bocor.' Apakah Anda akan tetap diam, mungkin dengan menerima suap yang sangat besar; atau memilih dibunuh atau dicap sebagai orang gila? Pikirkanlah: bagaimana mungkin Elvis bisa bertahan hidup di atas sana jika bukan karena pasokan keju yang tak ada habisnya?</p><p>Gila, bukan? Namun bagaimana dengan 20 persen warga Amerika yang percaya bahwa pendaratan di bulan tidak pernah terjadi? Apakah mereka semua juga gila? Jika tidak, apa yang membuat keyakinan mereka tetap waras—meskipun keliru—sementara hipotesis bulan mozarela dianggap sebagai omong kosong belaka?</p><p>Teori konspirasi dimungkinkan karena adanya dua keterbatasan dalam pembentukan pengetahuan kita. Yang pertama adalah apa yang bisa disebut sebagai sifat pemahaman yang holistik (*the holistic nature of understanding*): setiap keyakinan tunggal yang kita miliki terhubung bagaikan jaring laba-laba dengan sekian banyak keyakinan lainnya. Sebagai contoh, keyakinan Anda bahwa es krim membuat gemuk terhubung dengan keyakinan Anda mengenai kandungan kalori es krim, hubungan antara konsumsi lemak dan penambahan berat badan, keandalan ilmu gizi, dan seterusnya.</p><p>Yang kedua adalah apa yang secara megah disebut sebagai 'kurang-ditentukannya teori oleh bukti' (*under-determination of theory by evidence*). Dalam bahasa sederhana, hal itu bermakna bahwa fakta-fakta tidak pernah menyediakan bukti yang cukup untuk secara mutlak membuktikan satu teori dan hanya teori itu saja. Selalu ada celah—kemungkinan bahwa suatu teori alternatiflah yang benar. Itulah sebabnya pengadilan hanya menuntut pembuktian 'melampaui keraguan yang beralasan' (*beyond reasonable doubt*). Pembuktian yang melampaui segala keraguan adalah hal yang mustahil.</p><p>Satukan kedua keterbatasan ini, dan ruang akan terbuka lebar bagi teori konspirasi yang paling liar sekalipun. Ada bukti luar biasa banyak bahwa bulan adalah sebongkah batu, tetapi kita tidak dipaksa secara mutlak oleh bukti tersebut untuk mencapai kesimpulan ini. Celah pembuktian berarti bahwa bukti-bukti yang ada dapat dibuat selaras bahkan dengan hipotesis bahwa bulan terbuat dari keju. Yang perlu kita lakukan hanyalah menata ulang semua keyakinan lain yang saling terkait di dalam jaring pemahaman kita agar mereka pun cocok. Karena itulah kita perlu menilai ulang ketajaman teleskop, luasnya jaringan korupsi, dan kebenaran pendaratan di bulan.</p><p>Tentu saja, apa yang akhirnya Anda dapatkan bisa terdengar sangat liar. Namun poin krusialnya adalah: hal itu cocok dengan bukti-bukti yang ada. Inilah yang membuat begitu banyak orang terperangkap dalam pesona teori konspirasi (dan gagasan-gagasan aneh lainnya mengenai hakikat alam semesta). Fakta bahwa 'semuanya terasa cocok' dipandang sebagai alasan yang memaksa untuk percaya. Padahal ada banyak teori berbeda yang juga cocok, termasuk gagasan bahwa bulan terbuat dari keju.</p><p>Lantas apa yang membuat satu teori lebih baik daripada teori lainnya? Mengapa teori evolusi itu kukuh sedangkan teori bahwa pendaratan di bulan hanyalah rekayasa panggung dianggap absurd? Tidak ada jawaban yang mudah untuk itu, yang barangkali turut menjelaskan mengapa hampir separuh orang Amerika menganggap teori evolusi juga sekadar bualan. Yang bisa kita katakan hanyalah bahwa keselarasan semata dengan bukti belumlah cukup untuk membuat suatu teori meyakinkan secara rasional. Jika Anda percaya hal tersebut, Anda mungkin sebaiknya juga menerima bahwa Elvis saat ini sedang mengorbit di atas kita, hidup bahagia di surga berlumur keju piza.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Menghadapi problem keraguan dan realitas dalam "Bulan Mozzarella", bagaimana cara kita dapat memastikan kebenaran klaim pengetahuan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Melalui analisis nalar kritis, deduksi logis, dan pembuktian prinsip dasar yang aksiomatis (Rasionalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Melalui observasi empiris, data indrawi, dan uji eksperimen langsung yang terukur (Empirisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Kita harus menunda penilaian karena semua persepsi indrawi rentan terhadap ilusi dan bias (Skeptisisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Kebenaran diukur dari kegunaan praktis dan keberhasilan penerapannya dalam kehidupan nyata (Pragmatisme).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="001-the-evil-demon.html" class="related-link-card"><span>№ 001</span> <span>The evil demon</span></a><a href="003-the-indian-and-the-ice.html" class="related-link-card"><span>№ 003</span> <span>The Indian and the ice</span></a><a href="019-bursting-the-soap-bubble.html" class="related-link-card"><span>№ 019</span> <span>Bursting the soap bubble</span></a><a href="098-the-experience-machine.html" class="related-link-card"><span>№ 098</span> <span>The experience machine</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="060-do-as-i-say-not-as-i-do.html" class="nav-arrow-btn">&larr; 060. Lakukan yang Kukatakan, Bukan yang Kulakukan</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="062-i-think-therefore.html" class="nav-arrow-btn">062. Aku Berpikir, Maka? &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

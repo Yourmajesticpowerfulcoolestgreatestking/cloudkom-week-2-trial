@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>005. Babi yang ingin dimakan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#005" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 005</div>
+      <h1>Babi yang ingin dimakan</h1>
+      <div class="en-title">Judul Asli: "The pig that wants to be eaten" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>689 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Setelah empat puluh tahun bervegetarian, Max Berger akhirnya bersiap untuk menikmati jamuan sosis babi, bakon renyah, dan dada ayam panggang. Max selalu merindukan kelezatan daging, namun prinsip-prinsipnya jauh lebih kokoh daripada dorongan kulinernya. Akan tetapi kini ia dapat menyantap daging dengan nurani yang tenang.</p><p>Sosis dan bakon itu berasal dari seekor babi bernama Priscilla yang ia temui minggu lalu. Babi tersebut telah direkayasa secara genetika agar mampu berbicara dan, yang lebih penting lagi, ingin dimakan. Berakhir di atas meja makan manusia adalah ambisi seumur hidup Priscilla dan ia terbangun pada hari penyembelihannya dengan antusiasme yang membuncah. Ia menceritakan semua ini kepada Max tepat sebelum bergegas menuju rumah jagal yang nyaman dan manusiawi. Setelah mendengar kisahnya, Max berpikir bahwa tidak memakannya justru merupakan tindakan yang tidak sopan.</p><p>Adapun ayamnya berasal dari unggas hasil modifikasi genetika yang telah 'dideserebrasi'. Dengan kata lain, unggas tersebut menjalani hidup layaknya tumbuhan, tanpa kesadaran akan diri, lingkungan, rasa sakit, ataupun kenikmatan. Oleh karena itu, membunuhnya tidak lebih biadab daripada mencabut sebatang wortel.</p><p>Namun, saat piring itu diletakkan di hadapannya, Max merasakan secuil rasa mual. Apakah ini hanya reaksi refleks yang disebabkan oleh vegetarianisme seumur hidup? Ataukah ini merupakan tanda fisik dari kegelisahan batin yang beralasan? Menguatkan hatinya, ia pun mengambil pisau dan garpunya...</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> The Restaurant at the End of the Universe karya Douglas Adams (Pan Books, 1980)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Kepedulian terhadap kesejahteraan hewan tidak hanya terbatas pada sebagian kecil populasi yang bervegetarian. Hal ini tidak mengherankan karena, jika pembunuhan semata adalah masalahnya, maka kaum vegetarian tidak akan memukul lalat atau membasmi tikus, yang nyatanya dilakukan dengan senang hati oleh banyak orang di antara mereka—meski tentu saja tidak semua.</p><p>Ada dua alasan utama yang mendasari pandangan bahwa memelihara dan membunuh hewan-hewan tertentu adalah salah. Pertama, persoalan kondisi di mana hewan-hewan tersebut dipelihara. Di sini masalahnya adalah dugaan penderitaan hewan selama hidupnya, alih-alih fakta kematiannya. Kedua adalah tindakan pembunuhan itu sendiri, yang mengakhiri hidup suatu makhluk yang sebenarnya berpeluang memiliki masa depan yang layak.</p><p>Persoalan pertama dapat diselesaikan hanya dengan memastikan bahwa hewan tersebut dipelihara dalam kondisi yang baik. Banyak orang yang peduli pada kesejahteraan hewan tetap menyantap daging seperti unggas dan domba yang dilepasliarkan, yang tidak dipelihara secara intensif di kandang sempit. Kendati demikian, ini masih menyisakan dasar pemikiran kedua dari vegetarianisme: penolakan terhadap tindakan pembunuhan itu sendiri.</p><p>Tetapi bagaimana jika kita dapat menciptakan hewan-hewan yang tidak memiliki kepentingan akan kelangsungan hidup mereka sendiri, semata-mata karena mereka memiliki kesadaran sekecil wortel? Bagaimana mungkin salah merampas keberadaan yang bahkan tidak pernah mereka sadari mereka miliki? Atau bagaimana jika hewan tersebut justru benar-benar ingin dimakan, seperti sosok sapi yang dianggit oleh Douglas Adams dalam *The Restaurant at the End of the Universe*? Tokoh utama dalam novel tersebut, Arthur Dent, bergidik ngeri mendengar gagasan itu dan menggambarkannya sebagai 'hal paling menjijikkan yang pernah kudengar'. Banyak orang akan merasakan kejijikan yang sama dengannya. Namun sebagaimana sanggahan Zaphod Beeblebrox kepada Dent, bukankah itu 'lebih baik daripada memakan hewan yang tidak ingin dimakan'?</p><p>Tanggapan Dent tampaknya tidak lebih dari sekadar versi dari 'faktor rasa jijik' (*yuck factor*)—semacam reaksi penolakan naluriah yang dirasakan orang ketika dihadapkan pada sesuatu yang tampak tidak alami, sekalipun tidak ada masalah moral di dalamnya. Transplantasi organ dan transfusi darah tampak aneh dan mengerikan saat pertama kali digagas, tetapi seiring kita terbiasa dengan keduanya, anggapan bahwa tindakan tersebut salah secara moral telah sirna, terlepas dari segelintir sekte keagamaan.</p><p>Orang mungkin berbicara tentang martabat hewan atau rasa hormat terhadap tatanan alam, tetapi bisakah kita sungguh-sungguh menyatakan bahwa martabat spesies ayam dirusak oleh penciptaan versi yang dideserebrasi? Bukankah kematian Priscilla sepenuhnya bermartabat? Dan bukankah para petani organik tanaman pangan, yang telah memilih dan membiakkan berbagai varietas untuk ditanam secara massal, pada dasarnya juga ikut mengutak-atik tatanan alamiah?</p><p>Singkatnya, adakah alasan kuat mengapa vegetarian masa kini tidak boleh duduk satu meja bersama Max begitu menunya menjadi kenyataan?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Apakah Max dibenarkan secara moral memakan Priscilla, babi rekayasa genetika yang berhasrat ingin disembelih dan dimakan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Dibenarkan, karena tidak ada penderitaan dan tindakan itu justru memuaskan hasrat preferensi Priscilla.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Salah secara mutlak, karena merekayasa makhluk hidup untuk dinikmati melanggar martabat alami.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Salah, karena rasa jijik naluriah manusia menandakan adanya kekeliruan moral yang mendasar.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Dibenarkan hanya jika Priscilla disembelih secara higienis tanpa rasa sakit sedikit pun.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="026-pains-remains.html" class="related-link-card"><span>№ 026</span> <span>Sisa-sisa rasa sakit</span></a><a href="057-eating-tiddles.html" class="related-link-card"><span>№ 057</span> <span>Memakan Tiddles</span></a><a href="072-free-percy.html" class="related-link-card"><span>№ 072</span> <span>Bebaskan Percy</span></a><a href="091-no-one-gets-hurt.html" class="related-link-card"><span>№ 091</span> <span>Tak ada yang tersakiti</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="004-a-byte-on-the-side.html" class="nav-arrow-btn">&larr; 004. Bita sampingan</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="006-wheel-of-fortune.html" class="nav-arrow-btn">006. Roda keberuntungan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

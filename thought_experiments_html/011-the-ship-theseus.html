@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>011. The ship Theseus - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #011</div>
+      <h1>011. The ship Theseus</h1>
+      
+      <div class="nav-bar">
+  <div><a href="010-the-veil-of-ignorance.html" class="nav-btn">← 010. The veil of ignorance</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="012-picasso-on-the-beach.html" class="nav-btn">012. Picasso on the beach →</a></div>
+</div>
+
+      <div class="content">
+        <p>This is not what Ray North had bargained for. As an international master criminal he prided himself on being able to get the job done. His latest client had demanded that he steal the famous yacht Theseus, the vessel from which British newspaper magnate Lucas Grub had thrown himself to his death and which more recently had been the scene of the murder of LA rapper Daddy Iced Tea. But here he was in the dry dock where the boat had just finished being repaired, confronted by two seemingly identical yachts. North turned to the security man, who was being held at gunpoint by one of his cronies. &#x27;If you want to live, you&#x27;d better tell me which one of these is the real Theseus,&#x27; demanded Ray. &#x27;That kinda depends,&#x27; came the nervous reply. &#x27;You see, when we started to repair the ship, we needed to replace lots of parts. Only, we kept all the old parts. But as the work progressed, we ended up replacing virtually everything. When we had finished, some of the guys thought it would be good to use all the old parts to reconstruct another version of the ship. So that&#x27;s what we&#x27;ve got. On the left, the Theseus repaired with new parts and on the right, the Theseus restored from old parts.&#x27; &#x27;But which one is the genuine Theseus?&#x27; demanded Ray. &#x27;I&#x27;ve told you all I know!&#x27; screamed the guard, as the crony tightened his grip. Ray scratched his head and started to think about how he could get away with both ...</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Leviathan by Thomas Hobbes (1651)</em>
+</div>
+        <p>Philosophy concerns itself with the questions that still remain unanswered once all the facts have been collected. In this scenario, Ray knows all the relevant facts about the two boats. Yet the answer to his question remains mysterious. For some people, it is intuitively obvious which is the genuine Theseus. But which answer they give will depend on how you tell the story. If Ray were a detective looking to gather forensic evidence about the deaths of Lucas Grub and Daddy Iced Tea, it would seem pretty obvious that he would count the reconstructed Theseus as the genuine article. He might reach the same conclusion if he were a collector of objects with a historical significance. However, if there were an ownership dispute, the repaired Theseus would be counted as the original. That is the boat the owner is entitled to sail away. And if you were to have placed a time-delay camera in the dry dock and followed the progress of the works, you would have seen the boat that came in gradually being worked on with the repaired version as the end result, while the restored one would have only later started to emerge beside it. The repaired ship thus has a continuity of existence which the restored one does not. You might then think that which is the &#x27;genuine&#x27; Theseus is not a question with a single answer. It all depends on what your interest in the boat is. But this answer may have disturbing consequences. For are not people rather like Theseus? As we go through life, the cells in our body continually die and are replaced. Our thoughts too change, so that little of what was in our heads when we were ten years old remains when we are twenty, and these thoughts, memories, convictions and dispositions are in turn replaced as we grow older. Are we then to say that there is no right answer as to whether we are the same people who we were many years ago and that it just depends on what our interest in ourselves is? If the identity of Theseus is not a factual matter, then can there be a fact about the identity of anything that gradually changes over time, human beings included?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="002-beam-me-up.html" class="see-also-card"><strong>002.</strong> Beam me up...</a>
+<a href="046-amoebaesque.html" class="see-also-card"><strong>046.</strong> Amoebaesque</a>
+<a href="065-soul-power.html" class="see-also-card"><strong>065.</strong> Soul power</a>
+<a href="074-water-water-everywhere.html" class="see-also-card"><strong>074.</strong> Water, water, everywhere</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="010-the-veil-of-ignorance.html" class="nav-btn">← 010. The veil of ignorance</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="012-picasso-on-the-beach.html" class="nav-btn">012. Picasso on the beach →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

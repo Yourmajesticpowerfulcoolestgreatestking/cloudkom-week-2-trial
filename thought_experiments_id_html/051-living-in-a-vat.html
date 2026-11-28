@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>051. Hidup di dalam Bejana — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF7F0;
+      color: #945800;
+      border: 1px solid #EAD6B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#051" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Epistemologi & Realitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 051</div>
+      <h1>Hidup di dalam Bejana</h1>
+      <div class="en-title">Judul Asli: "Living in a vat" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>730 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Sejak kecelakaan itu, Brian hidup di dalam sebuah bejana. Tubuhnya hancur lebur, namun kesigapan para ahli bedah berhasil menyelamatkan otaknya. Prosedur ini kini dilakukan sedapat mungkin, sehingga otak tersebut dapat dipasangkan kembali ke dalam tubuh baru begitu donor yang sesuai ditemukan. Namun karena otak yang rusak terminal jauh lebih sedikit daripada tubuh yang hancur, daftar tunggu untuk mendapatkan tubuh baru menjadi sangat panjang dan tak tertahankan. Kendati demikian, memusnahkan otak-otak tersebut dianggap tidak dapat diterima secara etis.</p><p>Solusinya hadir dalam bentuk superkomputer luar biasa dari Tiongkok bernama Mai Trikks. Melalui elektroda yang terhubung ke jaringan otak, komputer tersebut mampu mengirimkan stimulus yang memberi ilusi kepada sang otak bahwa ia berada di dalam tubuh yang hidup dan menghuni dunia nyata.</p><p>Dalam kasus Brian, itu berarti suatu hari ia terbangun di ranjang rumah sakit, diberi tahu tentang kecelakaan yang menimpanya dan keberhasilan operasi transplantasi tubuhnya. Ia kemudian menjalani kehidupan normal seperti biasa. Namun sepanjang waktu itu, ia sebenarnya tidak lebih dari sekadar otak lamanya yang dijaga tetap hidup di dalam sebuah bejana kaca dan terhubung ke komputer.</p><p>Brian tidak memiliki alasan yang lebih banyak ataupun lebih sedikit untuk meyakini bahwa ia hidup di dunia nyata dibandingkan Anda atau saya. Bagaimana mungkin ia—atau kita—dapat membuktikan sebaliknya?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Meditasi Pertama dari Meditations karya René Descartes (1641); Bab 1 dari Reason, Truth, and History karya Hilary Putnam (Cambridge University Press, 1982); film The Matrix, disutradarai oleh Larry dan Andy Wachowski (1999); argumen simulasi Nick Bostrom, www.simulationargument.com</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Kemungkinan bahwa kita adalah otak di dalam bejana (*brain in a vat*) menjadi premis bagi film fiksi ilmiah populer *The Matrix*. Dalam film tersebut, sang tokoh utama, Neo, yang diperankan oleh Keanu Reeves, terhindar dari kehinaan tak bertubuh, namun situasinya pada hakikatnya sama persis dengan yang dialami Brian. Ia mengira dirinya hidup di dunia nyata, padahal kenyataannya otaknya hanya disuapi informasi dan stimulus untuk memunculkan ilusi tersebut. Pada kenyataannya, ia berada di dalam sebuah kapsul, terendam dalam cairan semacam ketuban.</p><p>Keraguan skeptis bahwa kita mungkin menjadi korban dari ilusi berskala total semacam ini sesungguhnya jauh lebih tua. Alegori gua Plato adalah pendahulu awalnya, begitu pula keraguan metodis sistematis dari Descartes, yang bertanya-tanya apakah kita sedang bermimpi atau sedang diperdaya oleh iblis jahat yang mahakuasa. Namun, yang menarik dari gagasan otak dalam bejana adalah tingkat masuk akalnya (*plausibility*). Gagasan ini jelas tampak memungkinkan secara ilmiah, yang membuatnya terdengar jauh lebih kredibel daripada sosok iblis penipu yang mistis.</p><p>Bahkan, sebuah argumen kontemporer baru-baru ini menyatakan bahwa sangatlah mungkin (*overwhelmingly probable*) kita saat ini sedang hidup di lingkungan realitas virtual, bukan sebagai otak dalam bejana, melainkan sebagai kecerdasan buatan (*artificial intelligence*). Argumennya berbunyi: seiring berjalannya waktu, kita atau peradaban lain hampir pasti akan mampu menciptakan kecerdasan buatan dan dunia realitas virtual bagi mereka untuk ditinggali. Lebih jauh lagi, karena dunia simulasi ini tidak memerlukan sumber daya alam dalam jumlah raksasa sebagaimana organisme biologis demi mempertahankan kelangsungannya, hampir tidak ada batas berapa banyak lingkungan simulasi semacam itu yang dapat diciptakan. Bisa saja ada setara dengan seluruh populasi planet Bumi yang 'hidup' di dalam satu komputer masa depan.</p><p>Jika semua ini memungkinkan, kita hanya perlu berhitung secara matematis untuk melihat bahwa sangat mungkin kita berada di dalam salah satu simulasi tersebut. Katakanlah di sepanjang sejarah peradaban, untuk setiap satu manusia biologis nyata yang pernah hidup, terdapat sembilan makhluk lain yang merupakan ciptaan dari simulasi komputer. Baik makhluk simulasi maupun manusia nyata sama-sama meyakini bahwa mereka adalah organisme biologis. Namun 90 persen dari mereka keliru. Dan karena kita tidak dapat mengetahui apakah kita ini simulasi atau makhluk nyata, ada kemungkinan 90 persen bahwa kita keliru saat mengira diri kita adalah manusia nyata. Dengan kata lain, jauh lebih mungkin bahwa kita sedang hidup di dalam sesuatu seperti *Matrix* daripada kita benar-benar sedang menjejakkan kaki di Bumi nyata.</p><p>Kebanyakan orang merasakan ada sesuatu yang janggal dari argumen ini. Namun barangkali itu semata-mata karena kesimpulannya terlampau mengejutkan. Pertanyaan yang perlu kita ajukan bukanlah apakah hal itu terdengar mustahil, melainkan apakah ada cacat dalam struktur logikanya. Dan menemukan kecacatan dalam logika tersebut adalah tugas yang teramat sulit, jika bukan mustahil.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Menghadapi problem keraguan dan realitas dalam "Hidup di dalam Bejana", bagaimana cara kita dapat memastikan kebenaran klaim pengetahuan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Melalui analisis nalar kritis, deduksi logis, dan pembuktian prinsip dasar yang aksiomatis (Rasionalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Melalui observasi empiris, data indrawi, dan uji eksperimen langsung yang terukur (Empirisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Kita harus menunda penilaian karena semua persepsi indrawi rentan terhadap ilusi dan bias (Skeptisisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Kebenaran diukur dari kegunaan praktis dan keberhasilan penerapannya dalam kehidupan nyata (Pragmatisme).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="001-the-evil-demon.html" class="related-link-card"><span>№ 001</span> <span>The evil demon</span></a><a href="028-the-nightmare-scenario.html" class="related-link-card"><span>№ 028</span> <span>The nightmare scenario</span></a><a href="062-i-think-therefore.html" class="related-link-card"><span>№ 062</span> <span>I think, therefore?</span></a><a href="098-the-experience-machine.html" class="related-link-card"><span>№ 098</span> <span>The experience machine</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="050-the-good-bribe.html" class="nav-arrow-btn">&larr; 050. Suap yang Baik</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="052-more-or-less.html" class="nav-arrow-btn">052. Kurang Lebih &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

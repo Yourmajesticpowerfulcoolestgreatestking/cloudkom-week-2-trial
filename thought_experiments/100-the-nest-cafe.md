@@ -1,0 +1,20 @@
+# 100. The Nest Café
+
+[← 099. Give peace a chance?](099-give-peace-a-chance.md) | [Index](README.md) | [Index →](README.md)
+
+---
+
+Eric was a regular at the Nest café. The quality of the food and drink was unexceptional, but they were remarkably cheap. One day he asked the manager how she did it. She leaned over and whispered, conspiratorially, 'Easy. You see, all my staff are from Africa. They need to survive but can't get regular jobs. So I let them sleep in the cellar, feed them just enough, and give them £5 cash a week. It's great – they work all day, six days a week. With my wage bill so low, I can offer low prices and make handsome profits. 'Don't look so shocked,' she continued, reading his reaction. 'This suits everyone. They choose to work here because it helps them, I make money, and you get a bargain. Top up?' Eric accepted. But perhaps this would be his last coffee here. Despite the manager's justification, he felt, as a customer, he would be complicit in exploitation. As he sipped his americano, however, he wondered if the staff would appreciate his boycott. Weren't these jobs and the shelter of the cellar better than nothing? You don't have to be a militant anti-capitalist to recognise that everyone who lives in a developed country is essentially in the same position as Eric. We import comparatively cheap goods because those producing them work for a pittance. And if we know this yet carry on buying, we are helping to maintain the situation. Do not be fooled by the superficial differences. Eric is closer to the cheap labour than we are, but geographical proximity is not ethically significant in this case. You don't cease to exploit someone simply by putting miles between you. Nor is the illegality of the café staff the issue. Simply imagine a country where such employment practices are permitted. You might say that what is a fair wage depends on what is normal locally. So 'slave wages' in a country like Britain could be very generous in Tanzania. That is true, but it doesn't end the debate. For the crucial point is that the Nest café takes advantage of the need of its workers to pay them as little as possible. The injustice isn't primarily about comparative pay, but the mercenary indifference towards the welfare of the workers. In the same way, people growing coffee in the developing world may be no worse off than many of their compatriots, but that doesn't mean their western paymasters need not care that they work so hard for so little, when we can well afford to pay them more. Nor does the 'it's better than nothing' defence cut much ice. The alternative isn't nothing, it's more pay or better conditions. A boycott may put an exploited worker out of a job, but conversely competition from businesses such as the Nest café means properly paid workers elsewhere lose theirs. So it seems that in all morally relevant respects, we are indeed in the same position as Eric. If he is wrong to help feather the Nest, we are wrong to buy from businesses that treat the people at the end of their supply chains in the same way. This is a very troubling conclusion, for it makes almost every one of us complicit in exploitation. This may seem so outrageous that it might be considered evidence that the argument has gone awry. But that would be a complacent response. Historically, there have been many systemic injustices which whole sectors of society have implicitly supported. Consider the actions of most whites in South Africa during apartheid, the middle and upper classes during the time of slavery, men before women were given equal rights. It is possible for almost all of us to do the wrong thing all the time. If Eric should reconsider where he buys his coffee, so should we, and many other things besides.
+
+---
+
+### See Also
+
+- [007. When no one wins](007-when-no-one-wins.md)
+- [022. The lifeboat](022-the-lifeboat.md)
+- [034. Don't blame me](034-dont-blame-me.md)
+- [044. Till death us do part](044-till-death-us-do-part.md)
+
+---
+
+[← 099. Give peace a chance?](099-give-peace-a-chance.md) | [Index](README.md) | [Index →](README.md)

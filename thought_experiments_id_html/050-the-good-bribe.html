@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>050. Suap yang Baik — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#050" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 050</div>
+      <h1>Suap yang Baik</h1>
+      <div class="en-title">Judul Asli: "The good bribe" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>694 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Perdana Menteri suka menganggap dirinya sebagai "orang yang lurus dan berprinsip". Ia sungguh-sungguh membenci korupsi dan skandal bobrok dalam pemerintahan serta ingin memimpin administrasi yang lebih bersih dan jujur. Namun, sebuah peristiwa terjadi dan menghadapkannya pada dilema yang nyata.</p><p>Dalam sebuah resepsi di Downing Street, seorang pengusaha yang dikenal tak bermoral—meskipun tidak memiliki catatan vonis pidana maupun perdata—menarik sang Perdana Menteri ke tepi. Berbisik secara konspiratif ke telinganya, ia berkata, "Banyak orang tidak menyukai saya dan tidak menghormati cara saya mengelola bisnis. Saya sama sekali tidak peduli soal itu. Yang mengganggu saya adalah bahwa reputasi saya membuat saya tidak akan pernah mendapat tanda kehormatan dari negara saya sendiri.</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>"Nah," lanjutnya, "saya yakin Anda dan saya bisa melakukan sesuatu mengenai hal itu. Saya siap menyumbangkan 10 juta poundsterling untuk membantu menyediakan air bersih bagi ratusan ribu orang di Afrika, jika Anda dapat menjamin bahwa saya akan dianugerahi gelar kebangsawanan dalam daftar kehormatan Tahun Baru. Jika tidak, saya akan menghabiskan semuanya untuk kesenangan saya sendiri." Ia menepuk punggung sang PM, berkata, "Pikirkan baik-baik," lalu menyelinap kembali ke tengah kerumunan.</p><p>Perdana Menteri tahu ini adalah semacam suap. Tetapi mungkinkah menjual salah satu tanda kehormatan tertinggi negaranya benar-benar salah, ketika imbalannya secara nyata mendatangkan kebaikan yang begitu besar?</p><p>Bagi mereka yang menyukai moralitas yang serba hitam-putih, ada dua cara berbeda untuk membuat dilema ini tampak sangat mudah diselesaikan. Ambil pandangan utilitarianisme sempit, di mana hasil yang diinginkan secara moral adalah apa yang memberi manfaat bagi jumlah orang terbanyak, dan tentu saja sang Perdana Menteri harus menerima suap tersebut. Matematika moralnya sederhana: jika ia menerima, ratusan ribu orang mendapatkan air bersih, seorang pria kaya dipanggil "Sir", dan satu-satunya harga yang harus dibayar hanyalah kejengkelan orang-orang yang muak melihat sosok serakah yang nyaris kriminal dihormati oleh Ratu.</p><p>Namun, jika Anda berangkat dari prinsip-prinsip integritas dan proses hukum yang semestinya (*due process*), maka sama jelasnya bahwa sang Perdana Menteri harus menolak. Urusan kenegaraan harus diatur oleh kepatutan proses dan hukum. Membiarkan gelar dan kehormatan dibeli oleh orang kaya—bahkan jika uang yang mereka bayarkan disalurkan untuk tujuan mulia—merusak prinsip bahwa negara menganugerahkan kehormatan berdasarkan jasa dan kelayakan, bukan kemampuan membayar.</p><p>Untuk dapat memahami betapa peliknya dilema ini, Anda perlu merasakan kekuatan dari kedua argumen tersebut. Kepatutan proses dan supremasi hukum tentu sangat penting bagi setiap masyarakat yang demokratis dan terbuka; namun jika melanggar aturan menghasilkan konsekuensi yang luar biasa baik dan hanya dampak buruk yang kecil, bukankah konyol atau bahkan tidak bermoral jika bersikukuh mematuhinya secara kaku?</p><p>Inti dari masalah ini adalah fenomena yang dikenal sebagai pemanjaan diri moral (*moral self-indulgence*). Sang Perdana Menteri bertekad menjalankan pemerintahan yang bersih, dan itu berarti menjaga dirinya bebas dari segala noda korupsi. Namun dalam kasus ini, keinginannya untuk tidak mengotori tangannya sendiri mungkin menuntut pengorbanan berupa kesejahteraan ribuan warga Afrika yang seharusnya bisa mendapatkan air bersih. Tuduhannya adalah bahwa sang PM lebih mementingkan menjaga kesucian dirinya sendiri ketimbang menjadikan dunia tempat yang lebih baik. Keinginan lahiriahnya untuk bermoral dengan demikian justru tidak bermoral. Itu adalah bentuk pemanjaan ego moral yang harus dibayar oleh orang lain dengan penyakit dan keharusan berjalan berkilo-kilo meter demi menimba air.</p><p>Kendati demikian, Perdana Menteri mungkin menyadari hal ini, tetapi tetap memiliki banyak keraguan mendalam. Sebab jika ia membiarkan dirinya berpikir seperti ini, korupsi apa lagi yang akan menyusul? Mengapa tidak membohongi para pemilih, jika dengan berbuat demikian ia dapat memenangkan dukungan mereka untuk sebuah perang yang adil yang sebenarnya akan mereka tentang? Mengapa tidak mendukung rezim yang opresif, jika dalam jangka panjang hal itu akan membantu stabilitas kawasan dan mencegah naiknya rezim yang jauh lebih buruk ke tampuk kekuasaan? Jika konsekuensi bersih (*net consequences*) adalah satu-satunya hal yang penting bagi para politisi, bagaimana ia dapat mempertahankan keinginannya untuk menjadi pemimpin yang lurus, jujur, dan tidak korup? Ataukah seluruh cita-cita itu hanyalah angan-angan yang naif belaka?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Dalam skenario "Suap yang Baik", bagaimana Anda menilai timbangan moral atas pilihan tindakan yang dihadapi?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Pilihlah tindakan yang menghasilkan konsekuensi paling bermanfaat bagi sebanyak mungkin pihak (Utilitarianisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Pegang teguh prinsip kewajiban moral mutlak dan hak asasi tanpa kompromi (Deontologi Kantian).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Pertimbangkan motivasi batiniah, kebajikan karakter, dan integritas pribadi sang pelaku (Etika Kebajikan).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Nilai moral tindakan ini bersifat kontekstual dan relatif terhadap tradisi norma sosial (Relativisme Etis).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="007-when-no-one-wins.html" class="related-link-card"><span>№ 007</span> <span>Saat tak ada yang menang</span></a><a href="079-a-clockwork-orange.html" class="related-link-card"><span>№ 079</span> <span>A Clockwork Orange</span></a><a href="083-the-golden-rule.html" class="related-link-card"><span>№ 083</span> <span>Kaidah emas</span></a><a href="091-no-one-gets-hurt.html" class="related-link-card"><span>№ 091</span> <span>Tak ada yang tersakiti</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="049-the-hole-in-the-sum-of-the-parts.html" class="nav-arrow-btn">&larr; 049. Lubang dalam Jumlah Bagian-Bagiannya</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="051-living-in-a-vat.html" class="nav-arrow-btn">051. Hidup di dalam Bejana &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

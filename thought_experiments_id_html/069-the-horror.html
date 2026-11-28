@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>069. Kengerian — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F0;
+      color: #88381C;
+      border: 1px solid #ECC8B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#069" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Teologi & Eksistensialisme</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 069</div>
+      <h1>Kengerian</h1>
+      <div class="en-title">Judul Asli: "The horror" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>700 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>"Kengerian itu! Kengerian itu!" (*The horror! The horror!*) Banyak orang telah berspekulasi mengenai apa yang mengilhami Kolonel Kurtz untuk mengucapkan kata-kata terakhir yang terkenal itu. Jawabannya terletak pada apa yang ia sadari tepat sebelum mengembuskan napas terakhirnya. Pada saat itu, ia memahami bahwa masa lalu, masa kini, dan masa depan semuanya adalah ilusi. Tidak ada momen dalam waktu yang pernah benar-benar lenyap. Segala sesuatu yang terjadi akan ada untuk selama-lamanya. Itu berarti kematiannya yang kian mendekat bukanlah sebuah akhir. Kehidupannya, sekali pernah dijalani, akan selalu ada selamanya. Dan dengan demikian, dalam pengertian tertentu, kehidupan yang telah ia jalani akan dijalani kembali berulang-ulang, berulang abadi (*eternally recurring*), setiap kali persis sama dan tanpa harapan untuk belajar, berubah, atau memperbaiki kesalahan masa lalu. Seandainya Kurtz meraih keberhasilan sejati dalam hidupnya, ia tentu mampu menanggung kesadaran tersebut. Ia dapat memandang karyanya, berpikir bahwa "semuanya baik", lalu melangkah menuju liang lahat dengan tenang dalam kemenangannya atas kematian. Fakta bahwa ia justru bereaksi dengan rasa ngeri membuktikan kegagalannya untuk mengatasi tantangan eksistensi makhluk fana. "Kengerian itu! Kengerian itu!" Akankah Anda bereaksi secara berbeda terhadap gagasan tentang perulangan abadi?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Thus Spoke Zarathustra karya Friedrich Nietzsche (1891); Heart of Darkness karya Joseph Conrad (1902)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Sebagai kritik sastra maupun sebagai metafisika, penafsiran atas kata-kata menjelang ajal Kurtz dari *Heart of Darkness* karya Joseph Conrad ini paling banter merupakan spekulasi belaka, dan paling buruk hanyalah rekaan murni. Saya tidak mengetahui adanya bukti tekstual apa pun bahwa begitulah cara kita seharusnya memahami kata-kata terakhir Kurtz yang penuh teka-teki itu. Dan gagasan tentang perulangan abadi (*eternal recurrence*), meskipun tampaknya diyakini secara sungguh-sungguh oleh Nietzsche, tidak dianggap oleh sebagian besar komentator sebagai puncak kecemerlangan pemikirannya.</p><p>Kendati demikian, hipotesis tentang perulangan abadi dan bagaimana kita bereaksi terhadapnya merupakan sarana yang menarik untuk memeriksa diri kita sendiri. Sekalipun hidup kita tidak ditakdirkan untuk berulang tanpa henti, mampu atau tidaknya kita menanggung pikiran bahwa hidup kita akan berulang abadi adalah, bagi Nietzsche, ujian atas apakah kita telah berhasil 'mengatasi' (*overcome*) kehidupan. Hanya sang manusia unggul (*Übermensch* atau *overman*), yang memiliki penguasaan diri mutlak dan kendali penuh atas nasibnya, yang mampu memandang hidupnya dengan kepuasan yang cukup untuk menerima perulangan abadinya.</p><p>Penting untuk diingat bahwa apa yang dibicarakan Nietzsche bukanlah seperti film *Groundhog Day*. Dalam film tersebut, Bill Murray mendapati dirinya berada pada hari yang sama berulang-ulang, tetapi setiap kali ia memiliki kesempatan untuk melakukan hal-hal secara berbeda. Oleh karena itu, ia memiliki kemungkinan penebusan dan keluar dari siklus tersebut dengan akhirnya belajar cara mencintai. Bentuk perulangan yang dimaksudkan Nietzsche adalah perulangan di mana sama sekali tidak ada kesadaran bahwa seseorang sedang mengulang hal yang sama, dan tidak ada peluang untuk mengubah apa pun. Ini secara harfiah adalah kehidupan yang sama persis, yang dijalani kembali berulang kali.</p><p>Nietzsche mungkin melangkah terlalu jauh ketika menyatakan bahwa hanya sang manusia unggul—yang belum pernah benar-benar ada—yang mampu menerima ini. Menarik untuk melihat betapa banyaknya orang, bahkan mereka yang pernah melewati neraka penderitaan, berkata: "Jika saya dapat kembali ke masa lalu, saya akan melakukan hal-hal yang sama lagi. Saya tidak akan mengubah satu hal pun." Sepintas lalu, pernyataan tersebut secara langsung membantah klaim Nietzsche mengenai betapa tak tertanggungkannya perulangan abadi. Namun, barangkali bukan Nietzsche yang keliru, melainkan mereka yang dengan begitu enteng merengkuh kesalahan masa lalu mereka. Sebab ketika kita sungguh-sungguh mencoba membayangkan pengalaman-pengalaman buruk di masa lalu kita—kesalahan mengerikan yang kita perbuat, hal-hal menyakitkan yang kita lakukan, penghinaan yang kita derita—tidakkah hal itu terasa teramat menyakitkan? Bukankah semata-mata karena keterbatasan imajinasi, atau setidaknya kemampuan kita untuk menekan ingatan-ingatan yang menyakitkan, yang mencegah kita dikuasai oleh 'kengerian' masa lalu? Sang manusia unggul menerima gagasan perulangan tanpa kacamata kuda dan saringan yang melindungi kita dari rasa sakit saat mengingat. Itulah sebabnya Nietzsche meyakini bahwa manusia unggul begitu langka, dan mengapa sisa dari kita akan bereaksi seperti Kurtz terhadap pemikiran tentang sejarah yang mengulang dirinya sendiri kembali, dan kembali, dan kembali lagi.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Berhadapan dengan pertanyaan eksistensial dalam "Kengerian", bagaimana manusia semestinya memaknai keberadaan dan takdirnya?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Makna hidup tidak diberikan sejak lahir, melainkan diciptakan secara otentik melalui kebebasan pilihan kita sendiri.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Hidup memiliki tujuan intrinsik dan rancangan luhur yang telah digariskan oleh tatanan Ilahi semesta.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Dunia pada hakikatnya absurd dan hampa makna, namun manusia dapat menghadapinya dengan penerimaan tabah.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Makna hidup ditemukan dalam dedikasi etis untuk melayani sesama manusia dan merawat kehidupan bersama.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="020-condemned-to-life.html" class="related-link-card"><span>№ 020</span> <span>Dikutuk untuk hidup</span></a><a href="034-dont-blame-me.html" class="related-link-card"><span>№ 034</span> <span>Jangan salahkan aku</span></a><a href="065-soul-power.html" class="related-link-card"><span>№ 065</span> <span>Kekuatan Jiwa</span></a><a href="088-total-lack-of-recall.html" class="related-link-card"><span>№ 088</span> <span>Hilang ingatan total</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="068-mad-pain.html" class="nav-arrow-btn">&larr; 068. Rasa Sakit yang Gila</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="070-an-inspector-calls.html" class="nav-arrow-btn">070. Kunjungan Sang Inspektur &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

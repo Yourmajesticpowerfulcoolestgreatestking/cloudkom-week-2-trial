@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>065. Soul power - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #065</div>
+      <h1>065. Soul power</h1>
+      
+      <div class="nav-bar">
+  <div><a href="064-nipping-the-bud.html" class="nav-btn">← 064. Nipping the bud</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="066-the-forger.html" class="nav-btn">066. The forger →</a></div>
+</div>
+
+      <div class="content">
+        <p>Faith had believed in reincarnation for as long as she could remember. But recently her interest in her past lives had reached a new level. Now that she was visiting the medium mystic Marjorie, for the first time she had information about what her past lives were really like. Most of what Marjorie told her was about her previous incarnation as Zosime, a noblewoman who lived at the time of the siege of Troy. She heard about her daring escape first to Smyrna and then on to Knossos. She was apparently both brave and beautiful, and she fell in love with a Spartan commander, whom she lived with at Knossos for the rest of her life. Faith didn&#x27;t check the real history of Troy to try to verify Marjorie&#x27;s story. She did not doubt that hers was the same soul that had lived in Zosime. She did, however, have a nagging concern about what this all meant. Much as she enjoyed the idea of being a Greek beauty, since she didn&#x27;t remember anything of her life in Knossos or have any sense of being the person Marjorie told her about, she couldn&#x27;t see how she and Zosime could be the same person. She had found out about her past life, but it didn&#x27;t seem like her life at all.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Book two, chapter XXVII of An Essay Concerning Human Understanding by John Locke (5 edn, 1706)</em>
+</div>
+        <p>Many people all over the world believe in various forms of reincarnation or rebirth. There are plenty of reasons for thinking that they are mistaken to do so. Let us suppose, though, that we do have souls and these are reincarnated. What would follow from that? This is the question Faith is grappling with. Despite the somewhat suspicious nature of the story Marjorie told her – why is it our past lives always seem to be as interesting, powerful people with colourful lives? – Faith does not dispute its veracity. The question she asks is: if I do indeed have the same soul as Zosime, does that make me the same person as her? Faith intuitively answers &#x27;no&#x27;. She has no sense of being the same person as Zosime. This is not surprising. When we look back at ourselves in the past (rather than at our past selves), what gives us a sense that we are the same person is a certain degree of psychological connectedness and continuity. We remember being that person, doing the things she did, holding the beliefs she held and so on. We also have a sense of how our current selves grew from that person. If our souls did inhabit other persons in previous lives, we have no such psychological connections with them. Marjorie needs to tell Faith what Zosime did and thought, as Faith does not remember being Zosime; nor has she any sense of having grown out of Zosime. Without these connections, how can it make sense to talk about Zosime and Faith being the same person, even if they do share the same soul? If these thoughts are on the right track, then even if we have souls that survive bodily death, this does not necessarily mean that we will survive bodily death. The continued existence of the self seems to depend on psychological continuity, not some strange immaterial substance. The continued existence of the soul no more guarantees the continued existence of the self than the continued existence of a heart or other organ does. But now consider what it is like to look at a photograph of yourself as an infant. To know what that person was like, you usually have to ask someone who was an adult at the time and who remembers. &#x27;What was I like?&#x27; you ask them, as Faith asks Marjorie, &#x27;What was I like at Troy?&#x27; Your psychological links with that toddler may be so weak as to be almost non-existent. Does that mean you are, in a very real sense, no more the same person as your baby self than Faith is the same as Zosime?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="002-beam-me-up.html" class="see-also-card"><strong>002.</strong> Beam me up...</a>
+<a href="038-i-am-a-brain.html" class="see-also-card"><strong>038.</strong> I am a brain</a>
+<a href="054-the-elusive-i.html" class="see-also-card"><strong>054.</strong> The elusive I</a>
+<a href="088-total-lack-of-recall.html" class="see-also-card"><strong>088.</strong> Total lack of recall</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="064-nipping-the-bud.html" class="nav-btn">← 064. Nipping the bud</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="066-the-forger.html" class="nav-btn">066. The forger →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

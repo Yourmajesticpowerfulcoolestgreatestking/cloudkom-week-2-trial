@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>023. The beetle in the box - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #023</div>
+      <h1>023. The beetle in the box</h1>
+      
+      <div class="nav-bar">
+  <div><a href="022-the-lifeboat.html" class="nav-btn">← 022. The lifeboat</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="024-squaring-the-circle.html" class="nav-btn">024. Squaring the circle →</a></div>
+</div>
+
+      <div class="content">
+        <p>Ludwig and Bertie were two precocious little tykes. Like many children, they played games with their own private languages. One of their favourites, which mystified the adults around them, was called &#x27;Beetle&#x27;. It started one day when they found two boxes. Ludwig proposed that they took one each, and that each would only ever look inside his own box, not that of the other. What is more, he would never describe what was in his box or compare it to anything outside the box. Rather, each would simply name the contents of his box &#x27;beetle&#x27;. For some reason, this amused them greatly. Each would proudly say that he had a beetle in his box, but whenever someone asked them to explain what this beetle was, they refused. For all anyone knew, either or both boxes were empty, or each contained very different things. Nonetheless, they insisted on using the word &#x27;beetle&#x27; to refer to the contents of their boxes and acted as though the word had a perfectly reasonable use in their game. This was unsettling, especially for grown ups. Was &#x27;beetle&#x27; a nonsense word or did it have a private meaning that only the boys knew?</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Philosophical Investigations by Ludwig Wittgenstein (Blackwell, 1953)</em>
+</div>
+        <p>This odd little game is a variation on one outlined by the maverick Austrian philosopher Ludwig Wittgenstein. For Wittgenstein, however, all language use is a kind of game, in that it relies upon a combination of rules and conventions, not all of which can be explicitly stated, and which only players of the game really understand. The question Wittgenstein invites us to ask is: does the word &#x27;beetle&#x27; refer to anything? And if it doesn&#x27;t, what does it mean? Although the passage in which he discusses the beetle has endless interpretations, it seems clear that Wittgenstein believes that what is in the box makes no difference to how the word is used. So whatever the word means, if anything, the actual contents of the box have nothing to do with it. That much seems clear. But why does this matter? After all, unlike Ludwig and Bertie, we don&#x27;t play such eccentric games, do we? Perhaps we do. Consider what happens when I say, &#x27;I have a pain in my knee.&#x27; The box in this case is my inner experience. As with Ludwig and Bertie&#x27;s containers, no one else can look inside it; only I can. Nor can I describe it in terms of anything that is outside of myself. All the vocabulary of pain refers to sensations, and all of these are inside the boxes of our own subjective experience. Nevertheless, you also have your &#x27;box&#x27;. You also use the word &#x27;pain&#x27; to refer to something that goes on inside it. And I can&#x27;t see inside your experience either. So we appear to be in a situation remarkably similar to that of Bertie and Ludwig. We both have words that refer to things that only we can experience. But nevertheless, we go on using these words as though they were meaningful. The lesson of the beetle example is that whatever is actually going on inside us has nothing to do with what a word like &#x27;pain&#x27; means. This is highly counter-intuitive, since we assume that by &#x27;pain&#x27; we mean some kind of private sensation. But the beetle argument seems to show that it cannot mean that. Rather, the rules that govern the correct use of &#x27;pain&#x27;, and thus also its meaning, are public. For all we know, when we both say we are feeling pain what is going on inside me is quite different from what goes on inside you. All that matters is that we both use it in situations where certain patterns of behaviour, such as grimacing and distraction, are evident. If that line of reasoning is correct, then our ordinary use of language is very close to the strange game of Ludwig and Bertie.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="047-rabbit.html" class="see-also-card"><strong>047.</strong> Rabbit!</a>
+<a href="068-mad-pain.html" class="see-also-card"><strong>068.</strong> Mad pain</a>
+<a href="074-water-water-everywhere.html" class="see-also-card"><strong>074.</strong> Water, water, everywhere</a>
+<a href="085-the-nowhere-man.html" class="see-also-card"><strong>085.</strong> The nowhere man</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="022-the-lifeboat.html" class="nav-btn">← 022. The lifeboat</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="024-squaring-the-circle.html" class="nav-btn">024. Squaring the circle →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

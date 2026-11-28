@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>043. Guncangan masa depan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F0;
+      color: #88381C;
+      border: 1px solid #ECC8B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#043" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Teologi & Eksistensialisme</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 043</div>
+      <h1>Guncangan masa depan</h1>
+      <div class="en-title">Judul Asli: "Future shock" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>750 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>"Drew! Aku belum pernah melihatmu lagi sejak masa kuliah, dua puluh tahun yang lalu! Demi Tuhan, Drew—apa yang kaulakukan dengan pistol itu?"</p><p>"Aku datang untuk membunuhmu," kata Drew, "persis seperti yang kauminta padaku."</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>"Apa maksud omong kosongmu ini?"</p><p>"Tidakkah kau ingat? Kau berkali-kali mengatakan kepadaku, 'Jika aku sampai pernah memilih Partai Republik, tembak saja aku.' Nah, aku baru saja membaca berita bahwa kau kini benar-benar menjadi seorang senator dari Partai Republik. Jadi kau tahu sendiri, kau harus mati."</p><p>"Drew, kau sudah gila! Itu dua puluh tahun yang lalu! Waktu itu aku masih muda, aku masih idealis! Kau tidak bisa menuntut janji itu dariku!"</p><p>"Itu bukan sekadar ucapan santai yang sembrono, Senator. Bahkan, aku membawa secarik kertas di sini, yang kau tandatangani dan disaksikan oleh orang lain, yang menginstruksikanku untuk melakukan hal ini. Dan sebelum kau memintaku untuk tidak menganggapnya serius, izinkan aku mengingatkanmu bahwa baru-baru ini kau memberikan suara mendukung rancangan undang-undang tentang surat wasiat hidup (*living wills*). Bahkan, kau sendiri memilikinya. Sekarang jawab pertanyaanku: jika kau menganggap orang-orang di masa depan harus melaksanakan keinginanmu untuk membunuhmu jika kau terkena demensia atau mengalami kondisi koma vegetatif permanen, mengapa aku tidak boleh melaksanakan keinginan masa lalumu untuk membunuhmu jika kau menjadi anggota Partai Republik?"</p><p>"Aku punya jawaban untuk itu!" teriak sang senator yang bermandikan keringat dingin. "Beri aku waktu beberapa menit saja!"</p><p>Drew mengokang pistolnya dan membidik. "Sebaiknya kau cepat."</p><p>Ada jawaban bagus atas pertanyaan Drew yang dapat diberikan oleh sang senator. Namun sebelum kita sampai ke sana, kita perlu mengajukan pertanyaan yang lebih mendasar: apa yang memberi kita hak untuk membuat keputusan-keputusan yang mengikat atas nama diri kita di masa depan?</p><p>Jawaban yang paling gamblang adalah karena kita tentu saja dapat membuat keputusan untuk diri kita sendiri, tidak ada alasan mengapa hal ini tidak mencakup diri kita di masa depan. Kenyataannya, kita membuat keputusan semacam itu sepanjang waktu: ketika kita menandatangani hipotek rumah selama dua puluh lima tahun, program dana pensiun, ikrar pernikahan untuk saling memiliki dan mendampingi hingga maut memisahkan, atau bahkan sekadar kontrak kerja dua tahun.</p><p>Akan tetapi, berdampingan dengan kewajiban untuk menepati janji-janji kita ini, tentu harus ada pula hak yang menyertainya untuk mengubah pikiran seiring berubahnya situasi, keadaan, dan keyakinan kita. Banyak orang, misalnya, mengucapkan kalimat yang diawali dengan "tembak saja aku jika aku pernah...", terutama di masa muda. Dan kendati ungkapan itu sering kali hanyalah kiasan, kalimat tersebut kerap diucapkan dengan ketulusan yang sungguh-sungguh, dan kerap kali diucapkan oleh orang-orang yang sudah mencapai usia dewasa hukum (*age of majority*) sehingga dianggap mampu mengambil keputusan tentang masa depan mereka sendiri.</p><p>Namun menuntut orang-orang untuk memegang teguh sumpah semacam itu tentu sangat konyol. Tetapi mengapa, dua puluh tahun kemudian, dianggap konyol jika kita menghukum—apalagi membunuh—seseorang karena mengingkari sumpahnya untuk tidak memilih Partai Republik, namun dianggap masuk akal untuk menuntut mereka berusaha mempertahankan ikrar pernikahan mereka?</p><p>Ada perbedaan-perbedaan penting di sini. Ikrar pernikahan, seperti halnya perjanjian hipotek, melibatkan tanggung jawab dan komitmen terhadap pihak ketiga. Jika kita mengingkarinya, pihak lain akan menderita kerugian. Sebaliknya, jika kita mengubah pikiran mengenai urusan politik atau agama, kita pada umumnya tidak melanggar perjanjian apa pun dengan orang lain.</p><p>Kendati demikian, kenyataan bahwa kita menganggap wajar untuk mengubah pikiran seharusnya membuat kita melihat komitmen-komitmen jangka panjang lainnya juga sebagai hal yang tidak mutlak sepenuhnya. Sebab kebenaran yang nyata adalah bahwa kita senantiasa berubah. Dalam arti yang sangat nyata, kita bukanlah orang yang sama persis dengan diri kita bertahun-tahun di masa lalu. Jadi, ketika kita membuat janji atas nama diri kita di masa depan, pada tingkat tertentu kita sedang membuat janji untuk orang lain di luar diri kita saat ini. Dan itu berarti janji-janji kita tidak semestinya dipandang mengikat secara moral tanpa batas.</p><p>Lalu bagaimana hal ini memengaruhi persoalan wasiat hidup (*living wills*)? Perbedaan krusialnya adalah bahwa dokumen-dokumen tersebut dibuat untuk mengantisipasi kemungkinan di mana tidak akan ada "diri di masa depan" yang cakap (*competent*) untuk mengambil pilihan. Dalam situasi semacam itu, orang yang paling berkualifikasi untuk mengambil keputusan bisa jadi adalah "diri masa lalu" alih-alih orang lain di masa kini.</p><p>Itulah jawaban yang semestinya diberikan oleh sang senator. Apakah jawaban itu cukup memuaskan untuk membuat Drew memasang kembali kait pengaman pistolnya adalah persoalan lain.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Berhadapan dengan pertanyaan eksistensial dalam "Guncangan masa depan", bagaimana manusia semestinya memaknai keberadaan dan takdirnya?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Makna hidup tidak diberikan sejak lahir, melainkan diciptakan secara otentik melalui kebebasan pilihan kita sendiri.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Hidup memiliki tujuan intrinsik dan rancangan luhur yang telah digariskan oleh tatanan Ilahi semesta.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Dunia pada hakikatnya absurd dan hampa makna, namun manusia dapat menghadapinya dengan penerimaan tabah.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Makna hidup ditemukan dalam dedikasi etis untuk melayani sesama manusia dan merawat kehidupan bersama.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="027-duties-done.html" class="related-link-card"><span>№ 027</span> <span>Menunaikan kewajiban</span></a><a href="044-till-death-us-do-part.html" class="related-link-card"><span>№ 044</span> <span>Hingga maut memisahkan</span></a><a href="088-total-lack-of-recall.html" class="related-link-card"><span>№ 088</span> <span>Hilang ingatan total</span></a><a href="097-moral-luck.html" class="related-link-card"><span>№ 097</span> <span>Keberuntungan moral</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="042-take-the-money-and-run.html" class="nav-arrow-btn">&larr; 042. Ambil uangnya dan lari</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="044-till-death-us-do-part.html" class="nav-arrow-btn">044. Hingga maut memisahkan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

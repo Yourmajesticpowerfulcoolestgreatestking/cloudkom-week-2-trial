@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>004. Bita sampingan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#004" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 004</div>
+      <h1>Bita sampingan</h1>
+      <div class="en-title">Judul Asli: "A byte on the side" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>661 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Sebagaimana banyak orang yang telah menikah selama beberapa tahun, Dick merasa bosan dengan hubungannya. Tak ada lagi gairah akhir-akhir ini. Faktanya, Dick dan istrinya hampir tidak pernah lagi tidur bersama. Namun, Dick sama sekali tidak berniat untuk meninggalkan istrinya. Ia mencintainya dan sang istri adalah ibu yang luar biasa bagi anak-anak mereka. Ia tahu betul apa solusi umum untuk masalah semacam ini: berselingkuh. Anda tinggal menerima kenyataan bahwa istri Anda memenuhi sebagian kebutuhan Anda dan wanita simpanan Anda memenuhi kebutuhan lainnya. Namun Dick benar-benar tidak ingin bermain di belakang istrinya, dan ia juga tahu bahwa sang istri tidak akan sanggup menjalani hubungan terbuka, bahkan jika dirinya sendiri sanggup.</p><p>Maka ketika Dick mendengar tentang Byte on the Side Inc. ('Bahkan lebih baik daripada yang asli!'), ia merasa harus mempertimbangkannya secara serius. Apa yang ditawarkan perusahaan tersebut adalah kesempatan untuk menjalin perselingkuhan virtual. Bukan sekadar seks siber satu tangan dengan orang sungguhan di ujung sambungan komputer yang lain, melainkan sebuah lingkungan realitas virtual di mana Anda 'tidur' dengan sosok simulasi yang sepenuhnya buatan. Rasanya akan persis seperti seks sungguhan, namun faktanya, seluruh pengalaman Anda dihasilkan oleh komputer yang menstimulasi otak Anda agar tampak seolah-olah Anda sedang berhubungan seks. Segala sensasi perselingkuhan, namun tanpa orang ketiga, dan karenanya tanpa ketidaksetiaan yang nyata. Mengapa ia harus menolaknya?</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Mengapa ketidaksetiaan begitu mengusik kita? Sebagian orang mengatakan hal itu seharusnya tidak mengusik kita dan bahwa hanya karena kita dikondisikan secara budaya dengan ekspektasi monogami yang tidak realistislah hal tersebut menjadi masalah. Seks dan cinta adalah dua hal yang sangat berbeda, dan kita bodoh jika membiarkan ikatan kasih sayang terputus hanya oleh tindakan kopulasi yang didorong oleh faktor biologis. Jika hasrat akan monogami adalah produk budaya, hal itu tetap saja berakar sangat dalam. Sudah menjadi pengalaman banyak orang yang memasuki komunitas cinta bebas atau mencoba bertukar pasangan bahwa mereka tidak bisa menahan rasa cemburu ketika orang lain tidur dengan orang yang mereka cintai. Beban psikologis yang dengan enteng disuruh kita buang ternyata bukan sekadar penyimpangan psikologis yang mudah diatasi.</p><p>Maka jika ketidaksetiaan kemungkinan besar akan tetap menjadi masalah bagi mayoritas orang, apakah sebenarnya hal dari perselingkuhan yang mengusik kita? Membayangkan bagaimana perasaan kita jika pasangan kita menggunakan layanan Byte on the Side mungkin dapat membantu kita menjawab pertanyaan ini. Jika kita tidak keberatan dengan seks siber tersebut, itu mengindikasikan bahwa faktor penentunya adalah keterlibatan orang lain. Hubungan kita yang paling intim haruslah berdua saja dan eksklusif. Monogami tradisional adalah apa yang ingin kita pertahankan.</p><p>Namun jika kita keberatan dengan perselingkuhan virtual tersebut, itu tampaknya menunjukkan bahwa peran pihak ketiga sebenarnya bukanlah faktor yang krusial. Apa yang menyebabkan luka hati bukanlah berpalingnya pasangan kepada orang lain, melainkan berpalingnya pasangan dari hubungan itu sendiri. Berdasarkan pandangan ini, ketika Dick menyalakan komputer untuk membangkitkan gairahnya, ia memberi sinyal bahwa ia telah berhenti memandang istrinya sebagai sosok yang dengannya ia ingin mengekspresikan seksualitasnya.</p><p>Perselingkuhan biasanya merupakan gejala dari masalah yang sudah ada dalam suatu hubungan, bukan penyebab utamanya. Hal ini sesuai dengan diagnosis mengenai sumber keresahan terhadap kekasih virtual Dick. Sebab sudah barang tentu, bahkan sebelum ia masuk ke dalam stimulasi simulasinya untuk pertama kali, ia sebenarnya sudah berhenti memandang istrinya secara seksual sebagaimana dahulu kala. Dengan demikian, perselingkuhan virtual bukanlah cara untuk mengatasi masalah inti, melainkan cara untuk menghindarinya.</p><p>Di dunia nyata, alasan-alasan mengapa ketidaksetiaan mengusik kita sangatlah kompleks, dan orang yang keberatan dengan bita sampingan virtual mungkin akan keberatan lebih keras lagi terhadap perselingkuhan nyata berdarah daging. Apa yang dimungkinkan oleh kasus Dick adalah memusatkan perhatian kita pada satu aspek saja dari ketidaksetiaan: sejauh mana hal itu merupakan tindakan berpaling dari hubungan kita yang paling bernilai.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Apakah perselingkuhan dalam dunia realitas virtual (VR) dapat dinilai sebagai pengkhianatan moral terhadap pasangan di dunia nyata?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Ya, karena niat batin, keterikatan emosional, dan pelanggaran komitmen kepercayaan tetap terjadi secara nyata.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Tidak, karena tidak ada kontak fisik nyata dan tidak ada konsekuensi biologis material.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Tergantung pada apakah pasangan di dunia nyata mengetahui hal tersebut dan merasa tersakiti.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Tidak, dunia virtual adalah ruang eksperimentasi fantasi yang bebas dari batas norma etika konvensional.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="027-duties-done.html" class="related-link-card"><span>№ 027</span> <span>Kewajiban yang tertunaikan</span></a><a href="044-till-death-us-do-part.html" class="related-link-card"><span>№ 044</span> <span>Hingga maut memisahkan kita</span></a><a href="091-no-one-gets-hurt.html" class="related-link-card"><span>№ 091</span> <span>Tak ada yang tersakiti</span></a><a href="096-family-first.html" class="related-link-card"><span>№ 096</span> <span>Keluarga yang utama</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="003-the-indian-and-the-ice.html" class="nav-arrow-btn">&larr; 003. Orang India dan es</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="005-the-pig-that-wants-to-be-eaten.html" class="nav-arrow-btn">005. Babi yang ingin dimakan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

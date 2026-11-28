@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>016. Balapan kura-kura — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F7F2FB;
+      color: #65348E;
+      border: 1px solid #DCCCEB;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#016" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Logika & Paradoks</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 016</div>
+      <h1>Balapan kura-kura</h1>
+      <div class="en-title">Judul Asli: "Racing tortoises" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>680 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Selamat datang di Perlombaan Lari Akbar Manusia Lawan Kura-kura Athena. Nama saya Zeno dan saya akan menjadi komentator Anda dalam balapan akbar ini. Namun harus saya katakan, hasil perlombaan ini sudah pasti dan tak terbantahkan. Achilles telah melakukan kesalahan fatal dengan memberi Tarquin si kura-kura jarak awal sejauh 100 yard di depan.</p><p>Biar saya jelaskan. Taktik Tarquin adalah terus bergerak maju tanpa henti, betapa pun lambatnya. Jika Achilles ingin menyalip Tarquin, pertama-tama ia harus mencapai titik tempat Tarquin berada saat perlombaan dimulai. Itu akan memakan waktu beberapa detik baginya. Dalam rentang waktu tersebut, Tarquin telah merangkak maju sedikit dan akan berada pada jarak pendek di depan Achilles. Sekarang, jika Achilles ingin menyalip Tarquin, ia harus terlebih dahulu mencapai titik tempat Tarquin berada tadi. Namun dalam waktu yang dibutuhkan Achilles untuk mencapai titik itu, Tarquin kembali bergerak maju sedikit. Jadi, sekali lagi Achilles harus mencapai titik baru tempat Tarquin berada sekarang demi menyalipnya, dan dalam waktu itu, Tarquin kembali bergerak maju lagi. Dan seterusnya. Anda tentu paham gambarannya.</p><p>Secara logis dan matematis sungguh mustahil bagi Achilles untuk menyalip makhluk tersebut. Kendati demikian, sudah terlambat untuk memasang taruhan Anda pada si kura-kura sekarang, karena mereka sudah bersiap di garis start, dan... perlombaan dimulai! Achilles kian mendekat... mendekat... makin mendekat... Achilles telah menyalip si kura-kura! Sungguh tak bisa kupercaya! Ini mustahil!</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Paradoks kuno tentang Achilles dan Kura-kura, diatribusikan kepada Zeno (lahir sekitar 488 SM)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Penjelasan Zeno tentang mengapa Achilles tidak dapat menyalip kura-kura merupakan sebuah paradoks, karena penjelasan itu membawa kita pada kesimpulan bahwa dua hal yang saling bertentangan sama-sama benar. Argumen logisnya tampak membuktikan bahwa Achilles tidak bisa menyalip kura-kura, namun pengalaman indrawi memberi tahu kita bahwa tentu saja ia bisa. Anehnya, tampaknya tidak ada yang salah baik dengan argumen tersebut maupun dengan apa yang dikatakan oleh pengalaman kita.</p><p>Sebagian orang mengira mereka dapat menemukan cacat dalam argumen tersebut. Argumen ini hanya bekerja jika Anda mengasumsikan bahwa ruang dan waktu adalah kesatuan kontinu (*continuous wholes*) yang dapat dibagi-bagi menjadi bagian-bagian yang semakin kecil tanpa batas (*ad infinitum*). Hal ini karena argumen tersebut bergantung pada gagasan bahwa selalu ada rentang ruang, betapa pun kecilnya, yang akan dilintasi kura-kura sejauh jarak tertentu, betapa pun pendeknya, dalam periode waktu, betapa pun singkatnya, yang dibutuhkan Achilles untuk mencapai tempat kura-kura itu berada sebelumnya. Barangkali asumsi inilah yang keliru. Pada akhirnya Anda akan mencapai suatu titik dalam ruang dan waktu yang tidak dapat dipecah-pecah menjadi lebih kecil lagi.</p><p>Akan tetapi, asumsi tandingan ini pun justru melahirkan paradoks-paradoks lain. Masalah dari gagasan ini adalah klaimnya bahwa satuan ruang terkecil pada hakikatnya tidak memiliki ekstensi (*extension*—panjang, tinggi, atau lebar), karena jika satuan itu memiliki ekstensi, maka ia semestinya masih bisa dibagi lebih lanjut dan kita akan kembali terperosok ke dalam masalah paradoks perlombaan tadi. Namun, bagaimana mungkin ruang—yang jelas-jelas memiliki dimensi ekstensi—tersusun atas satuan-satuan yang sendirinya tidak memiliki ekstensi? Masalah yang persis sama terjadi pada waktu. Jika satuan waktu terkecil tidak memiliki durasi sehingga tidak dapat dibagi lagi, bagaimana mungkin waktu secara keseluruhan memiliki durasi?</p><p>Maka kita pun ditinggalkan bersama paradoks dari segala paradoks: dua buah paradoks yang keduanya tampak sahih, namun jika keduanya benar, akan membuat satu-satunya dua kemungkinan yang ada menjadi mustahil. Bingung? Jangan cemas—Anda memang seharusnya bingung. Tidak ada jalan keluar yang sederhana. Pemecahannya sesungguhnya menuntut analisis matematika yang cukup rumit.</p><p>Dan barangkali inilah pelajaran sejati dari perlombaan kura-kura: berteori di atas kursi empuk (*armchair theorising*) dengan menggunakan logika dasar merupakan panduan yang tidak dapat diandalkan untuk memahami hakikat fundamental alam semesta. Namun hal itu sendiri merupakan pelajaran yang menyadarkan, karena kita selalu mengandalkan logika dasar sepanjang waktu untuk mendeteksi inkonsistensi dan kelemahan dalam berargumen. Bukan logika itu sendiri yang bersalah: pemecahan yang lebih rumit terhadap paradoks-paradoks seperti ini justru bergantung pada kepatuhan teguh terhadap hukum-hukum logika. Kesulitannya terletak pada penerapannya.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Bagaimana strategi nalar paling tajam untuk mengurai paradoks atau dilema keputusan dalam "Balapan kura-kura"?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Periksa premis dasar secara cermat guna menemukan kekeliruan asumsi atau kategori yang tersembunyi.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Terapkan aturan formal logika simbolik secara ketat tanpa terdistorsi oleh intuisi bahasa sehari-hari.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Akui bahwa bahasa manusia memiliki batas ketaksaan yang tidak dapat disederhanakan secara biner.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Gunakan pendekatan probabilitas matematis untuk menentukan pilihan keputusan dengan ekspektasi nilai tertinggi.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="006-wheel-of-fortune.html" class="related-link-card"><span>№ 006</span> <span>Roda keberuntungan</span></a><a href="042-take-the-money-and-run.html" class="related-link-card"><span>№ 042</span> <span>Ambil uangnya dan lari</span></a><a href="070-an-inspector-calls.html" class="related-link-card"><span>№ 070</span> <span>Seorang inspektur datang</span></a><a href="094-the-sorites-tax.html" class="related-link-card"><span>№ 094</span> <span>Pajak Sorites</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="015-ordinary-heroism.html" class="nav-arrow-btn">&larr; 015. Kepahlawanan biasa</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="017-the-torture-option.html" class="nav-arrow-btn">017. Opsi penyiksaan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

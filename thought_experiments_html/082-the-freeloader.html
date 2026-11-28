@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>082. The freeloader - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #082</div>
+      <h1>082. The freeloader</h1>
+      
+      <div class="nav-bar">
+  <div><a href="081-sense-and-sensibility.html" class="nav-btn">← 081. Sense and sensibility</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="083-the-golden-rule.html" class="nav-btn">083. The golden rule →</a></div>
+</div>
+
+      <div class="content">
+        <p>Eleanor was delighted with her new broadband connection. Having been used only to dial-up, she loved the fact that now her internet connection was always on, and also that surfing and downloading was so much quicker. And it was a bonus that it happened to be completely free. Well, to say it was free was perhaps a little misleading. Eleanor paid nothing for the service because she was using her neighbour&#x27;s WiFi connection, otherwise known as a wireless Local Area Network. This enabled any computer within a limited range, as long as it had the right software and hardware, to connect without cables to a broadband internet connection. It so happened that Eleanor&#x27;s apartment was close enough to her neighbour&#x27;s for her to use his connection. Eleanor didn&#x27;t see this as theft. The neighbour had the connection anyway. And she was using only his excess bandwidth. In fact, a neat piece of software called Good Magpie made sure that her use of the connection never slowed her neighbour down by more than a negligible amount. So she got the benefits of his connection, but he didn&#x27;t suffer as a result. What could be wrong with that? Lots of people with WiFi capabilities on their laptops or handheld devices &#x27;borrow&#x27; bandwidth on an occasional, ad hoc basis. Needing a connection on the go, they walk the streets looking for a wireless LAN signal, and then stop and collect their email. The companies or individuals whose connections they use never know, nor suffer any drop in performance as a result. Eleanor is engaged in something much more systematic. She is using her neighbour&#x27;s connection as her everyday means of accessing the internet. He pays while she plays. That seems extremely unfair. But Eleanor&#x27;s actions do not have any bad effect on her neighbour. He has to pay for his connection anyway, and her usage doesn&#x27;t interfere with his. Looked at in that light, Eleanor is no more a thief than someone who uses the shade cast by a tree in a neighbour&#x27;s garden. This is a particular example of the freeloader problem. Freeloaders take the benefits of the actions of others without contributing to them. Sometimes, freeloading diminishes the total sum of the benefits available, and in these cases it is not hard to see why freeloading is wrong. But on other occasions, the freeloader is, in effect, enjoying a surplus benefit and not taking anything away from anyone. There are countless examples of such freeloading. A community organises a free concert in the park, which someone comes across by chance and enjoys at the very edge of the crowd, depriving nobody of their pleasure. But she makes no donation to the costs when the bucket comes round. Someone else illegally downloads from the internet a song which they would never buy. The artist is not deprived of any income since, had she been forced to pay, the downloader wouldn&#x27;t have bothered. But she nevertheless enjoys the song. If freeloading is a crime, it seems to be a genuinely victimless one. What then is wrong with it? Perhaps the key is not to focus on individual instances of freeloading, but patterns of behaviour. For example, we may not care that someone uses our WiFi connection, if it is understood that we might use other people&#x27;s in the same circumstances. Similarly, it might be fine to pay nothing for a free concert you stumble across, if you make voluntary contributions to others you set out to visit. As long as there is as much give as take in the long run, freeloading itself is unobjectionable. In Eleanor&#x27;s case, however, it is all take and no give. She is not offering to host the connection herself some time in the future. She is therefore not freeloading in the spirit of mutual cooperation which would make her usage acceptable. Her actions manifest a lack of thought for others. Still, even if we think this is a little selfish, isn&#x27;t it still true to say that her wrongdoing is very minor? In fact, wouldn&#x27;t any condemnation stronger than saying that she&#x27;s been a bit cheeky indicate that we had allowed ourselves to get too uptight about a completely harmless theft?</p>
+        
+        
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="014-bank-error-in-your-favour.html" class="see-also-card"><strong>014.</strong> Bank error in your favour</a>
+<a href="034-dont-blame-me.html" class="see-also-card"><strong>034.</strong> Don&#x27;t blame me</a>
+<a href="044-till-death-us-do-part.html" class="see-also-card"><strong>044.</strong> Till death us do part</a>
+<a href="060-do-as-i-say-not-as-i-do.html" class="see-also-card"><strong>060.</strong> Do as I say, not as I do</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="081-sense-and-sensibility.html" class="nav-btn">← 081. Sense and sensibility</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="083-the-golden-rule.html" class="nav-btn">083. The golden rule →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

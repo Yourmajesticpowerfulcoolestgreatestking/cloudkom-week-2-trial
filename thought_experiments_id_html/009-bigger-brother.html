@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>009. Bigger Brother — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F2FAF4;
+      color: #286D38;
+      border: 1px solid #BEE0CA;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#009" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Politik & Keadilan</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 009</div>
+      <h1>Bigger Brother</h1>
+      <div class="en-title">Judul Asli: "Bigger Brother" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>712 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Untuk seri ke-73 dari Big Brother, para produser telah memperkenalkan sebuah mainan baru yang luar biasa canggih: Pierre. Konsultan psikologi acara tersebut menjelaskan cara kerjanya.</p><p>'Sebagaimana Anda ketahui, otak adalah mesin penggerak pikiran dan tindakan, dan otak sepenuhnya bersifat fisik. Pemahaman kita tentang hukum-hukum fisika sedemikian rupa sehingga kita kini dapat memprediksi secara akurat bagaimana otak manusia akan bereaksi—dan dengan demikian bagaimana manusia akan berpikir—dalam merespons peristiwa-peristiwa di lingkungan mereka.</p><p>'Saat memasuki stasiun luar angkasa Big Brother, sebuah pemindai otak memetakan kondisi otak seluruh peserta. Komputer super kami, Pierre, memantau berbagai stimulus yang dialami para kontestan dan kemudian mampu memprediksi bagaimana perilaku mereka di masa depan.</p><p>'Tentu saja, semua ini sedemikian rumit sehingga ada batasan-batasan ketat. Itulah mengapa teknologi ini bekerja paling baik dalam lingkungan tertutup yang terkontrol seperti stasiun luar angkasa Big Brother, dan juga mengapa prediksi hanya dapat dibuat untuk beberapa saat ke depan, karena kesalahan-kesalahan kecil dalam prediksi akan segera berlipat ganda menjadi kesalahan besar. Namun para penonton akan menikmati melihat komputer memprediksi bagaimana para kontestan akan bereaksi. Dalam arti tertentu, kita akan mengetahui isi pikiran mereka lebih baik daripada mereka sendiri.'</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Tesis deterministik dari matematikawan Prancis Pierre-Simon Laplace (1749–1827)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Ilmuwan Prancis Pierre Laplace mengemukakan bahwa jika kita mengetahui baik hukum-hukum fisika maupun letak setiap partikel di alam semesta, kita akan mampu memprediksi segala hal yang akan terjadi di masa depan. Teori kuantum telah menunjukkan bahwa gagasan tersebut keliru, karena tidak semua proses kausal secara ketat ditentukan oleh kondisi-kondisi sebelumnya. Terdapat lebih banyak ketidaktertentuan di alam semesta daripada yang diasumsikan Laplace.</p><p>Kendati demikian, efek-efek kuantum hanya terjadi pada tingkat yang paling renik, dan sebagian besar objek di dunia nyata bekerja seolah-olah mereka sepenuhnya ditentukan oleh sebab-sebab terdahulu, persis seperti yang dipikirkan Laplace. Oleh karena itu, tampaknya mungkin bagi kita untuk mengadopsi sudut pandang yang lebih sederhana daripada pengamat serbatahu ala Laplace dan membuat prediksi-prediksi yang lebih bersahaja. Singkatnya, komputer Big Brother masih merupakan sebuah kemungkinan teoretis.</p><p>Menyaksikan acara tersebut dengan bantuan prediksi Pierre bisa menjadi hal yang sangat meresahkan. Kita akan melihat orang-orang berperilaku berulang kali persis seperti yang diprediksikan oleh komputer yang hanya memiliki pengetahuan tentang kondisi fisik otak dan lingkungan mereka. Para kontestan akan mengambil keputusan yang telah dihitung oleh komputer sebagai keputusan yang pasti akan mereka buat. Pendek kata, mereka akan tampak bukan sebagai agen bebas yang membuat pilihan-pilihan otonom, melainkan sebagai automata.</p><p>Bagaimana seharusnya kita menanggapi prospek ini? Salah satu caranya adalah dengan menyangkal kemungkinannya. Manusia memiliki kehendak bebas, dan itu berarti tidak ada komputer yang akan pernah bisa melakukan apa yang kita bayangkan dilakukan oleh Pierre. Namun, tanggapan ini terlihat seperti contoh dari penolakan semata terhadap apa yang tidak kita sukai. Kita perlu mengetahui mengapa Pierre tidak mungkin ada, bukan sekadar diberitahu bahwa ia tidak mungkin.</p><p>Rujukan ke ketidaktertentuan kuantum tidak akan memadai. Sekalipun benar bahwa teori kuantum memperkenalkan lebih banyak ketidakterdugaan daripada yang diizinkan dalam eksperimen pikiran kita, yang dilakukannya hanyalah mengganti proses kausal yang sepenuhnya dapat diprediksi dengan proses yang mengandung elemen-elemen acak yang tak terduga. Namun tindakan kita tidak lantas menjadi lebih bebas jika tindakan itu merupakan akibat dari proses kausal yang acak daripada jika tindakan itu merupakan akibat dari proses yang ditentukan secara ketat. Kehendak bebas tampaknya menuntut agar kita melepaskan diri dari rantai kausal fisik sama sekali. Dan tampaknya, hal itu mustahil kita lakukan.</p><p>Tanggapan kedua adalah menerima bahwa Pierre itu mungkin, namun berargumen bahwa kehendak bebas, dalam arti yang penting, tidak terancam olehnya. Salah satu jalur yang memungkinkan adalah dengan memisahkan gagasan tentang keterprediksian dan kebebasan. Kita sering kali dapat memprediksi, misalnya, makanan atau minuman apa yang akan dipesan oleh teman kita, tetapi kita tidak menganggap bahwa pilihan mereka karenanya tidak bebas. Jika itu benar, mengapa kita harus berpikir bahwa kemampuan memprediksi seluruh perilaku seseorang akan membuktikan bahwa mereka tidak bebas?</p><p>Tetapi akankah hal itu benar-benar menyelamatkan kehendak bebas? Apakah kebebasan itu jika bukan kemampuan untuk melakukan apa yang Anda pilih, terlepas dari apa pun yang telah terjadi hingga saat pilihan itu dibuat?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Apakah negara dibenarkan mengawasi seluruh aktivitas dan data warga secara total tanpa henti demi mewujudkan masyarakat bebas kejahatan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Tidak dibenarkan, karena privasi dan kebebasan sipil adalah hak asasi fundamental yang tidak boleh digadaikan demi keamanan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Dibenarkan, karena keselamatan jiwa dan ketertiban umum adalah tujuan tertinggi dari pendirian negara.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Dibenarkan hanya bagi warga yang memiliki catatan mencurigakan atau berpotensi melanggar hukum.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Tergantung pada apakah algoritma pengawas dikendalikan secara transparan oleh perwakilan publik.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="036-pre-emptive-justice.html" class="related-link-card"><span>№ 036</span> <span>Keadilan pencegahan</span></a><a href="039-the-chinese-room.html" class="related-link-card"><span>№ 039</span> <span>Kamar Cina</span></a><a href="064-nipping-the-bud.html" class="related-link-card"><span>№ 064</span> <span>Memotong sejak tunas</span></a><a href="092-autogovernment.html" class="related-link-card"><span>№ 092</span> <span>Pemerintahan otomatis</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="008-good-god.html" class="nav-arrow-btn">&larr; 008. Tuhan yang baik</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="010-the-veil-of-ignorance.html" class="nav-arrow-btn">010. Selubung ketidaktahuan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>013. Black, white and red all over - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #013</div>
+      <h1>013. Black, white and red all over</h1>
+      
+      <div class="nav-bar">
+  <div><a href="012-picasso-on-the-beach.html" class="nav-btn">← 012. Picasso on the beach</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="014-bank-error-in-your-favour.html" class="nav-btn">014. Bank error in your favour →</a></div>
+</div>
+
+      <div class="content">
+        <p>Mary knows everything there is to know about the colour red. As a scientist, it has been her life&#x27;s work. If you want to know why we can&#x27;t see infrared, why tomatoes are red or why red is the colour of passion, Mary is your woman. All this would be unremarkable, if it weren&#x27;t for the fact that Mary is an achromat: she has no colour vision at all. The world, for Mary, looks like a black and white movie. Now, however, all that is to change. The cones on her retina are not themselves defective, it is simply that the signals are not processed by the brain. Advances in neurosurgery now mean that this can be fixed. Mary will soon see the world in colour for the first time. So despite her wide knowledge, perhaps she doesn&#x27;t know everything about the colour red after all. There is one thing left for her to find out: what red looks like.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>&#x27;What Mary Didn&#x27;t Know&#x27; by Frank Jackson, republished in The Nature of Mind, edited by David Rosenthal (Oxford University Press, 1991)</em>
+</div>
+        <p>Most educated people don&#x27;t have much time for the view that mind and body are two different kinds of stuff, which somehow coexist side by side. The idea that we have an immaterial soul that inhabits our animal bodies – a ghost in the machine – is outmoded, implausible and anti- scientific. Simply rejecting one erroneous worldview, however, does not guarantee you will be left with a true one. If you kick out mind–body dualism, what is to replace it? The obvious candidate is physicalism: there is only one kind of stuff, physical stuff, and everything, including the human mind, is made of it. For sure, this &#x27;stuff&#x27; may turn out to be energy rather than little sub-atomic billiard balls, but whatever chairs are made of, everything else is made of too.</p>
+<p>And so it may be. But physicalist zeal can go too far. Even if there is just one class of &#x27;stuff&#x27;, that doesn&#x27;t necessarily mean the word can be understood in entirely physical terms. This is what the story of Mary illustrates. As a scientist, Mary knows everything about red in physical terms. Yet there is something she doesn&#x27;t know: what it looks like. No scientific account of the world can give her this knowledge. Science is objective, experimental, quantitative; sense experience – indeed all mental experience – is subjective, experiential and qualitative. What this seems to show is that no physical description of the world, however complete, can capture what goes on in our minds. As philosophers put it, the mental is irreducible to the physical. This presents a challenge to physicalists. How can it be true both that there is nothing in the world apart from physical stuff, and yet the same time, that there are mental events that cannot be explained in physical terms? Is this a case of jumping out of the dualist frying pan into the physicalist fire? Let us imagine that Mary is herself a physicalist. What might she say? Perhaps she would start by pointing out that there is a difference between appearances and reality: there is a way things are and a way they appear to be. Science concerns itself with the former, not the latter, because knowledge is always of how things are, not as they merely seem to be. Mary knows everything about what red is, she just doesn&#x27;t &#x27;know&#x27; how it appears to most people. She does know how it appears to her, of course, which is like a particular shade of grey. So when Mary sees colour for the first time, the world will appear a new way for her. But is it true to say she will know anything new about it? It may seem natural to say she now &#x27;knows&#x27; what red looks like. But sometimes our ordinary ways of talking can blind us to the subtler distinctions a philosopher should take care to make.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="021-land-of-the-epiphens.html" class="see-also-card"><strong>021.</strong> Land of the Epiphens</a>
+<a href="041-getting-the-blues.html" class="see-also-card"><strong>041.</strong> Getting the blues</a>
+<a href="059-the-eyes-have-it.html" class="see-also-card"><strong>059.</strong> The eyes have it</a>
+<a href="073-being-a-bat.html" class="see-also-card"><strong>073.</strong> Being a bat</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="012-picasso-on-the-beach.html" class="nav-btn">← 012. Picasso on the beach</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="014-bank-error-in-your-favour.html" class="nav-btn">014. Bank error in your favour →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

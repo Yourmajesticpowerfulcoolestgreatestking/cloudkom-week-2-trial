@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>049. Lubang dalam Jumlah Bagian-Bagiannya — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F7F2FB;
+      color: #65348E;
+      border: 1px solid #DCCCEB;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#049" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Logika & Paradoks</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 049</div>
+      <h1>Lubang dalam Jumlah Bagian-Bagiannya</h1>
+      <div class="en-title">Judul Asli: "The hole in the sum of the parts" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>693 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Barbara dan Wally melompat ke dalam taksi di stasiun Oxford. "Kami sedang terburu-buru," kata Barbara. "Kami baru saja selesai menjelajahi London dan akan menuju ke Stratford-upon-Avon siang ini. Jadi tolong tunjukkan saja universitasnya kepada kami, lalu bawa kami kembali ke stasiun."</p><p>Sopir taksi itu tersenyum dalam hati, menyalakan argo, dan menantikan argo yang mahal. Ia membawa mereka berkeliling ke seluruh penjuru kota. Ia memperlihatkan museum Ashmolean dan Pitt Rivers, serta kebun botani, museum sejarah alam, dan sejarah sains. Turnya tidak hanya mencakup perpustakaan Bodleian yang tersohor, tetapi juga perpustakaan Radcliffe, Sackler, dan Taylor yang kurang dikenal. Ia menunjukkan kepada mereka semua tiga puluh sembilan kolese serta tujuh asrama privat permanen.</p><p>Ketika ia akhirnya berhenti kembali di stasiun, argo menunjukkan tarif £64,30.</p><p>"Pak, Anda ini penipu!" protes Wally. "Anda menunjukkan kepada kami kolese-kolese, perpustakaan-perpustakaan, dan museum-museum itu. Tapi sialan, kami ingin melihat universitasnya!"</p><p>"Tapi universitas itu ya gabungan dari kolese, perpustakaan, dan museum-museum tadi!" jawab sang sopir taksi dengan nada kesal.</p><p>"Anda kira kami bisa dibodohi begitu saja?" sergah Barbara. "Hanya karena kami turis Amerika, bukan berarti kami bodoh!"</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Bab 1 dari The Concept of Mind karya Gilbert Ryle (Hutchinson, 1949)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Reputasi turis Amerika di Inggris yang dicap berisik, lancang, dan bodoh sebenarnya agak tidak adil. Salah satu alasannya, berapa banyak orang Inggris yang mau dinilai hanya berdasarkan perilaku para pelancong mereka di Costa del Sol?</p><p>Kisah singkat ini tidak dimaksudkan sebagai serangan terhadap orang Amerika, melainkan sebagai contoh gamblang dari suatu bentuk kesesatan berpikir yang bahkan menjebak pikiran-pikiran paling cerdas sekalipun. Barbara dan Wally telah melakukan apa yang disebut oleh filsuf Oxford, Gilbert Ryle, sebagai kesalahan kategori (*category mistake*). Mereka menganggap Universitas Oxford sebagai jenis entitas yang sama dengan kolese, perpustakaan, dan museum yang menyusunnya: sebuah institusi yang bertempat di satu bangunan fisik tertentu. Namun universitas sama sekali bukan hal semacam itu. Tidak ada satu tempat atau gedung tunggal yang dapat Anda tunjuk dan Anda katakan, "itulah universitasnya". Universitas, sebagaimana dikatakan dengan tepat oleh sang sopir taksi, adalah institusi tempat semua bangunan dan bagian individual itu bernaung.</p><p>Namun hal itu tidak berarti bahwa universitas adalah suatu kehadiran gaib seperti hantu yang secara misterius menyatukan semua kolese, perpustakaan, dan bagian-bagian lainnya. Menganggap demikian berarti melakukan kesalahan kategori yang lain lagi. Universitas bukanlah entitas material tunggal maupun entitas immaterial tunggal. Kita tidak boleh disesatkan oleh bahasa dan berasumsi bahwa karena ia merupakan kata benda tunggal (*singular noun*), maka ia pasti merujuk pada objek tunggal (*singular object*).</p><p>Ryle berpendapat bahwa cara paling umum dalam memikirkan budi atau pikiran (*mind*) melakukan kesalahan kategori yang serupa. Sekali lagi, kita memiliki sebuah kata benda tunggal—pikiran atau budi—sehingga kita cenderung berpikir pasti ada satu benda tunggal yang dinamai oleh kata benda tersebut. Namun jika kita berpikir demikian, kita akan berakhir pada salah satu dari dua kemustahilan. Entah kita menyimpulkan bahwa pikiran adalah otak—hal yang mustahil karena otak memiliki massa dan volume, sedangkan pikiran tidak memilikinya—atau kita menyimpulkan bahwa pikiran pastilah suatu entitas immaterial, semacam "hantu di dalam mesin" biologis (*ghost in the machine*) yang berupa tubuh kita.</p><p>Kita dapat terhindar dari keharusan memilih salah satu jawaban yang tidak masuk akal ini begitu kita menyadari bahwa pikiran sama sekali bukanlah suatu objek tunggal. Mengatakan bahwa sesuatu memiliki budi atau pikiran berarti mengatakan bahwa ia berkehendak, berhasrat, memahami, berpikir, dan sebagainya. Karena kita melakukan semua hal ini, kita mengatakan kita memiliki pikiran. Namun hal itu tidak menuntut kita untuk mengidentifikasi suatu objek fisik atau metafisik tertentu sebagai sang pikiran itu sendiri. Ini tidak lebih misterius daripada klaim bahwa universitas adalah apa yang memiliki kolese, perpustakaan, dan seterusnya, sekalipun tidak ada objek tersendiri yang disebut "universitas".</p><p>Ini adalah pemecahan yang rapi atas persoalan klasik. Terlepas dari apakah gagasan ini benar-benar memecahkan—atau mungkin melarutkan—masalah budi (*problem of mind*), konsep kesalahan kategori adalah benteng pertahanan yang sangat berguna untuk mencegah kerancuan antara ciri-ciri bahasa dan ciri-ciri dunia nyata.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Bagaimana strategi nalar paling tajam untuk mengurai paradoks atau dilema keputusan dalam "Lubang dalam Jumlah Bagian-Bagiannya"?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Periksa premis dasar secara cermat guna menemukan kekeliruan asumsi atau kategori yang tersembunyi.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Terapkan aturan formal logika simbolik secara ketat tanpa terdistorsi oleh intuisi bahasa sehari-hari.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Akui bahwa bahasa manusia memiliki batas ketaksaan yang tidak dapat disederhanakan secara biner.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Gunakan pendekatan probabilitas matematis untuk menentukan pilihan keputusan dengan ekspektasi nilai tertinggi.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="024-squaring-the-circle.html" class="related-link-card"><span>№ 024</span> <span>Lingkaran Persegi</span></a><a href="031-just-so.html" class="related-link-card"><span>№ 031</span> <span>Begitu saja</span></a><a href="062-i-think-therefore.html" class="related-link-card"><span>№ 062</span> <span>Aku berpikir, maka?</span></a><a href="083-the-golden-rule.html" class="related-link-card"><span>№ 083</span> <span>Kaidah emas</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="048-evil-genius.html" class="nav-arrow-btn">&larr; 048. Jenius Jahat</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="050-the-good-bribe.html" class="nav-arrow-btn">050. Suap yang Baik &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

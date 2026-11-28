@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>022. The lifeboat - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #022</div>
+      <h1>022. The lifeboat</h1>
+      
+      <div class="nav-bar">
+  <div><a href="021-land-of-the-epiphens.html" class="nav-btn">← 021. Land of the Epiphens</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="023-the-beetle-in-the-box.html" class="nav-btn">023. The beetle in the box →</a></div>
+</div>
+
+      <div class="content">
+        <p>&#x27;Right,&#x27; said Roger, the self-appointed captain of the lifeboat. &#x27;There are twelve of us on this vessel, which is great, because it can hold up to twenty. And we have plenty of rations to last until someone comes to get us, which won&#x27;t be longer than twenty-four hours. So, I think that means we can safely allow ourselves an extra chocolate biscuit and a shot of rum each. Any objections?&#x27; &#x27;Much as I&#x27;d doubtless enjoy the extra biscuit,&#x27; said Mr Mates, &#x27;shouldn&#x27;t our main priority right now be to get the boat over there and pick up the poor drowning woman who has been shouting at us for the last half hour?&#x27; A few people looked down into the hull of the boat, embarrassed, while others shook their heads in disbelief. &#x27;I thought we had agreed,&#x27; said Roger. &#x27;It&#x27;s not our fault she&#x27;s drowning, and if we pick her up, we won&#x27;t be able to enjoy our extra rations. Why should we disrupt our cosy setup here?&#x27; There were grunts of agreement. &#x27;Because we could save her, and if we don&#x27;t she&#x27;ll die. Isn&#x27;t that reason enough?&#x27; &#x27;Life&#x27;s a bitch,&#x27; replied Roger. &#x27;If she dies, it&#x27;s not because we killed her. Anyone for a digestive?&#x27;</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>&#x27;Lifeboat Earth&#x27; by Onora O&#x27;Neill, republished in World Hunger and Moral Obligation, edited by W. Aiken and H. La Follette (Prentice-Hall, 1977)</em>
+</div>
+        <p>The lifeboat metaphor is pretty easy to translate. The boat is the affluent West and the drowning woman those dying of malnutrition and preventable disease in the developing world. And the attitude of the developed world is, on this view, as callous as Roger&#x27;s. We have enough food and medicine for everyone, but we would rather enjoy luxuries and let others die than forfeit our &#x27;extra biscuit&#x27; and save them. If the people on the lifeboat are grossly immoral, then so are we. The immorality is even more striking in another version of the analogy, in which the lifeboat represents the whole of the planet Earth and some people refuse to distribute the food to others already on board. If it seems cruel not to make the effort to get another person on to the boat, it seems even crueller to deny supplies to those already plucked from the water. The image is powerful and the message shocking. But does the analogy stand up? Some might say the lifeboat scenario neglects the importance of property rights. Goods are placed on a lifeboat for those who need them, and nobody has a greater claim to them than anyone else. So we start from the assumption that anything other than an equal distribution according to need is unfair unless proven otherwise. In the real world, however, food and other goods are not just sitting there waiting to be distributed. Wealth is created and earned. So if I refuse to give some of my surplus to someone else, I am not unfairly appropriating what is due to him, I am simply keeping what is rightfully mine. However, even if the analogy is altered to reflect this fact, the apparent immorality does not disappear. Let us imagine that all the food and supplies on the boat belong to the individuals in it. Nevertheless, once in the boat, and once the need of the drowning woman is recognised, wouldn&#x27;t it still be wrong to say, &#x27;Let her die. These biscuits are mine!&#x27;? As long as there is enough surplus to provide for her too, the fact that she is dying should make us give up some of our privately owned provisions for her. The UN has set a target for developed countries to give 0.7 per cent of their GDP to overseas aid. Few have met it. For the vast majority of people, to give even 1 per cent of their income to help the impoverished would have a negligible effect on their quality of life. The lifeboat analogy suggests that it is not so much that we would be good people if we did so, but that we are terribly wrong not to.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="010-the-veil-of-ignorance.html" class="see-also-card"><strong>010.</strong> The veil of ignorance</a>
+<a href="055-sustainable-development.html" class="see-also-card"><strong>055.</strong> Sustainable development</a>
+<a href="087-fair-inequality.html" class="see-also-card"><strong>087.</strong> Fair inequality</a>
+<a href="100-the-nest-cafe.html" class="see-also-card"><strong>100.</strong> The Nest Café</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="021-land-of-the-epiphens.html" class="nav-btn">← 021. Land of the Epiphens</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="023-the-beetle-in-the-box.html" class="nav-btn">023. The beetle in the box →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

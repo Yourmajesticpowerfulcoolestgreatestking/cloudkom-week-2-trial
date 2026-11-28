@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>090. Something we know not what - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #090</div>
+      <h1>090. Something we know not what</h1>
+      
+      <div class="nav-bar">
+  <div><a href="089-kill-and-let-die.html" class="nav-btn">← 089. Kill and let die</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="091-no-one-gets-hurt.html" class="nav-btn">091. No one gets hurt →</a></div>
+</div>
+
+      <div class="content">
+        <p>George Bishop stared intently at the bowl of oranges before him and then thought it into thin air. He started by making an obvious distinction between the features of the oranges that are mere appearances and those properties that they really have. The colour, for example, is a mere appearance: we know that the colourblind, or animals with different physiologies, see something very different from the normal human experience of &#x27;orange&#x27;. The tastes and smell are also mere appearances, as these too vary according to who or what is perceiving the fruit, while the fruit itself remains the same. But as he started stripping away the &#x27;mere appearances&#x27; from the fruits, he found himself left with vanishingly little. Could he even talk about the actual size and shape of the fruits, when these features seem to depend on how his senses of sight and touch perceive them? To truly imagine the fruit in itself, independent of the mere appearances of sense perception, he was left with the vague idea of something, he knew not what. So what is the real fruit: this gossamer &#x27;something&#x27; or the collection of mere appearances after all?</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>The Principles of Human Knowledge by George Berkeley (1710)</em>
+</div>
+        <p>It doesn&#x27;t take much reflection to open up the distinction between appearances and reality. As infants, we are &#x27;naive realists&#x27;, assuming the world is just as it appears. As we grow up we learn to distinguish between the way things appear to our senses and the way they really are. Some of these – such as the difference between things which are genuinely small and those which are merely far away – are so obvious that they are scarcely remarked upon. Others, such as the way in which the taste or colour of a thing varies according to the perceiver, we know, even though in everyday life we ignore or forget it. As we develop a basic scientific understanding of the world, we probably come to see this difference in terms of the underlying atomic structure of objects and the way in which they appear to us. We may be dimly aware that this atomic structure itself is explained in terms of sub-atomic structure, but we need not bother ourselves with the details of our current best science. All we need to know is that the way things appear is a function of the interplay between our senses and the way they really are. All this is little more than mature common sense, but it is a common sense that glosses over some important details. Reality has been distinguished from appearances, yet we don&#x27;t have a clear idea what this reality is. No problem, you may think. The intellectual division of labour means that we leave this job to the scientists. Is it not the case, though, that scientists are as much in the world of appearances as we are? They too study what is presented to our five senses. The fact that they have instruments that allow them to examine what is not visible to the naked eye is a red herring. When I look through a telescope or microscope I am as stuck in the world of appearances as I am when I see with unaided vision. Scientists are not looking beyond the world of appearances; they are merely looking at that world more closely than we ordinarily do. This is a philosophical, not a scientific problem. We seem to understand the difference between the world of appearances and the world as it is, but it seems impossible to get behind appearances and see this &#x27;real&#x27; world. When we understand that the moon is far away, not tiny, or that the stick in water is not bent, we are not getting beyond appearances, we are merely learning how some appearances are more deceptive than others. This leaves us with a dilemma. Do we remain committed to the idea of a world beyond appearances, and accept that we have no idea what this world is, and can&#x27;t even imagine how we might come to know it? Or do we give up on the idea and accept that the only world we can live in and know is the world of appearances after all?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="028-the-nightmare-scenario.html" class="see-also-card"><strong>028.</strong> The nightmare scenario</a>
+<a href="051-living-in-a-vat.html" class="see-also-card"><strong>051.</strong> Living in a vat</a>
+<a href="081-sense-and-sensibility.html" class="see-also-card"><strong>081.</strong> Sense and sensibility</a>
+<a href="098-the-experience-machine.html" class="see-also-card"><strong>098.</strong> The experience machine</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="089-kill-and-let-die.html" class="nav-btn">← 089. Kill and let die</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="091-no-one-gets-hurt.html" class="nav-btn">091. No one gets hurt →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>025. Buridan&#x27;s an ass - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #025</div>
+      <h1>025. Buridan&#x27;s an ass</h1>
+      
+      <div class="nav-bar">
+  <div><a href="024-squaring-the-circle.html" class="nav-btn">← 024. Squaring the circle</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="026-pains-remains.html" class="nav-btn">026. Pain&#x27;s remains →</a></div>
+</div>
+
+      <div class="content">
+        <p>Buridan was very hungry indeed. It had all started with his resolution that every decision he made should be completely rational. The problem was that he had run out of food, but lived equidistant between two identical branches of the KwikE-Mart. Since he had no more reason to go to one rather than the other, he was caught in a state of perpetual suspension, unable to find any rational grounds for choosing either supermarket. As his stomach rumbling grew intolerable, he thought he had hit upon a solution. Since it was clearly irrational to starve himself to death, wouldn&#x27;t it be rational to make a random choice between the two Kwik-E-Marts? He should simply toss a coin, or see which direction he felt like heading off in. That was surely more rational than sitting at home and doing nothing. But would this course of action require him to break his rule about only making decisions that were completely rational? What his argument seemed to suggest is that it would be rational of him to make an irrational decision – such as one based on the toss of a coin. But is rational irrationality rational at all? Buridan&#x27;s plummeting blood sugar level made the question impossible to answer.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>The paradox of Buridan&#x27;s Ass, first discussed in the Middle Ages</em>
+</div>
+        <p>Nothing confers the illusion of profundity more effectively than a wisesounding paradox. How about, &#x27;To move forwards, one must step back&#x27;? Try making up your own. It&#x27;s easy to do. First, think of something you want to illuminate (knowledge, power, cats). Second, think of its opposite (ignorance, impotence, dogs). Finally, try to combine the two elements to suggest something wise. &#x27;The highest knowledge is knowledge of ignorance.&#x27; &#x27;Only the impotent know true power.&#x27; &#x27;To know the cat, know also the dog.&#x27; Well, it usually works. Buridan seems to have thought his way to something that sounds equally paradoxical: sometimes it is rational to do something irrational. Is this as empty as the injunction to know both cats and dogs, a genuine insight, or just plain incoherent? It might be thought that it can never be rational to do something irrational. Consider, for example, if the supposedly irrational thing is to make a decision on the toss of a coin. If we say it is rational to do this, what we must be saying is that making the decision on the toss of a coin is rational after all, not that it is an irrational act we are rational to perform. The apparent paradox is a result of a sloppiness of language. Tossing a coin is not necessarily an irrational way to make a decision, it is simply a nonrational one. That is to say, it is neither rational nor irrational, but a process into which rationality does not enter. Much of what we do is non-rational in this way. For example, if you prefer red wine to white, that is not irrational, but nor is it rational. The preference is not based on reasons at all, but on tastes. Once we accept this, the paradox disappears. Buridan&#x27;s conclusion is that it is sometimes rational to adopt non-rational procedures for decision-making. In his case, since reason cannot determine which supermarket he should visit, but he needs to visit one, it is perfectly reasonable to make a random selection. No paradox there. The moral of the story is, however, extremely important. Many people argue that rationality is overrated, because not everything we do can be explained or determined rationally. This is to use the right reasons to reach the wrong conclusion. Rationality remains sovereign because only reason can tell us when we should adopt rational or non-rational procedures. For example, if a herbal medicine works, then rationality may tell us we should take it, even if we cannot rationally explain how it works. But rationality would caution against taking homeopathic medicines, since there are no reasons to think they are effective. Accepting that it can be rational to be non-rational does not open the door to irrationality.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="006-wheel-of-fortune.html" class="see-also-card"><strong>006.</strong> Wheel of fortune</a>
+<a href="016-racing-tortoises.html" class="see-also-card"><strong>016.</strong> Racing tortoises</a>
+<a href="042-take-the-money-and-run.html" class="see-also-card"><strong>042.</strong> Take the money and run</a>
+<a href="094-the-sorites-tax.html" class="see-also-card"><strong>094.</strong> The Sorites tax</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="024-squaring-the-circle.html" class="nav-btn">← 024. Squaring the circle</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="026-pains-remains.html" class="nav-btn">026. Pain&#x27;s remains →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

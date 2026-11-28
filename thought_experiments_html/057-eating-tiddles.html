@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>057. Eating Tiddles - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #057</div>
+      <h1>057. Eating Tiddles</h1>
+      
+      <div class="nav-bar">
+  <div><a href="056-the-total-perspective-vortex.html" class="nav-btn">← 056. The total perspective vortex</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="058-divine-command.html" class="nav-btn">058. Divine command →</a></div>
+</div>
+
+      <div class="content">
+        <p>&#x27;Waste not, want not,&#x27; was Delia&#x27;s motto. She had a great respect for the thriftiness of her parents&#x27; generation, people who had lived through the war and most of their lives with relatively little. She had learned a lot from them, skills virtually no one her age had, such as how to skin a rabbit and make tasty, simple dishes from offal. So when she heard a scream of brakes one day outside her suburban semi in Hounslow, and went outside to find that Tiddles, the family cat, had been struck by a car, her first thoughts were not just of regret and sadness, but practicalities. The feline had been bashed but not run over. In effect, it was a lump of meat just waiting to be eaten. The pungent meat stew her family sat down to that evening was of a kind not found on many British dining tables today, but Delia&#x27;s family was used to eating cuts of meat that were no longer fashionable. She had told her husband what had happened, of course, and had always been direct with her children. Still, the youngest, Maisie, ate reluctantly and cast her mother occasional accusing glares over her steaming bowl. Delia was sympathetic, but the child surely had no reason to think she had done anything wrong.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>&#x27;Affect, culture and morality, or is it wrong to eat your dog?&#x27; by Jonathan Haidt, Silvia Helena Koller and Maria G. Dias in the Journal of Personality and Social Psychology, 65 (1973)</em>
+</div>
+        <p>The power of taboo is very strong. In the West, as in most of the world, most people eat meat with no moral qualms at all. Sometimes the flesh they dine on has been produced from animals kept in terrible conditions. Some farm animals, such as pigs, are more intelligent than many household pets.</p>
+<p>Yet eating certain types of meat is seen as repulsive. Many Britons think eating horses or dogs is barbaric, whereas British Muslims think it is eating pigs which is repellent. And eating pets is considered particularly repugnant. Rabbit stew is perfectly acceptable, just as long as it isn&#x27;t the rabbit you gave a name to and kept in a hutch. Is there any moral basis to these judgements, or are they no more than culturally conditioned reflex reactions? Assuming you are not an ethical vegetarian, in which case all meat eating would be wrong, it is hard to see how morality comes into it. And in the case of Delia, it may be more moral to eat the family cat. After all, we do think there is something immoral about wilfully wasting resources when so many in the world are poor. So if eating meat is not wrong, and a source of meat becomes available, discarding it would seem to be wrong – not, eating it. On this account, Delia is a kind of moral hero, doing the good deed most others do not have the courage to. It might be objected that to eat a pet is to betray the trust that the relationship with it was based on. You cannot just flip from being a friend and protector to pragmatic farmer. That is not only psychologically difficult, it also undermines the basis of the human–animal relationship. It is not difficult to imagine, however, a culture where eating pets, or even friends, is seen as the logical culmination of that relationship. In Philip Pullman&#x27;s His Dark Materials trilogy, the armoured bear, Iorek, honours his dead friend Lee Scoresby by eating him. Although most of the books&#x27; readers are children, Pullman says that they seem to have no problem accepting the naturalness of this. So perhaps the question of whether an animal is friend or food presents a false dichotomy. It is not only morally acceptable to eat our dead pets, it is culpably wasteful not to.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="005-the-pig-that-wants-to-be-eaten.html" class="see-also-card"><strong>005.</strong> The pig that wants to be eaten</a>
+<a href="017-the-torture-option.html" class="see-also-card"><strong>017.</strong> The torture option</a>
+<a href="035-last-resort.html" class="see-also-card"><strong>035.</strong> Last resort</a>
+<a href="091-no-one-gets-hurt.html" class="see-also-card"><strong>091.</strong> No one gets hurt</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="056-the-total-perspective-vortex.html" class="nav-btn">← 056. The total perspective vortex</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="058-divine-command.html" class="nav-btn">058. Divine command →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

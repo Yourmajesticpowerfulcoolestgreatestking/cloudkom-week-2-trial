@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>088. Amnesia Total — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0F5FD;
+      color: #1C5BB8;
+      border: 1px solid #C2D7F6;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#088" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Identitas & Memori</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 088</div>
+      <h1>Amnesia Total</h1>
+      <div class="en-title">Judul Asli: "Total lack of recall" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>701 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Arnold Conan baru saja menemukan fakta yang tidak menyenangkan: dia sama sekali bukan Arnold Conan. Atau lebih tepatnya, dulunya dia bukan orang itu. Semuanya terasa sangat membingungkan. Inilah penjelasan terbaik yang dapat ia pahami dari autobiografinya yang luar biasa aneh. Dia terlahir sebagai Alan E. Wood. Wood, menurut semua kesaksian, adalah pria yang sangat tidak menyenangkan: egois, mementingkan diri sendiri, kejam, dan tanpa ampun. Dua tahun lalu, Wood terjerat masalah besar dengan Biro Investigasi Negara (*State Bureau of Investigation* / SBI). Dia diberi pilihan: menghabiskan sisa hidupnya di penjara dengan keamanan maksimum, tempat mereka akan memastikan dia menjadi sasaran empuk narapidana lain; atau ingatannya dihapus dan digantikan dengan ingatan dari tokoh rekaan fiktif buatan para agen rahasia SBI. Dia memilih opsi yang kedua. Maka begitulah, Alan E. Wood dibius total, dan ketika dia terbangun, dia telah melupakan seluruh kehidupannya hingga saat itu. Sebagai gantinya, dia mengingat masa lalu yang sepenuhnya fiktif, yaitu masa lalu Arnold Conan, pria yang sekarang ia yakini sebagai dirinya. Conan telah memastikan bahwa semua ini adalah fakta. Namun dia masih belum tahu siapa dirinya sebenarnya: Wood atau Conan?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Film Total Recall, disutradarai oleh Paul Verhoeven (1990); cerpen 'We Can Remember It For You Wholesale' karya Philip K. Dick, dalam The Collected Short Stories of Philip K. Dick, Vol. 2 (Carol Publishing Corporation, 1990)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Sebagai sebuah krisis identitas, apa yang dialami Conan/Wood adalah yang paling parah. Tampaknya dia antara seseorang yang sangat tidak menyenangkan yang sama sekali tidak ia kenal, atau kreasi fiktif dari badan intelijen. Dia hampir pasti tidak ingin salah satu pun dari kedua kemungkinan itu menjadi kebenaran sejati.</p><p>Intuisi awal banyak orang adalah bahwa Conan sebenarnya adalah Alan E. Wood. Ini dapat dipahami. Identitas kita biasanya mengikuti otak dan raga fisik kita. Karena kehidupan organisme yang dinamai Alan E. Wood sejak lahir terus berlanjut tanpa terputus, dan tidak ada orang lain di muka bumi yang mengklaim nama tersebut, tampaknya Conan memang adalah Wood. Lagipula, jika dia bukan Wood, lantas di mana Wood? Tunjukkan mayatnya: tidak ada seorang pun yang telah dibunuh. Kasus ini juga diperkuat oleh pengetahuan bahwa Arnold Conan hanyalah ciptaan para agen dan ahli saraf. Apa pun yang ia ingat tentang masa kecilnya, misalnya, tidak pernah benar-benar terjadi. Conan tampak sama tidak nyatanya seperti halnya Wood itu nyata. Jadi, adakah keraguan bahwa Conan adalah Wood, kendati secara mental telah diubah hingga tak dapat dikenali lagi?</p><p>Dalam benak Conan/Wood sendiri, keraguan itu tentu ada. Sebab apa pun yang didiktekan oleh logika penalaran kita, dia merasa sebagai Conan, bukan Wood. Dia, misalnya, tidak akan merasakan keinginan apa pun untuk memulihkan diri lamanya. Bahkan, dia mungkin ngeri membayangkan bahwa dia akan kembali menjadi pria tak bermoral seperti dulu. Sebelum kita buru-buru menuduhnya sekadar menyangkal kenyataan, pertimbangkanlah bahwa dia telah hidup sebagai Conan selama dua tahun; tidak semua masa lalunya fiktif.</p><p>Pertimbangkan pula bagaimana seseorang bisa mengalami amnesia berat. Jika kepala Anda terbentur lalu Anda kehilangan seluruh ingatan masa lalu hingga dua tahun terakhir, Anda tentu berubah akibat pengalaman itu, tetapi Anda tidak serta-merta bertransformasi menjadi orang lain yang sepenuhnya berbeda. Jadi tidak sulit untuk melihat bagaimana Conan/Wood dapat dipandang sebagai Wood. Hanya saja Conan baru ada selama beberapa tahun, dan semua ingatannya sebelum masa itu adalah palsu. Fakta bahwa ia bermula sebagai ciptaan artifisial tidak meniadakan kenyataan bahwa ia telah hidup selama dua tahun sebagai manusia nyata.</p><p>Jika argumen dapat dibangun untuk kedua sisi, bagaimana kita memutuskan mana yang paling meyakinkan? Jika kita mengajukan pertanyaan berbeda, kita akan mendapatkan jawaban yang berbeda pula. Apakah teman-teman Wood mengenalinya sebagai orang yang dulu mereka kenal? Siapa yang diyakini istri baru Conan telah ia nikahi? Apa yang akan dituntut oleh para penagih utang Wood? Menurut Conan/Wood sendiri, siapakah dia? Alih-alih bertanya apa saja fakta objektifnya, mungkin kita seharusnya bertanya pertanyaan manakah dari semua ini yang paling penting, dan dengan demikian jawaban manakah yang patut kita terima.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Terkait persoalan eksistensial dalam "Amnesia Total", apa faktor penentu utama yang menjaga keutuhan identitas diri seseorang?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Keberlanjutan kesadaran psikologis, rangkaian memori masa lalu, dan karakter batin yang berkesinambungan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Keutuhan materi fisik raga biologis dan kontinuitas organisme tubuh yang sama sepanjang waktu.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Identitas diri adalah kesatuan jiwa rohani non-materiil yang mandiri dari perubahan jasmani.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsep diri adalah ilusi konvensional; manusia terus berubah tanpa ada substansi inti yang tetap.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="002-beam-me-up.html" class="related-link-card"><span>№ 002</span> <span>Pancarkan aku...</span></a><a href="030-memories-are-made-of-this.html" class="related-link-card"><span>№ 030</span> <span>Dari Inilah Ingatan Terbuat</span></a><a href="054-the-elusive-i.html" class="related-link-card"><span>№ 054</span> <span>Sang Aku yang Sukar Dipahami</span></a><a href="065-soul-power.html" class="related-link-card"><span>№ 065</span> <span>Kekuatan Jiwa</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="087-fair-inequality.html" class="nav-arrow-btn">&larr; 087. Ketimpangan yang Adil</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="089-kill-and-let-die.html" class="nav-arrow-btn">089. Membunuh dan Membiarkan Mati &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

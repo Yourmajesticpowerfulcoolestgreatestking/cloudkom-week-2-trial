@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>004. A byte on the side - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #004</div>
+      <h1>004. A byte on the side</h1>
+      
+      <div class="nav-bar">
+  <div><a href="003-the-indian-and-the-ice.html" class="nav-btn">← 003. The Indian and the ice</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="005-the-pig-that-wants-to-be-eaten.html" class="nav-btn">005. The pig that wants to be eaten →</a></div>
+</div>
+
+      <div class="content">
+        <p>Like many people who had been married for several years, Dick was bored with his relationship. There was no passion these days. In fact, Dick and his wife hardly slept together at all. However, Dick had no intention whatsoever of leaving his wife. He loved her and she was an excellent mother to their children. He knew full well what the usual solution to this problem was: have an affair. You simply accept that your wife satisfies some of your needs and your mistress others. But Dick really didn&#x27;t want to go behind his wife&#x27;s back, and he also knew that she could not deal with an open relationship, even if he could. So when Dick heard about Byte on the Side Inc. (&#x27;Even better than the real thing!&#x27;), he had to take it seriously. What the company offered was the opportunity to conduct a virtual affair. Not one-handed cyber sex with a real person at the other end of the computer connection, but a virtual reality environment in which you &#x27;slept with&#x27; a completely simulated person. It would feel just like real sex, but, in fact, all your experiences would be caused by computers stimulating your brain to make it seem to you as though you were having sex. All the thrills of an affair, but with no third person, and hence no real infidelity. Why should he say no? Why does infidelity bother us? Some people say it shouldn&#x27;t and that it is only because we are culturally conditioned with unrealistic expectations of monogamy that it does. Sex and love are quite different, and we are fools if we allow a bond of affection to be broken by the biologically driven act of copulation. If the desire for monogamy is an artefact of culture, it is nonetheless very deeply rooted. It is the experience of many who enter free-love communes or try &#x27;swinging&#x27; that they just can&#x27;t help being jealous when others sleep with the one they love. The &#x27;hang ups&#x27; we are blithely told to throw away seem to be more than just psychological aberrations to be overcome. So if infidelity is likely to remain a problem for the majority, what is it about it that bothers us? Imagining how we&#x27;d feel about the prospect of our partner using Byte on the Side&#x27;s services might help us to answer this question. If we would have no objection to the cyber sex, that would suggest that the crucial factor is the involvement of another person. Our most intimate relationship must be one-to-one and exclusive. Traditional monogamy is what we want to see maintained. But if we would object to the virtual affair, that would seem to indicate that it is not the role of the third party which is crucial after all. What causes the hurt is not the turning to someone else, but the turning away from the relationship. On this view, when Dick turns on a computer to turn him on, he is signalling that he has stopped seeing his wife as the person with whom he wishes to express his sexuality. An affair is usually a symptom of a relationship&#x27;s existing problems, not the first cause of them. This fits this diagnosis of the source of the unease with Dick&#x27;s virtual lover. For it is of course true, even before he has logged on to his stimulating simulation for the first time, that he has already stopped seeing his wife sexually in the way he once did. And so the virtual affair is not a means of dealing with the core problem, but of avoiding it. In the real world, the reasons why infidelity bothers us are complex, and the person who objects to a virtual byte on the side may object even more strongly to a flesh and blood affair. What the case of Dick enables us to do is to focus our attention on just one aspect of unfaithfulness: the extent to which it is a turning away from our most valued relationship.</p>
+        
+        
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="027-duties-done.html" class="see-also-card"><strong>027.</strong> Duties done</a>
+<a href="044-till-death-us-do-part.html" class="see-also-card"><strong>044.</strong> Till death us do part</a>
+<a href="091-no-one-gets-hurt.html" class="see-also-card"><strong>091.</strong> No one gets hurt</a>
+<a href="096-family-first.html" class="see-also-card"><strong>096.</strong> Family first</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="003-the-indian-and-the-ice.html" class="nav-btn">← 003. The Indian and the ice</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="005-the-pig-that-wants-to-be-eaten.html" class="nav-btn">005. The pig that wants to be eaten →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

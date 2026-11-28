@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>050. The good bribe - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #050</div>
+      <h1>050. The good bribe</h1>
+      
+      <div class="nav-bar">
+  <div><a href="049-the-hole-in-the-sum-of-the-parts.html" class="nav-btn">← 049. The hole in the sum of the parts</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="051-living-in-a-vat.html" class="nav-btn">051. Living in a vat →</a></div>
+</div>
+
+      <div class="content">
+        <p>The Prime Minister liked to think of himself as a &#x27;pretty straight kind of guy&#x27;. He genuinely despised corruption and sleaze in government and wanted to run a cleaner, more honest administration. Something had happened, however, that presented him with a real dilemma. At a Downing Street reception, a businessman known for his lack of scruples, but who did not have a criminal or civil conviction against him, took the PM aside. Whispering conspiratorially into his ear, he said, &#x27;Many people don&#x27;t like me and don&#x27;t respect the way I run my affairs. I don&#x27;t give a damn about that. What does annoy me is that my reputation means I&#x27;ll never be honoured by my country. &#x27;Well,&#x27; he continued, &#x27;I&#x27;m sure you and I can do something about that. I&#x27;m prepared to give £10 million to help provide clean water for hundreds of thousands of people in Africa, if you can guarantee me that I&#x27;ll be knighted in the New Year&#x27;s honours list. If not, then I&#x27;ll just spend it all on myself.&#x27; He slapped the PM on the back, said, &#x27;Think it over,&#x27; and slipped back into the crowd. The Prime Minister knew this was a kind of bribe. But could it really be wrong to sell one of his country&#x27;s highest honours when the reward would be so obviously for the good? For those who like their morality clear-cut, there are two different ways of making this dilemma a no-brainer. Take a narrow utilitarian view, where the morally desirable outcome is that which benefits the largest number of people, and of course the Prime Minister should accept the bribe. The moral mathematics is simple: if he accepts, hundreds of thousands get their clean water, a rich man gets to be called &#x27;sir&#x27; and the only price to be paid is the irritation of those who balk at the sight of a greedy quasi-criminal being honoured by the Queen.</p>
+<p>If you start from principles of integrity and due process however, then it is equally obvious that the Prime Minister should resist. Affairs of state must be governed by due process. To allow titles and honours to be bought by the wealthy, even if the money they pay goes to a good cause, corrupts the principle that the state grants its favours in terms of merit and not ability to pay. To gauge any sense of the difficulty in this dilemma you need to feel the force of both arguments. Due process and the rule of law are surely important for any democratic and open society, but if bending the rules has overwhelmingly good consequences and only minor bad ones, isn&#x27;t it foolish or even immoral to stick rigidly to them? The nub of the problem is a phenomenon known as moral self-indulgence. The Prime Minister is keen to run a clean government, and that means keeping himself free from any taint of corruption. But in this case, his desire not to get his own hands dirty might require sacrificing the welfare of the many thousands of Africans who would otherwise get clean water. The accusation is that the PM is more interested in keeping himself pure than he is in making the world a better place. His apparent desire to be moral is therefore actually immoral. It is an indulgence for which others will pay in disease and walking for miles to collect water. The Prime Minister may be aware of this, however, but still have many reservations. For if he allows himself to think in this way, what other corruptions will follow? Why not lie to the electorate, if by doing so he can win their support for a just war they would otherwise oppose? Why not support oppressive regimes, if in the long run that will help regional stability and prevent even worse ones coming to power? If the net consequences are all that matter for politicians, how can he maintain his desire to be a straight, honest and incorrupt leader? Or is that whole idea simply a naive dream?</p>
+        
+        
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="007-when-no-one-wins.html" class="see-also-card"><strong>007.</strong> When no one wins</a>
+<a href="079-a-clockwork-orange.html" class="see-also-card"><strong>079.</strong> A Clockwork Orange</a>
+<a href="083-the-golden-rule.html" class="see-also-card"><strong>083.</strong> The golden rule</a>
+<a href="091-no-one-gets-hurt.html" class="see-also-card"><strong>091.</strong> No one gets hurt</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="049-the-hole-in-the-sum-of-the-parts.html" class="nav-btn">← 049. The hole in the sum of the parts</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="051-living-in-a-vat.html" class="nav-btn">051. Living in a vat →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

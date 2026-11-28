@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>072. Free Percy - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #072</div>
+      <h1>072. Free Percy</h1>
+      
+      <div class="nav-bar">
+  <div><a href="071-life-support.html" class="nav-btn">← 071. Life support</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="073-being-a-bat.html" class="nav-btn">073. Being a bat →</a></div>
+</div>
+
+      <div class="content">
+        <p>&#x27;Today, I have initiated proceedings against my so-called owner, Mr Polly, under article 4(1) of the European Convention on Human Rights, which declares that &quot;No one shall be held in slavery or servitude.&quot;&#x27; &#x27;Since Mr Polly captured me in Venezuela, I have been held against my will, with no money or possessions to call my own. How can this be right? I am a person just like you. I feel pain. I have plans. I have dreams. I can talk, reason and feel. You would not treat your own in this way. So why do you allow me to be abused so blatantly? &#x27;The answer I hear is, &quot;Because you&#x27;re a parrot, Percy.&quot; Yes, I am indeed a parrot. But although your convention is on human rights, throughout it talks of &quot;everyone&quot; and by everyone it means &quot;all people&quot;. What is a person? It used to be thought that only white people were truly persons. That prejudice at least has been defeated. Surely a person is any thinking intelligent being that has reason and reflection and can consider itself as itself. I am such a being. I am a person. To deny me my freedom purely on the grounds of my species is a prejudice no more justifiable than racism.&#x27;</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Book two, chapter XXVII of An Essay Concerning Human Understanding by John Locke (5th edn, 1706)</em>
+</div>
+        <p>Listen too much to the optimists or pessimists about biological science and you may well come to believe that Percy is not such a distant possibility. Who knows when genetic engineering will make it possible to breed a species of super-intelligent parrots or, more likely, chimpanzees? If and when we do, will we be producing people? &#x27;Person&#x27; is not the same kind of category as &#x27;human being&#x27;. The latter picks out a biological species, the former apparently something less physiologically specific. Consider how we react to intelligent aliens in science fiction, such as the Klingons in Star Trek.</p>
+<p>&#x27;They are people too&#x27; seems to be not just a reasonable response, but the right one, whereas it would just be false to say &#x27;They are humans too.&#x27; From a moral point of view, which category is more important? Consider the morality of torturing a Klingon. &#x27;That&#x27;s OK, he&#x27;s not human,&#x27; certainly seems to me morally outrageous, whereas &#x27;Don&#x27;t do that, he&#x27;s a person&#x27; seems morally just. If this line of reasoning is right, then not only should Percy fly free, but we should think again about how we conceive of ourselves and other animals. First, the idea that our moral significance lies in our nature as persons rather than as human beings fits well with the idea that our identity is determined not by our physical bodies but by those features of the self that are essential to being a person: thought, feeling and awareness. They are what we require to continue to exist as persons, not our bodies. Secondly, Percy&#x27;s point about racism suggests that &#x27;speciesism&#x27; is a real possibility. Speciesism would occur whenever we use the fact that a creature is of a different biological genus to justify treating it differently, when that biological difference is morally irrelevant. As a matter of fact, no other animal has enough of the characteristics of a person to qualify for protection under the European Convention of Human Rights. However, there are many animals that not only feel pain, but can to some extent remember and anticipate it. Could it not be argued that this in itself means we are morally obliged to take this pain into account and not cause it unnecessarily? And if we fail to do so, purely because the animals in question are not human, are we not guilty of speciesism? The charge needs to be answered, even though there is not much prospect of it making it to a court of law.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="005-the-pig-that-wants-to-be-eaten.html" class="see-also-card"><strong>005.</strong> The pig that wants to be eaten</a>
+<a href="032-free-simone.html" class="see-also-card"><strong>032.</strong> Free Simone</a>
+<a href="054-the-elusive-i.html" class="see-also-card"><strong>054.</strong> The elusive I</a>
+<a href="065-soul-power.html" class="see-also-card"><strong>065.</strong> Soul power</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="071-life-support.html" class="nav-btn">← 071. Life support</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="073-being-a-bat.html" class="nav-btn">073. Being a bat →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

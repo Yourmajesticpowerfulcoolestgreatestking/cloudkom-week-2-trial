@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>041. Merasakan warna biru — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF7F0;
+      color: #945800;
+      border: 1px solid #EAD6B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#041" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Epistemologi & Realitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 041</div>
+      <h1>Merasakan warna biru</h1>
+      <div class="en-title">Judul Asli: "Getting the blues" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>803 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Bayangkan Anda menjalani seluruh hidup Anda di dalam sebuah kompleks apartemen, pertokoan, dan perkantoran tanpa akses sedikit pun ke dunia luar. Kurang lebih seperti itulah kehidupan para penghuni stasiun luar angkasa raksasa bernama Muddy dan Waters.</p><p>Para perancang stasiun antariksa tersebut telah menyisipkan sejumlah fitur rancangan yang menarik demi menguji sejauh mana ketergantungan kita pada pengalaman indrawi dalam proses belajar. Di stasiun Muddy, mereka memastikan tidak ada satu pun benda berwarna biru-langit (*sky-blue*) di seluruh penjuru kapal; sedangkan di stasiun Waters, tidak ada warna biru sama sekali. Bahkan para penghuninya dipilih sedemikian rupa sehingga tidak ada satu pun yang membawa gen resesif untuk mata biru. Untuk mencegah terlihatnya segala sesuatu yang berwarna biru (seperti pembuluh darah balik/vena), pencahayaan di dalam stasiun diatur sedemikian rupa sehingga warna biru tidak pernah terpantulkan, sehingga pembuluh darah sebenarnya tampak hitam.</p><p>Ketika anak-anak yang lahir di stasiun tersebut mencapai usia delapan belas tahun, mereka akan diuji. Mereka yang berada di Muddy akan diperlihatkan sebuah bagan yang memuat seluruh gradasi warna biru, dengan warna biru-langit yang dihilangkan. Para subjek akan ditanya apakah mereka dapat membayangkan seperti apa rupa gradasi warna yang hilang tersebut. Mereka kemudian akan diperlihatkan sampel warna tersebut dan ditanya apakah ini yang telah mereka bayangkan.</p><p>Sementara itu, mereka yang berada di Waters akan diminta untuk membayangkan suatu warna yang sama sekali baru, lalu diminta membayangkan warna apa yang perlu ditambahkan ke warna kuning untuk menghasilkan warna hijau. Mereka pun kemudian akan diperlihatkan sampel warna dan ditanya apakah mereka telah membayangkannya. Hasilnya tentu akan sangat memikat...</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Buku kedua dari An Essay Concerning Human Understanding karya David Hume (1748)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Seberapa pentingkah pengalaman bagi proses belajar? Pertanyaan ini terus mengalir sepanjang sejarah pemikiran. Di Yunani kuno, Plato berpandangan bahwa segala hal yang kita pelajari pada hakikatnya sudah kita ketahui sebelumnya, sementara di era modern Noam Chomsky memimpin kalangan yang meyakini bahwa tata bahasa yang diperlukan untuk pemerolehan bahasa bersifat bawaan (*innate*), bukan dipelajari. Di sisi lain, pada abad ke-17 John Locke berargumen bahwa pikiran manusia saat lahir adalah selembar "kertas kosong" (*tabula rasa* atau *blank slate*)—sebuah gagasan yang 300 tahun kemudian dikembangkan oleh tokoh behavioris B. F. Skinner.</p><p>Jelas bahwa kita dapat melahirkan gagasan-gagasan yang melampaui pengalaman kita, setidaknya dalam satu pengertian tertentu. Leonardo da Vinci tentu tidak akan mampu mengangankan helikopter jika pikirannya hanya bisa membayangkan apa yang telah ia alami secara langsung. Namun dalam kasus-kasus seperti ini, yang baru adalah kombinasi dari hal-hal yang sudah diketahui sebelumnya. Kebaruan tersebut muncul dari cara unsur-unsur yang ada dirangkai bersama.</p><p>Akan tetapi, jauh kurang jelas bagaimana kita bisa membayangkan sesuatu yang sama sekali berada di luar jangkauan pengalaman kita. Sebagai contoh, kita memiliki lima indra. Tidakkah mungkin makhluk di planet lain memiliki indra-indra yang sangat berbeda, yang bahkan tidak dapat mulai kita bayangkan? Dan tidakkah makhluk lain dapat melihat warna-warna yang berada di luar spektrum kasat mata kita, warna-warna yang tidak dapat kita hadirkan di benak kita betapa pun kerasnya kita berusaha?</p><p>Eksperimen di stasiun Muddy dan Waters barangkali dapat memberi sedikit pencerahan atas pertanyaan-pertanyaan ini. Sebagian besar orang akan sepakat dengan filsuf Skotlandia David Hume bahwa mereka yang berada di Muddy dapat membayangkan gradasi warna biru yang hilang tersebut. Hume menganggap ini sebagai perkecualian dari kaidah bahwa seluruh pengetahuan bergantung pada pengalaman, kendati dapat pula diargumentasikan bahwa ini hanyalah contoh lain dari bagaimana kita memadukan pengalaman untuk menghasilkan gagasan baru—persis seperti monster imajiner yang merupakan kombinasi fiktif dari bagian-bagian binatang nyata.</p><p>Namun tampaknya kecil kemungkinan bahwa mereka yang berada di Waters dapat membayangkan warna biru jika mereka belum pernah melihat gradasi warna biru sama sekali. Ingatlah betapa ketika masih kanak-kanak, kita begitu terkejut saat mengetahui bahwa hijau adalah perpaduan antara kuning dan biru. Tampak tidak masuk akal untuk mengasumsikan bahwa kita bisa begitu saja membayangkan warna apa yang harus ditambahkan pada kuning untuk menghasilkan hijau.</p><p>Jika Anda diminta bertaruh pada hasil pengujian tersebut, Anda kemungkinan besar akan mengatakan bahwa hasilnya akan mendukung peran sentral pengalaman dalam proses belajar. Sekalipun mereka yang lahir di Waters mampu membayangkan warna biru, hal itu tetap menyisakan satu pertanyaan yang belum terjawab: apakah mereka mampu melakukannya karena, sebagai manusia, mereka terlahir dengan semacam kepekaan bawaan terhadap warna biru, ataukah mereka mampu membayangkan warna apa saja? Karena kita hanya dapat membayangkan warna-warna dalam spektrum kasat mata, jawaban pertamalah yang hampir pasti benar. Hal ini mengindikasikan bahwa kodrat kemanusiaan kita menetapkan batasan yang sama besarnya terhadap apa yang dapat kita bayangkan dan ketahui sebagaimana halnya pengalaman indrawi kita.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Menghadapi problem keraguan dan realitas dalam "Merasakan warna biru", bagaimana cara kita dapat memastikan kebenaran klaim pengetahuan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Melalui analisis nalar kritis, deduksi logis, dan pembuktian prinsip dasar yang aksiomatis (Rasionalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Melalui observasi empiris, data indrawi, dan uji eksperimen langsung yang terukur (Empirisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Kita harus menunda penilaian karena semua persepsi indrawi rentan terhadap ilusi dan bias (Skeptisisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Kebenaran diukur dari kegunaan praktis dan keberhasilan penerapannya dalam kehidupan nyata (Pragmatisme).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="013-black-white-and-red-all-over.html" class="related-link-card"><span>№ 013</span> <span>Hitam, putih, dan merah di mana-mana</span></a><a href="059-the-eyes-have-it.html" class="related-link-card"><span>№ 059</span> <span>Kuasa mata</span></a><a href="073-being-a-bat.html" class="related-link-card"><span>№ 073</span> <span>Menjadi kelelawar</span></a><a href="090-something-we-know-not-what.html" class="related-link-card"><span>№ 090</span> <span>Sesuatu yang tak kita ketahui</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="040-the-rocking-horse-winner.html" class="nav-arrow-btn">&larr; 040. Pemenang Kuda Goyang</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="042-take-the-money-and-run.html" class="nav-arrow-btn">042. Ambil uangnya dan lari &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

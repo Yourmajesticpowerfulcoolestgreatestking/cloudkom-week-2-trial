@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>061. Mozzarella moon - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #061</div>
+      <h1>061. Mozzarella moon</h1>
+      
+      <div class="nav-bar">
+  <div><a href="060-do-as-i-say-not-as-i-do.html" class="nav-btn">← 060. Do as I say, not as I do</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="062-i-think-therefore.html" class="nav-btn">062. I think, therefore? →</a></div>
+</div>
+
+      <div class="content">
+        <p>The moon is made of cheese – mozzarella, to be precise. By saying that, I may have signed my own death warrant. You see, they don&#x27;t want us to know. They&#x27;ll claim I&#x27;m mad. But as Kurosawa said, &#x27;In a mad world, only the mad are sane.&#x27; &#x27;But men have walked on the moon,&#x27; you say. Wrong. It was all a fake, filmed in a studio by NASA. Haven&#x27;t you seen the movie Capricorn One? If it weren&#x27;t for lawyers, that would have been billed as a documentary. &#x27;But other non-manned trips have been made to the moon.&#x27; Most of them were fakes too. Some weren&#x27;t, and those were the ones that brought back samples proving the mozzarella theory. But of course, the evidence has been suppressed. &#x27;But people can look at the moon through telescopes.&#x27; Right, and you&#x27;re telling me that you can tell from that whether the moon is hard rock or soft cheese? &#x27;But if this were true, surely it would have got out.&#x27; Would you keep quiet, perhaps getting paid off handsomely; or be killed or discredited as a madman? Think about it: how else would Elvis be able to stay alive up there if he didn&#x27;t have an endless supply of cheese? Crazy, isn&#x27;t it? But what about the 20 per cent of Americans who believe the moon landings never took place? Are they all crazy too? If not, what makes theirs a sane, even if mistaken, belief to hold and the mozzarella moon hypothesis incredible hokum? Conspiracy theories are made possible because of two limitations of knowledge formation. The first is what could be called the holistic nature of understanding: any single thing we believe is connected, web-like, to any number of other beliefs. So, for example, your belief that ice cream is fattening is connected to your beliefs about the calorific content of ice cream, the connection between fat consumption and weight-gain, the reliability of nutritional science and so on.</p>
+<p>The second is what is rather grandly called the under-determination of theory by evidence. In plain English that means that the facts never provide enough evidence to conclusively prove one theory and one theory only. There is always a gap – the possibility that an alternative theory is true. That is why courts insist on proof only beyond &#x27;reasonable doubt&#x27;. Proof beyond all doubt is impossible. Put these two limitations together and space opens up for even the wildest of conspiracy theories. There is overwhelming evidence that the moon is a lump of rock, but we are not compelled by the evidence to reach this conclusion. The evidential gaps mean that the evidence can be made consistent even with the hypothesis that the moon is made of cheese. All we need to do is rearrange all the other interconnected beliefs we have in our web of understanding so that they too fit. Hence the need to reassess the power of microscopes, the extent of corruption, and the veracity of the moon landings. For sure, what you end up with can sound pretty wild. But the crucial point is that it fits the evidence. This is what makes so many people fall under the spell of conspiracy theories (and other outlandish ideas about the nature of the universe). The fact that &#x27;it all fits&#x27; seems to be a compelling reason for belief. But any number of different theories fit, including the notion that the moon is made of cheese. So what makes one theory better than another? Why is the theory of evolution sound and the theory that the moon landings were staged absurd? There&#x27;s no easy answer to that, which perhaps in part explains why nearly half of all Americans think that the theory of evolution is bunkum too. All we can say is that mere consistency with the evidence is not enough to make a theory rationally compelling. If you believe that, then you may as well accept that Elvis is orbiting us right now, in pizza-topping heaven.</p>
+        
+        
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="001-the-evil-demon.html" class="see-also-card"><strong>001.</strong> The evil demon</a>
+<a href="003-the-indian-and-the-ice.html" class="see-also-card"><strong>003.</strong> The Indian and the ice</a>
+<a href="019-bursting-the-soap-bubble.html" class="see-also-card"><strong>019.</strong> Bursting the soap bubble</a>
+<a href="098-the-experience-machine.html" class="see-also-card"><strong>098.</strong> The experience machine</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="060-do-as-i-say-not-as-i-do.html" class="nav-btn">← 060. Do as I say, not as I do</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="062-i-think-therefore.html" class="nav-btn">062. I think, therefore? →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

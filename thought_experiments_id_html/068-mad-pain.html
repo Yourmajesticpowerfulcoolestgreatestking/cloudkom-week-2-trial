@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>068. Rasa Sakit yang Gila — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0FAF8;
+      color: #0B7A6F;
+      border: 1px solid #BCE3DE;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#068" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Pikiran & Kesadaran</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 068</div>
+      <h1>Rasa Sakit yang Gila</h1>
+      <div class="en-title">Judul Asli: "Mad pain" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>742 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Kecelakaan itu membuat David mengalami bentuk kerusakan otak yang sangat tidak biasa. Jika Anda mencakar, menusuk, atau menendangnya, ia sama sekali tidak merasakan sakit. Namun jika ia melihat terlalu banyak warna kuning, mengecap rasa kayu ek, mendengar seorang penyanyi opera mencapai nada tinggi C, tanpa sengaja membuat permainan kata (*pun*), atau mengalami salah satu dari beberapa pengalaman acak lainnya, ia akan merasakan sakit, terkadang cukup hebat. Tidak hanya itu, ia sama sekali tidak merasa bahwa sensasi rasa sakit ini tidak menyenangkan (*unpleasant*). Ia tidak sengaja mencari rasa sakit, tetapi ia juga tidak melakukan upaya apa pun untuk menghindarinya. Ini berarti ia tidak memperlihatkan rasa sakitnya melalui cara-cara yang lazim, seperti berteriak kesakitan atau menggeliat menahan nyeri. Satu-satunya tanda fisik bahwa David sedang merasakan sakit adalah bentuk kejang tak sadar: bahunya akan terangkat mengedik, alisnya turun dan naik secara berulang-ulang dengan cepat, atau sikunya mengepak ke luar, membuatnya tampak seperti seekor ayam. Namun, dokter ahli saraf David sangat skeptis. Ia dapat melihat bahwa David tidak lagi merasakan sakit seperti sebelumnya, tetapi apa pun yang kini dirasakan David saat melihat 'terlalu banyak warna kuning', itu tidak mungkin rasa sakit. Rasa sakit, menurut definisinya, adalah sesuatu yang tidak menyenangkan yang selalu dihindari orang. Mungkin kerusakan otaknya telah membuatnya lupa seperti apa rasanya sensasi nyeri yang sesungguhnya.</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> 'Mad Pain and Martian Pain' karya David Lewis, dalam Readings in Philosophy of Psychology, vol. 1, disunting oleh Ned Block (Harvard University Press, 1980)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Para filsuf budi (*philosophers of mind*) sangat tertarik pada rasa sakit. Mereka terpikat oleh hakikat pengalaman subjektif (*subjective experience*) dan hubungannya dengan pengetahuan objektif, dan tampaknya tidak ada yang lebih subjektif sekaligus senyata rasa sakit. Tanyakan saja kepada siapa pun yang pernah menderita sakit gigi yang parah. Pada saat yang sama, kita biasanya cukup pandai mengenali apakah seseorang sedang kesakitan. Tidak seperti peristiwa mental lainnya, seperti memikirkan burung pinguin, rasa sakit memengaruhi penampilan luar kita sama halnya dengan pengalaman batin kita. Jadi jika Anda ingin memahami apa artinya memiliki pengalaman subjektif, rasa sakit menjadi studi kasus yang sangat baik.</p><p>Kisah tentang 'rasa sakit yang gila' (*mad pain*) yang dialami David adalah upaya untuk mengutak-atik variabel-variabel yang terkait dengan rasa sakit guna melihat mana yang esensial dan mana yang sekadar aksidental (kebetulan). Tiga variabel utamanya adalah: pengalaman subjektif batiniah; penyebab yang lazim; dan respons perilaku luar. *Mad pain* hanya memiliki kesamaan dengan rasa sakit biasa dalam hal pengalaman subjektifnya; sedangkan penyebab dan akibat perilakunya sangat berbeda. Jika kita tetap tepat mendeskripsikan *mad pain* sebagai rasa sakit, maka kita harus menyimpulkan bahwa perasaan subjektif kesakitan itulah yang merupakan esensi dari rasa sakit. Penyebab dan respons perilakunya hanyalah bersifat aksidental belaka, dan bisa saja berbeda dari yang biasanya terjadi.</p><p>Akal sehat (*common sense*) tidak bersuara tunggal dalam hal ini. Di satu sisi, tampak jelas untuk mengatakan bahwa rasa sakit pada hakikatnya adalah perasaan subjektif (*qualia*). Hanya filsuf dan psikolog yang secara serius menyarankan bahwa rasa sakit mungkin lebih baik didefinisikan dalam kerangka stimulus-respons atau fungsi saraf otak. Namun di sisi lain, akal sehat juga akan mengatakan bahwa pengalaman subjektif akan rasa sakit yang tidak dipedulikan oleh orang yang mengalaminya dan tidak menimbulkan kegelisahan atau keengganan apa pun sama sekali bukanlah rasa sakit. Itu berarti kisah David sesungguhnya inkoheren: terlepas dari apa yang ia katakan, ia tidak mungkin sedang merasakan sakit. Dokter sarafnya benar untuk bersikap skeptis. Dan lagi pula, kita hanya memegang pengakuan lisan David semata. Mengapa kita harus mempercayai kemampuannya untuk mengenali sensasi batiniahnya sebagai sensasi yang sama dengan yang ia miliki saat terluka sebelum kecelakaan?</p><p>Kendati demikian, inti persoalannya menyangkut hubungan antara yang batiniah (*the inner*) dan yang lahiriah (*the outer*). Mungkin tampak mudah untuk mengatakan bahwa rasa sakit didefinisikan oleh bagaimana ia dirasakan oleh si penderita, dan bahwa hal ini memiliki kaitan hakiki dengan perilaku seperti meringis atau menghindar. Namun pemecahan ini terlalu tergesa-gesa. Sebab jika rasa sakit benar-benar sebuah perasaan batin, mengapa menjadi mustahil untuk membayangkan seseorang mengalami rasa sakit tanpa perilaku yang menyertainya? Tidak ada gunanya sekadar mengatakan bahwa rasa sakit harus terwujud dalam perilaku lahiriah tertentu; Anda harus mampu menjelaskan *mengapa* ia harus demikian. Dan sebelum Anda mampu menjelaskannya, kemungkinan adanya *mad pain* tetap terbuka.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Mengenai hakikat pikiran dan kesadaran dalam "Rasa Sakit yang Gila", apa esensi sejati dari pengalaman subjektif (qualia) manusia?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Kesadaran adalah proses biologis dan neurokimia fisik murni di dalam jaringan otak manusia (Fisikalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Pengalaman kualitatif subjektif batiniah tidak dapat direduksi semata menjadi reaksi materi fisik (Anti-Reduksionisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Pikiran diidentifikasi dari pola pemrosesan informasi dan fungsi komputasi yang dapat direplikasi (Fungsionalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Kesadaran adalah properti dasar yang meresap di seluruh tingkatan materi alam semesta (Panpsikisme).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="023-the-beetle-in-the-box.html" class="related-link-card"><span>№ 023</span> <span>Kumbang di dalam Kotak</span></a><a href="026-pains-remains.html" class="related-link-card"><span>№ 026</span> <span>Yang Tersisa dari Rasa Sakit</span></a><a href="032-free-simone.html" class="related-link-card"><span>№ 032</span> <span>Bebaskan Simone</span></a><a href="039-the-chinese-room.html" class="related-link-card"><span>№ 039</span> <span>Kamar Tionghoa</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="067-the-poppadom-paradox.html" class="nav-arrow-btn">&larr; 067. Paradoks Poppadom</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="069-the-horror.html" class="nav-arrow-btn">069. Kengerian &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

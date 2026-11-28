@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>052. Kurang Lebih — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F7F2FB;
+      color: #65348E;
+      border: 1px solid #DCCCEB;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#052" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Logika & Paradoks</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 052</div>
+      <h1>Kurang Lebih</h1>
+      <div class="en-title">Judul Asli: "More or less" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>678 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Carol telah memutuskan untuk mempergunakan sebagian besar kekayaannya yang melimpah guna meningkatkan taraf hidup sebuah desa miskin di Tanzania selatan. Namun, karena ia memiliki keraguan moral terhadap program pengendalian kelahiran, lembaga pembangunan yang bekerja sama dengannya mengajukan dua opsi rencana.</p><p>Rencana pertama tidak menyertakan elemen pengendalian kelahiran sama sekali. Hal ini diperkirakan akan membuat populasi desa meningkat dari 100 menjadi 150 jiwa, dan indeks kualitas hidup—yang mengukur faktor subjektif maupun objektif—naik sedikit dari rata-rata 2,4 menjadi 3,2.</p><p>Rencana kedua menyertakan program keluarga berencana yang bersifat sukarela (tanpa paksaan). Hal ini akan membuat populasi desa tetap stabil di angka 100 jiwa, namun rata-rata kualitas hidup akan melonjak menjadi 4,0.</p><p>Mengingat hanya mereka yang memiliki kualitas hidup pada peringkat 1,0 atau lebih rendah yang menganggap hidup mereka sama sekali tidak layak dijalani, maka rencana pertama akan menghasilkan lebih banyak kehidupan yang layak dijalani dibandingkan rencana kedua. Sebaliknya, rencana kedua menghasilkan lebih sedikit jumlah manusia, namun dengan kehidupan yang jauh lebih sejahtera dan memuaskan.</p><p>Rencana manakah yang paling optimal dalam memanfaatkan uang Carol?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Bagian Empat dari Reasons and Persons karya Derek Parfit (Oxford University Press, 1984)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Dilema Carol bukan sekadar memilih antara kualitas atau kuantitas, sebab ketika kita mempergunakan hal-hal seperti indeks kualitas hidup, kita sesungguhnya sedang menguantifikasi kualitas. Dan itu serumit kedengarannya.</p><p>Apa yang sebenarnya ingin dicapai Carol? Ada tiga jawaban yang masuk akal: Pertama, menambah jumlah kehidupan yang layak dijalani. Kedua, meningkatkan jumlah total kualitas hidup secara kumulatif. Ketiga, menciptakan kondisi bagi bentuk kehidupan manusia yang seberkualitas dan sepuas mungkin.</p><p>Perhatikan opsi pertama. Jelas, jika ia memilih rencana tanpa pengendalian kelahiran, akan ada lebih banyak kehidupan layak yang lahir sebagai hasilnya. Namun apakah ini hasil yang benar-benar kita inginkan? Jika kita menganggapnya demikian, kita tampaknya digiring pada kesimpulan yang absurd. Sebab karena semua kehidupan selain yang paling sengsara masih layak dijalani, itu berarti kita harus selalu berusaha melahirkan sebanyak mungkin manusia ke dunia, asalkan kualitas hidup mereka tidak merosot di bawah batas minimum. Namun benarkah merupakan hal yang baik jika kita melipatgandakan populasi suatu negara hingga tiga kali lipat, memiskinkannya dalam proses tersebut, semata-mata demi mendatangkan lebih banyak kehidupan yang sekadar 'layak dijalani' ke dunia?</p><p>Tujuan kedua adalah meningkatkan jumlah total kualitas hidup secara keseluruhan. Sekali lagi, rencana pertama memenangkan kriteria ini. Meskipun perhitungan matematis hanya mendekati kenyataan, kita dapat melihat secara kasar bagaimana 150 jiwa dengan nilai kualitas hidup masing-masing 3,2 menghasilkan total 480 'poin', sedangkan 100 jiwa dengan nilai 4,0 hanya menghasilkan 400 poin. Jadi terdapat lebih banyak total kualitas hidup di bawah rencana pertama. Namun ini pun dapat berujung pada kemustahilan yang menggelikan. Sebab jika kita menggunakan tolok ukur ini sebagai dasar penilaian, kita akan menganggap lebih baik melahirkan 1.000 manusia ke dunia dengan prospek kualitas hidup mengenaskan sebesar 1,1 daripada melahirkan 100 manusia dengan nilai sempurna 10.</p><p>Hal ini menyisakan kemungkinan ketiga: ciptakanlah kondisi bagi bentuk kehidupan manusia yang paling bermakna dan paling memuaskan, dan jangan risaukan upaya memaksimalkan jumlah total manusia ataupun jumlah total angka kualitas hidup. Jauh lebih baik memiliki lebih sedikit orang yang benar-benar bahagia daripada memiliki jauh lebih banyak orang yang hidup pas-pasan di ambang kecukupan.</p><p>Meskipun terdengar sebagai kesimpulan yang masuk akal, pandangan ini membawa implikasi di ranah kehidupan dan etika lain yang bagi sebagian orang terasa meresahkan. Sebab begitu kita mulai mengatakan bahwa tidak ada nilai moral dalam melahirkan lebih banyak kehidupan demi kehidupan itu sendiri—bahkan jika kehidupan tersebut layak dijalani—maka kehidupan potensial, dalam wujud janin usia dini, tidak lagi memiliki nilai kesakralan khusus. Fakta bahwa sesosok janin berpotensi menjadi manusia dengan kehidupan yang berharga bukanlah alasan untuk mewajibkan kita secara moral melakukan segala cara agar ia terlahir. Tentu saja, banyak orang menerima kesimpulan ini dengan lapang dada. Namun mereka yang menolaknya perlu bertanya pada diri sendiri mengapa mereka menolaknya.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Bagaimana strategi nalar paling tajam untuk mengurai paradoks atau dilema keputusan dalam "Kurang Lebih"?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Periksa premis dasar secara cermat guna menemukan kekeliruan asumsi atau kategori yang tersembunyi.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Terapkan aturan formal logika simbolik secara ketat tanpa terdistorsi oleh intuisi bahasa sehari-hari.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Akui bahwa bahasa manusia memiliki batas ketaksaan yang tidak dapat disederhanakan secara biner.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Gunakan pendekatan probabilitas matematis untuk menentukan pilihan keputusan dengan ekspektasi nilai tertinggi.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="020-condemned-to-life.html" class="related-link-card"><span>№ 020</span> <span>Condemned to life</span></a><a href="084-the-pleasure-principle.html" class="related-link-card"><span>№ 084</span> <span>The pleasure principle</span></a><a href="087-fair-inequality.html" class="related-link-card"><span>№ 087</span> <span>Fair inequality</span></a><a href="098-the-experience-machine.html" class="related-link-card"><span>№ 098</span> <span>The experience machine</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="051-living-in-a-vat.html" class="nav-arrow-btn">&larr; 051. Hidup di dalam Bejana</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="053-double-trouble.html" class="nav-arrow-btn">053. Masalah Ganda &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

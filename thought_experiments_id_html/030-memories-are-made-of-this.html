@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>030. Dari Inilah Ingatan Terbuat — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0F5FD;
+      color: #1C5BB8;
+      border: 1px solid #C2D7F6;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#030" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Identitas & Memori</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 030</div>
+      <h1>Dari Inilah Ingatan Terbuat</h1>
+      <div class="en-title">Judul Asli: "Memories are made of this" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>723 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Alicia ingat betul saat mengunjungi Parthenon di Athena, dan bagaimana pemandangan reruntuhan kuno itu dari dekat terasa kurang mengesankan dibandingkan dengan melihatnya dari kejauhan, saat ia bertengger megah di atas Akropolis. Namun Alicia tidak pernah sekalipun pergi ke Athena, jadi apa yang ia ingat adalah peristiwa mengunjungi Parthenon itu sendiri, bukan dirinya yang mengunjungi Parthenon.</p><p>Ini bukan berarti Alicia berhalusinasi atau delusi. Apa yang ia ingat memang persis seperti apa yang sebenarnya terjadi. Ia telah menjalani prosedur implan ingatan. Temannya, Mayte, sempat berlibur ke Yunani, dan ketika kembali, ia pergi ke gerai pemrosesan ingatan Kadok untuk mengunduh rekaman ingatan liburannya ke dalam sebuah cakram. Alicia kemudian membawa cakram tersebut ke gerai yang sama dan mengunggah ingatan itu ke dalam otaknya.</p><p>Kini ia memiliki satu set lengkap ingatan liburan Mayte, yang baginya memiliki karakter yang sama persis seperti seluruh ingatan miliknya yang lain: semuanya adalah rekoleksi dari sudut pandang orang pertama. Namun hal yang sedikit meresahkan adalah bahwa Mayte dan Alicia telah bertukar ingatan semacam itu begitu seringnya, hingga tampak seolah-olah mereka secara harfiah menghuni masa lalu yang sama.</p><p>Meskipun Alicia tahu ia semestinya berkata bahwa ia mengingat liburan Mayte ke Yunani, terasa jauh lebih wajar untuk sekadar mengatakan bahwa ia mengingat liburan tersebut. Namun bagaimana Anda bisa mengingat sesuatu yang tidak pernah Anda lakukan?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Bagian 80 dari Reasons and Persons karya Derek Parfit (Oxford University Press, 1984)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Terkadang eksperimen pikiran meregangkan konsep-konsep yang kita miliki begitu jauh hingga konsep tersebut pecah berantakan. Hal itu mungkin terasa terjadi di sini. Tampaknya tidak tepat untuk mengatakan bahwa Alicia mengingat dirinya pergi ke Yunani, tetapi pada saat yang sama apa yang ia alami lebih dari sekadar mengingat bahwa Mayte-lah yang pergi ke sana. Kita tampaknya sedang membayangkan suatu bentuk rekoleksi yang tidak sepenuhnya ingatan murni, tetapi sangat mendekatinya.</p><p>Para filsuf menyebut jenis rekoleksi seperti ini sebagai kuasi-ingatan (*quasi-memories*), atau disingkat ingatan-k (*q-memories*). Hal ini mungkin tampak seperti fiksi ilmiah yang menarik semata, namun sesungguhnya kemungkinan keberadaannya memiliki signifikansi filosofis yang mendalam. Inilah alasannya.</p><p>Terdapat sebuah teori dalam filsafat identitas personal yang dikenal sebagai reduksionisme psikologis (*psychological reductionism*). Menurut pandangan ini, keberlanjutan eksistensi seorang individu tidak mensyaratkan bertahannya otak atau tubuh fisik tertentu secara mutlak (meskipun pada kenyataannya saat ini kita membutuhkan keduanya), melainkan mensyaratkan kesinambungan kehidupan mental kita. Selama 'aliran kesadaran' (*stream of consciousness*) saya berlanjut, maka saya tetap berlanjut.</p><p>Kesinambungan psikologis menuntut berbagai hal, termasuk kesinambungan tertentu dari keyakinan, ingatan, kepribadian, dan kehendak (*intention*). Semua hal ini mungkin berubah, tetapi perubahannya berlangsung secara bertahap, bukan serentak sekaligus. Diri (*the self*) hanyalah gabungan dari berbagai faktor ini: ia bukanlah entitas yang terpisah.</p><p>Namun bukankah diri individual tidak mungkin 'tersusun atas' hal-hal seperti keyakinan, ingatan, kepribadian, dan niat? Bukankah diri adalah subjek yang memiliki hal-hal tersebut, sehingga dalam arti tertentu harus ada lebih dahulu? Sebagai contoh, katakanlah Anda ingat pernah memanjat Menara Eiffel. Mengingat hal ini mengandaikan bahwa Anda sendirilah yang mengunjungi menara tersebut. Namun jika konsep keberlanjutan eksistensi Anda sudah diandaikan oleh hakikat ingatan itu sendiri, maka ingatan tidak dapat menjadi fondasi tempat keberlanjutan eksistensi Anda bergantung. Diri harus sudah 'ada di sana' agar kita dapat memiliki ingatan sama sekali, dan dengan demikian ingatan tidak bisa menjadi unsur pembangun diri.</p><p>Gagasan tentang kuasi-ingatan (*q-memory*), bagaimanapun, menantang premis ini. Apa yang ditunjukkan oleh kuasi-ingatan adalah bahwa tidak ada apa pun dalam gagasan tentang rekoleksi sudut pandang orang pertama yang serta-merta mengandaikan identitas personal. Alicia memiliki kuasi-ingatan tentang pengalaman yang bukan miliknya. Itu artinya, rekoleksi orang pertama pada akhirnya memang bisa menjadi beberapa unsur pembangun diri. Diri sebagian tersusun atas jenis rekoleksi orang pertama yang tepat: yaitu ingatan sejati, bukan kuasi-ingatan.</p><p>Namun, tentu saja, jika diri kita dalam arti tertentu tersusun dari ingatan-ingatan kita, apa yang terjadi ketika ingatan kita bercampur aduk dengan ingatan orang lain, seperti yang dialami Alicia? Atau ketika ingatan kita memudar atau memperdaya kita? Apakah batas-batas diri mulai mencair seiring memburuknya keandalan ingatan? Ketakutan kita terhadap demensia di usia tua menyiratkan bahwa kita merasakan kebenaran hal ini, dan barangkali hal tersebut memperkuat klaim reduksionisme psikologis.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Terkait persoalan eksistensial dalam "Dari Inilah Ingatan Terbuat", apa faktor penentu utama yang menjaga keutuhan identitas diri seseorang?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Keberlanjutan kesadaran psikologis, rangkaian memori masa lalu, dan karakter batin yang berkesinambungan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Keutuhan materi fisik raga biologis dan kontinuitas organisme tubuh yang sama sepanjang waktu.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Identitas diri adalah kesatuan jiwa rohani non-materiil yang mandiri dari perubahan jasmani.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsep diri adalah ilusi konvensional; manusia terus berubah tanpa ada substansi inti yang tetap.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="002-beam-me-up.html" class="related-link-card"><span>№ 002</span> <span>Beam me up...</span></a><a href="038-i-am-a-brain.html" class="related-link-card"><span>№ 038</span> <span>I am a brain</span></a><a href="065-soul-power.html" class="related-link-card"><span>№ 065</span> <span>Soul power</span></a><a href="088-total-lack-of-recall.html" class="related-link-card"><span>№ 088</span> <span>Total lack of recall</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="029-life-dependency.html" class="nav-arrow-btn">&larr; 029. Ketergantungan Hidup</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="031-just-so.html" class="nav-arrow-btn">031. Begitu saja &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

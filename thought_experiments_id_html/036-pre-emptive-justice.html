@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>036. Keadilan pencegahan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F2FAF4;
+      color: #286D38;
+      border: 1px solid #BEE0CA;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#036" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Politik & Keadilan</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 036</div>
+      <h1>Keadilan pencegahan</h1>
+      <div class="en-title">Judul Asli: "Pre-emptive justice" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>748 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Dasar kaum liberal sialan. Kepala Inspektur Andrews telah menciptakan keajaiban di kota ini. Angka pembunuhan turun 90 persen. Perampokan turun 80 persen. Kejahatan jalanan turun 85 persen. Pencurian mobil turun 70 persen. Namun kini ia justru duduk di kursi terdakwa dan semua kerja kerasnya terancam sia-sia.</p><p>Otoritas kepolisiannya adalah yang pertama di negeri ini yang menerapkan program keadilan pencegahan yang baru disahkan. Kemajuan dalam bidang komputasi dan kecerdasan buatan kini memungkinkan untuk memprediksi siapa yang akan melakukan kejahatan jenis apa dalam waktu dekat. Orang-orang dapat diuji karena berbagai alasan: sebagai bagian dari program acak atau atas dasar kecurigaan khusus. Jika mereka terbukti akan menjadi pelaku kriminal di masa depan, mereka akan ditangkap dan dihukum terlebih dahulu.</p><p>Andrews tidak menganggap skema tersebut kejam. Faktanya, karena belum ada kejahatan yang dilakukan pada saat penangkapan, hukumannya jauh lebih ringan. Seorang calon pembunuh di masa depan akan menjalani program intensif yang dirancang untuk memastikan mereka tidak melanjutkan niatnya untuk membunuh, dan hanya akan dibebaskan ketika pengujian menunjukkan bahwa mereka tidak akan melakukannya. Sering kali hal itu berarti penahanan kurang dari satu tahun. Andaikan mereka dibiarkan benar-benar melakukan kejahatan, mereka akan menghadapi hukuman penjara seumur hidup dan, yang lebih penting lagi, seseorang akan tewas.</p><p>Namun kaum liberal sialan ini tetap memprotes bahwa Anda tidak boleh mengurung seseorang atas perbuatan yang belum dilakukannya. Andrews meringis, dan bertanya-tanya berapa banyak lagi orang yang bisa ia seret untuk dites...</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Minority Report, disutradarai oleh Steven Spielberg (2002); 'The Minority Report' oleh Philip K. Dick, diterbitkan ulang dalam Minority Report: The Collected Short Stories of Philip K. Dick (Gollancz, 2000)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Dinyatakan secara lugas, gagasan bahwa Anda dapat dikurung karena kejahatan yang belum pernah Anda lakukan tampak seperti perwujudan mutlak dari ketidakadilan. Namun faktanya, kita sudah menghukum orang atas perilaku yang berpotensi menimbulkan bahaya, meskipun bahaya tersebut belum terjadi. Misalnya, kita menghukum orang yang mengemudi secara ugal-ugalan, sekalipun tidak ada yang terluka. Konspirasi untuk membunuh adalah kejahatan, meskipun belum ada upaya pembunuhan yang dilancarkan. Lantas apa salahnya menghukum seseorang atas kejahatan yang kita tahu pasti akan ia lakukan, sebelum ia sempat melakukannya?</p><p>Pertimbangkanlah alasan-alasan utama pembenaran hukuman: perbaikan diri, perlindungan publik, pembalasan, dan efek jera.</p><p>Jika seseorang akan melakukan kejahatan, maka karakternya sama butuhnya akan perbaikan seolah-olah ia telah benar-benar melakukannya. Oleh karena itu, jika hukuman dibenarkan atas dasar perbaikan pelaku, maka hukuman itu dibenarkan secara preventif.</p><p>Jika seseorang akan melakukan kejahatan, ia setidaknya sama berbahayanya bagi publik seolah-olah ia telah melakukannya. Oleh karena itu, jika hukuman dibenarkan atas dasar perlindungan publik, maka hukuman itu dibenarkan secara preventif.</p><p>Jika tujuan hukuman adalah untuk menimbulkan efek jera, maka membuat orang menyadari bahwa mereka akan dihukum sebelum melakukan kejahatan seharusnya membuat orang jera bahkan untuk sekadar memendam pikiran-pikiran kriminal.</p><p>Pembalasan adalah satu-satunya alasan pembenaran hukuman yang tidak cocok dengan keadilan pencegahan. Namun, dalam banyak hal, pembalasan adalah alasan yang paling lemah di antara keempatnya, dan perbaikan, efek jera, serta perlindungan publik bersama-sama dinilai sudah cukup menjadi pembenaran.</p><p>Apakah itu berarti dasar bagi keadilan pencegahan telah terbukti kokoh? Belum tentu. Kita belum mempertimbangkan potensi dampak negatif dari penerapan sistem semacam itu. Menciptakan masyarakat di mana pikiran kita diawasi oleh polisi mungkin dapat merusak rasa kebebasan dan kepercayaan kita kepada pihak berwenang sedemikian rupa sehingga harganya menjadi terlalu mahal.</p><p>Terdapat pula kemungkinan bahwa efek jera dapat menjadi bumerang yang luar biasa. Jika orang takut bahwa mereka akan dihukum atas pikiran-pikiran yang tak terhindarkan muncul di benak mereka, mereka mungkin kehilangan kendali atas diri mereka sendiri. Jika Anda tidak yakin dapat menjaga diri Anda tetap berada di sisi hukum yang benar, Anda mungkin tidak akan peduli lagi jika berada di sisi yang salah.</p><p>Karena skenario kita adalah eksperimen pikiran, kita dapat dengan mudah menetapkan bahwa sistem tersebut bekerja secara sempurna. Kendati demikian, ada alasan-alasan kuat untuk meragukan apakah skema semacam itu akan pernah bisa menjadi kenyataan. Dalam adaptasi film dari buku *Minority Report* karya Philip K. Dick, pesan utamanya adalah bahwa kehendak bebas manusia selalu dapat campur tangan, bahkan hingga detik-detik terakhir, untuk mengurungkan diri dari melakukan apa yang diprediksikan. Kita mungkin tidak sebebas yang dibayangkan film tersebut. Namun demikian, ada alasan-alasan yang masuk akal untuk meyakini bahwa perilaku manusia tidak akan pernah dapat diprediksi dengan akurasi 100 persen.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Dalam menata relasi kekuasaan dan hukum pada skenario "Keadilan pencegahan", prinsip mana yang paling utama untuk ditegakkan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Perlindungan maksimal terhadap hak asasi, kebebasan individu, dan kepemilikan pribadi tanpa campur tangan berlebih.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Pemerataan keadilan distributif demi melindungi dan mengangkat martabat kelompok masyarakat paling rentan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Ketaatan mutlak pada supremasi hukum dan stabilitas negara demi mencegah anarki kekacauan publik.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsensus musyawarah demokratis partisipatif di mana seluruh warga memiliki hak suara setara.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="009-bigger-brother.html" class="related-link-card"><span>№ 009</span> <span>Bigger Brother</span></a><a href="035-last-resort.html" class="related-link-card"><span>№ 035</span> <span>Pilihan terakhir</span></a><a href="064-nipping-the-bud.html" class="related-link-card"><span>№ 064</span> <span>Memotong sejak tunas</span></a><a href="077-the-scapegoat.html" class="related-link-card"><span>№ 077</span> <span>Kambing hitam</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="035-last-resort.html" class="nav-arrow-btn">&larr; 035. Pilihan terakhir</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="037-nature-the-artist.html" class="nav-arrow-btn">037. Alam sang seniman &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

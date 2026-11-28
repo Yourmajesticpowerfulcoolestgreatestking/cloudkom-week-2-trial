@@ -1,0 +1,24 @@
+# 073. Being a bat
+
+[← 072. Free Percy](072-free-percy.md) | [Index](README.md) | [074. Water, water, everywhere →](074-water-water-everywhere.md)
+
+---
+
+What is it like to be bat? Try imagining it. Perhaps you see yourself being very small, bat- shaped and hanging upside down inside a cave with hundreds of your friends. But that isn't even coming close. What you really seem to be imagining is you inhabiting the body of a bat, not being a bat. Try again. If you're finding it hard, one reason is that, as a bat, you have no language, or if we are a little more generous, only a primitive language of squeaks and cries. It is not just that you have no public language to articulate your thoughts, you have no inner thoughts – at least not any that employ any linguistic concepts. Another reason, perhaps the hardest part of all, is that bats find their way around by echolocation. The squeaks they emit work a little like radar, letting them know what objects are in the world by how the sounds rebound off objects and back to them. What is it like to experience the world in this way? It could conceivably be that the perceptions the bat has are just like our visual ones, but that would be very unlikely. A third reason, even more outlandish, is that the bat sees a kind of radar screen, like that in an aeroplane cockpit. No, the most likely explanation is that to perceive the world through echolocation is to have a kind of sense experience totally different from that of a human being. Can you even begin to imagine that?
+
+> **Source:** *'What is it like to be a bat?' by Thomas Nagel, republished in Mortal Questions (Cambridge University Press, 1979)*
+
+The invitation to imagine the perceptual world of the bat was first made in a famous paper by the American philosopher Thomas Nagel called 'What is it like to be a bat?'. The difficulty – if not impossibility – of giving an answer is supposed to reflect an intractable problem in the philosophy of the mind. The scientific study of the mind is really still, if not in its infancy, then certainly pre-pubescent. In many ways we now understand a great deal. In particular, there is no doubt that the mind depends upon a functioning brain and we have come a long way in 'mapping' the brain: identifying which regions are responsible for which functions of the mind. But despite this, something called the mind– body problem still remains. That is to say, we know there is some kind of very intimate relation between the mind and the brain, but it still seems mysterious how something physical such as the brain can give rise to the subjective experiences of minds. Nagel's bat helps to crystallize the problem. We could come to understand completely how the bat's brain works and how it perceives through echolocation, but this complete physical and neural explanation would still leave us with no idea of what it feels like to be a bat. Thus in an important sense we would be unable to enter the mind of the bat, even though we understood everything about how its brain worked. But how can this be, if minds depend on nothing more for their existence than functioning brains? To put it in another way, minds are distinguished by the first-person perspective they have on the world. Every conscious creature perceives the world from the point of view of some 'I', whether it has the concept of self or not. But the physical world is characterised in purely third- person terms – everything in it is a 'he', 'she' or 'it'. That is why a description of a brain and how it works can be complete – because it includes everything that can be captured by a third-person point of view – yet leave out what seems to be most crucial to experience – the first-person point of view. What does all this show? Is it that the mind will always elude a scientific explanation, because the points of view of consciousness and science are totally different? Or is it that we just haven't yet devised a framework for understanding the world scientifically that captures both first-and thirdperson points of view? Or is it that the mind simply isn't part of the physical world at all? The first possibility seems prematurely pessimistic; the second leaves us hoping for a way forward we cannot even being to comprehend; and the third seems to fly in the face of all we know about the close connection of mind and brain. Finding a way forward seems to be as difficult as thinking your way into the mind of a bat.
+
+---
+
+### See Also
+
+- [013. Black, white and red all over](013-black-white-and-red-all-over.md)
+- [021. Land of the Epiphens](021-land-of-the-epiphens.md)
+- [059. The eyes have it](059-the-eyes-have-it.md)
+- [068. Mad pain](068-mad-pain.md)
+
+---
+
+[← 072. Free Percy](072-free-percy.md) | [Index](README.md) | [074. Water, water, everywhere →](074-water-water-everywhere.md)

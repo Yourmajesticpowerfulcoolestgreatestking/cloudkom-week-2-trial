@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>015. Kepahlawanan biasa — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#015" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 015</div>
+      <h1>Kepahlawanan biasa</h1>
+      <div class="en-title">Judul Asli: "Ordinary heroism" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>709 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Keluarga Prajurit Kenny sangat terperanjat saat mengetahui bahwa ia tidak dianugerahi medali kehormatan *Victoria Cross* atas keberaniannya. Padahal, ia gugur saat menelungkupkan tubuhnya di atas granat yang semestinya akan menewaskan belasan atau lebih rekan-rekan seperjuangannya. Jika itu bukan merupakan "tindakan nyata dari keberanian luar biasa atau pengabdian di hadapan musuh", lantas apa lagi? Mereka pun menuntut penjelasan dari resimennya.</p><p>Pernyataan resmi yang dikeluarkan oleh pihak militer berbunyi: "Di masa lampau memang sudah menjadi praktik untuk menghadiahi tindakan-tindakan semacam itu dengan medali yang sesuai. Namun, kami telah memutuskan bahwa adalah sebuah kekeliruan untuk menganggap tindakan-tindakan tersebut menuntut pengabdian tugas yang luar biasa. Seluruh personel militer diwajibkan untuk bertindak demi kepentingan seluruh unit setiap saat. Oleh karena itu, menyatakan bahwa tindakan Prajurit Kenny melebihi panggilan tugas (*over and above the call of duty*) menyiratkan bahwa terkadang dapat diterima untuk tidak bertindak demi kepentingan seluruh unit. Hal ini jelas tidak masuk akal. Karena itu, kami tidak lagi memberikan penghargaan anumerta untuk tindakan semacam ini. Meskipun kami memahami bahwa ini adalah masa yang menyakitkan bagi keluarga, kami juga perlu menegaskan bahwa Prajurit Kenny toh akan tetap tewas dalam ledakan tersebut, sehingga ini bahkan bukan kasus di mana ia mengorbankan nyawanya demi rekan-rekannya."</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Sangat sulit untuk membantah logika dingin dari pernyataan tersebut, namun di lubuk hati mereka, keluarga Kenny sama sekali tidak yakin bahwa apa yang dilakukannya adalah hal lain selain tindakan heroik. Tetapi atas dasar apa mereka dapat mengajukan banding?</p><p>Kisah Prajurit Kenny tampak merupakan contoh dari apa yang disebut para filsuf sebagai perilaku supererogatoris (*supererogatory behaviour*). Ini adalah kondisi ketika seseorang melakukan suatu kebaikan yang melampaui apa yang diwajibkan oleh moralitas terhadap dirinya. Sebagai contoh, moralitas mewajibkan Anda untuk mengangkat seorang anak yang tenggelam dari sebuah kolam dangkal ketika hal itu tidak sulit dilakukan; namun terjun ke laut berbadai dengan mempertaruhkan nyawa sendiri demi menyelamatkan orang lain adalah tindakan yang melebihi tuntutan moralitas. Dengan kata lain, seseorang akan dipuji karena melakukan tindakan supererogatoris, namun tidak akan disalahkan jika ia tidak melakukannya.</p><p>Adanya perbedaan antara hal-hal yang wajib kita lakukan dan tindakan-tindakan supererogatoris tampaknya telah menjadi hal yang diterima begitu saja. Oleh karena itu, dipandang sebagai masalah besar bagi teori moral apa pun jika teori tersebut mengaburkan pembedaan ini. Hal inilah yang tampaknya terjadi pada utilitarianisme, yang menyatakan bahwa tindakan yang benar secara moral adalah tindakan yang memberikan manfaat bagi jumlah terbanyak. Jika pandangan ini benar, maka tampaknya kita gagal melakukan hal yang benar setiap kali kita gagal melakukan apa yang menjadi kepentingan bagi jumlah orang terbanyak, bahkan jika untuk melakukannya dibutuhkan pengorbanan pribadi yang sangat besar.</p><p>Sebagai contoh, dapat diargumentasikan bahwa menjalani gaya hidup Barat yang terbilang sederhana sekalipun—sementara ribuan orang meninggal dalam kemiskinan setiap jamnya—merupakan kegagalan dalam memenuhi tuntutan moralitas, karena kita sebenarnya mampu menyelamatkan nyawa mereka namun kita memilih untuk tidak melakukannya. Terlebih lagi, membantu kaum miskin sebenarnya tidak menuntut pengorbanan yang terlampau besar secara relatif, karena kita hanya perlu melepaskan beberapa kenyamanan yang pada dasarnya merupakan kemewahan belaka. Namun, ketika seseorang benar-benar mendedikasikan hidupnya untuk membantu kaum miskin, kita cenderung menganggap bahwa mereka telah melampaui panggilan tugas, dan bukan sekadar melakukan apa yang diwajibkan oleh moralitas.</p><p>Tentu saja, bisa jadi kita suka berpikir demikian karena anggapan itu membebaskan diri kita dari rasa bersalah. Sebab, jika moralitas mewajibkan kita melakukan hal serupa, maka kita semua adalah orang-orang yang gagal secara moral. Dengan cara pandang yang sama, setiap prajurit yang tidak bertindak seperti Prajurit Kenny telah bertindak secara tidak bermoral. Kenny hanya melakukan apa yang semestinya dilakukan oleh setiap orang yang layak dalam keadaan tersebut: tidak lebih dan tidak kurang.</p><p>Mungkin mempersoalkan apakah tindakan yang lazim dianggap heroik itu bersifat supererogatoris atau semata-mata tuntutan moralitas hanyalah sebuah latihan intelektual belaka. Faktanya tetaplah bahwa dengan kodrat manusia yang ada, kita semua tahu bahwa beberapa tindakan memang menuntut upaya yang luar biasa. Apakah orang-orang tersebut melakukan lebih dari apa yang dituntut moralitas, ataukah mayoritas dari kita yang gagal secara moral, tidak akan mengubah kenyataan tersebut.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Dalam skenario "Kepahlawanan biasa", bagaimana Anda menilai timbangan moral atas pilihan tindakan yang dihadapi?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Pilihlah tindakan yang menghasilkan konsekuensi paling bermanfaat bagi sebanyak mungkin pihak (Utilitarianisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Pegang teguh prinsip kewajiban moral mutlak dan hak asasi tanpa kompromi (Deontologi Kantian).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Pertimbangkan motivasi batiniah, kebajikan karakter, dan integritas pribadi sang pelaku (Etika Kebajikan).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Nilai moral tindakan ini bersifat kontekstual dan relatif terhadap tradisi norma sosial (Relativisme Etis).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="029-life-dependency.html" class="related-link-card"><span>№ 029</span> <span>Ketergantungan hidup</span></a><a href="053-double-trouble.html" class="related-link-card"><span>№ 053</span> <span>Masalah ganda</span></a><a href="071-life-support.html" class="related-link-card"><span>№ 071</span> <span>Penopang kehidupan</span></a><a href="089-kill-and-let-die.html" class="related-link-card"><span>№ 089</span> <span>Membunuh dan membiarkan mati</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="014-bank-error-in-your-favour.html" class="nav-arrow-btn">&larr; 014. Kesalahan bank yang menguntungkan Anda</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="016-racing-tortoises.html" class="nav-arrow-btn">016. Balapan kura-kura &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

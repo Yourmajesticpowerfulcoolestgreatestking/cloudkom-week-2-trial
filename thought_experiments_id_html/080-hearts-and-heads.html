@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>080. Hati dan Pikiran — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F0;
+      color: #88381C;
+      border: 1px solid #ECC8B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#080" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Teologi & Eksistensialisme</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 080</div>
+      <h1>Hati dan Pikiran</h1>
+      <div class="en-title">Judul Asli: "Hearts and heads" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>711 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Schuyler dan Tryne sama-sama menyembunyikan warga Yahudi dari kejaran Nazi selama masa pendudukan di Belanda. Akan tetapi, mereka melakukannya atas alasan yang sama sekali berbeda.</p><p>Tryne adalah seorang wanita yang tindakan kebaikannya murni bersifat spontan. Penderitaan dan kepapaan sesama langsung menyentuh hatinya, dan ia bertindak tanpa banyak berpikir. Teman-temannya mengagumi kemurahan hatinya, namun terkadang mengingatkannya bahwa 'jalan menuju neraka sering kali dilapisi dengan niat baik'. 'Kau mungkin tergerak memberi uang kepada pengemis,' kata mereka, 'tetapi bagaimana jika ia kemudian menghabiskannya untuk membeli narkoba?' Tryne bergeming dari kekhawatiran semacam itu. Menghadapi penderitaan manusia, yang bisa kau lakukan hanyalah mengulurkan tangan, bukan?</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Schuyler, sebaliknya, dikenal sebagai sosok wanita yang dingin. Sejujurnya, ia tidak terlalu menyukai banyak orang, meski ia juga tidak membenci mereka. Ketika ia menolong orang lain, ia melakukannya karena telah merenungkan situasi penderitaan mereka serta kewajiban moralnya, lalu menyimpulkan bahwa menolong adalah hal yang benar untuk dilakukan. Ia tidak merasakan kehangatan emosional dari perbuatan baiknya, melainkan hanya rasa lega bahwa ia telah memilih dengan tepat.</p><p>Siapakah di antara Schuyler dan Tryne yang menjalani kehidupan yang lebih bermoral?</p><p>Orang-orang seperti Tryne jauh lebih sering digambarkan sebagai orang yang 'baik', 'ramah', atau 'dermawan' dibandingkan orang-orang seperti Schuyler. Kita merasa bahwa kebaikan hati mereka berakar mendalam dalam kepribadian mereka dan mengalir secara alami. Sifat spontan dari kemurahan hati mereka mengisyaratkan bahwa hakikat terdalam dari diri mereka memanglah baik. Sebaliknya, betapapun kita mengagumi orang-orang seperti Schuyler, kita tidak merasakan kebaikan mereka dengan cara yang sama. Paling banter, kita belajar menghargai kerelaan mereka untuk tunduk pada apa yang mereka pandang sebagai kewajiban.</p><p>Sangat menarik bahwa kita memberikan respons sedemikian rupa. Sebab jika moralitas adalah perkara melakukan tindakan yang benar, sama sekali tidak jelas mengapa kita harus menganggap Tryne lebih patut dipuji secara moral daripada Schuyler. Bahkan, seperti yang telah disinggung, dalam kepolosannya Tryne barangkali jauh lebih rentan melakukan hal yang keliru dibandingkan Schuyler. Sebagai contoh, ketika bepergian di Afrika, anak-anak akan sering meminta pensil atau uang kepada Anda. Tryne pasti akan langsung memberikannya. Namun Schuyler mungkin akan berpikir sedikit lebih jauh, dan menyimpulkan—sebagaimana pandangan kebanyakan badan amal pembangunan—bahwa pemberian semacam ini justru menumbuhkan ketergantungan serta perasaan rendah diri dan tak berdaya. Jauh lebih baik menyumbang langsung ke sekolah, demi menjaga martabat orang-orang yang ingin Anda bantu.</p><p>Ada alasan kedua untuk tidak terburu-buru memuji Tryne secara berlebihan. Karena tindakannya dilakukan tanpa berpikir, bukankah hanyalah soal keberuntungan belaka bahwa ia kebetulan bertindak baik? Mengapa kita harus memuji seseorang hanya karena ia kebetulan memiliki disposisi watak yang baik secara alamiah? Yang lebih buruk, jika kita tidak pernah merefleksikan perasaan kita dengan akal budi, mungkinkah naluri kita justru menyesatkan kita? Bayangkanlah, misalnya, banyak orang dalam sejarah yang memiliki kepribadian dasar serupa Tryne, namun dibesarkan dalam budaya rasis. Orang-orang semacam itu sering kali bersikap rasis tanpa berpikir, persis sebagaimana mereka bersikap baik tanpa berpikir.</p><p>Mungkin kita bahkan bisa melangkah lebih jauh. Schuyler berhak menerima apresiasi moral yang lebih besar justru karena ia berbuat baik terlepas dari ketiadaan empati dan welas asih naluriah dalam dirinya. Jika kebaikan Tryne tidak menuntut upaya atau pergulatan batin apa pun, tindakan kebajikan Schuyler adalah sebuah kemenangan gemilang dari kehendak manusia atas kecenderungan alamiahnya.</p><p>Kendati demikian, membalikkan penilaian spontan kita dan memandang Schuyler sebagai sosok yang lebih terpuji secara moral menimbulkan persoalan lain. Bagaimanapun, bukankah terdengar janggal untuk mengatakan bahwa seseorang yang kebaikannya menyatu begitu erat dengan kepribadiannya dianggap kurang bajik dibandingkan seseorang yang berbuat baik semata-mata karena kalkulasi rasional bahwa ia memang harus melakukannya?</p><p>Solusi klise atas dilema ini adalah sekadar mengatakan bahwa kebajikan menuntut perpaduan harmonis antara pikiran dan hati (*head and heart*), dan bahwa meskipun Tryne maupun Schuyler masing-masing mewujudkan sebagian segi dari kebajikan, tak satu pun dari keduanya memberikan teladan sosok individu yang utuh dan etis seutuhnya. Hal ini hampir pasti benar, namun kesimpulan tersebut mengelak dari dilema yang sesungguhnya: apakah apa yang kita *rasakan* ataukah bagaimana kita *berpikir* yang memegang peranan lebih penting dalam menentukan apakah kita adalah manusia yang bermoral baik?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Berhadapan dengan pertanyaan eksistensial dalam "Hati dan Pikiran", bagaimana manusia semestinya memaknai keberadaan dan takdirnya?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Makna hidup tidak diberikan sejak lahir, melainkan diciptakan secara otentik melalui kebebasan pilihan kita sendiri.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Hidup memiliki tujuan intrinsik dan rancangan luhur yang telah digariskan oleh tatanan Ilahi semesta.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Dunia pada hakikatnya absurd dan hampa makna, namun manusia dapat menghadapinya dengan penerimaan tabah.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Makna hidup ditemukan dalam dedikasi etis untuk melayani sesama manusia dan merawat kehidupan bersama.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="017-the-torture-option.html" class="related-link-card"><span>№ 017</span> <span>The torture option</span></a><a href="018-rationality-demands.html" class="related-link-card"><span>№ 018</span> <span>Rationality demands</span></a><a href="050-the-good-bribe.html" class="related-link-card"><span>№ 050</span> <span>The good bribe</span></a><a href="083-the-golden-rule.html" class="related-link-card"><span>№ 083</span> <span>The golden rule</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="079-a-clockwork-orange.html" class="nav-arrow-btn">&larr; 079. A Clockwork Orange</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="081-sense-and-sensibility.html" class="nav-arrow-btn">081. Akal Sehat dan Kepekaan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

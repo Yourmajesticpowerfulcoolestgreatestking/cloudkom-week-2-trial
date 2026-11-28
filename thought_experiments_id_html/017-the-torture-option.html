@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>017. Opsi penyiksaan — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#017" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 017</div>
+      <h1>Opsi penyiksaan</h1>
+      <div class="en-title">Judul Asli: "The torture option" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>653 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Para tawanan Hadi tampak teguh, namun ia yakin bisa mematahkan mereka asalkan ia benar-benar melaksanakan ancamannya. Sang ayah, Brad, adalah penjahat yang sesungguhnya. Dialah yang telah menanam bom berdaya ledak dahsyat yang ia janjikan akan menewaskan ratusan, bahkan mungkin ribuan, warga sipil tak berdosa. Hanya ia yang mengetahui di mana lokasi bom tersebut, dan ia menolak untuk buka mulut. Putranya, Wesley, sama sekali tidak terlibat dalam rencana ini. Namun informasi intelijen Hadi menunjukkan bahwa meski Brad tidak akan goyah di bawah siksaan, ia hampir pasti akan luluh jika melihat putranya disiksa di depan matanya sendiri. Tidak seketika, namun cukup lekas.</p><p>Hadi dilanda pergolakan batin. Selama ini ia selalu menentang penyiksaan dan mungkin harus meninggalkan ruangan saat penyiksaan itu dilaksanakan. Ketidakbersalahan Wesley bukanlah satu-satunya alasan keraguannya, namun hal itu jelas kian memperberat bebannya. Namun ia juga tahu bahwa ini adalah satu-satunya cara untuk menyelamatkan ratusan orang dari kematian dan cacat tubuh. Jika ia tidak memerintahkan penyiksaan tersebut, apakah ia sama saja dengan menghukum mati orang-orang itu hanya demi memelihara keengganan pribadinya dan karena kurangnya keberanian moral?</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Selama bertahun-tahun skenario semacam ini dipandang murni hipotetis. Masyarakat beradab tidak mengizinkan penyiksaan. Segalanya berubah seiring terjadinya "perang melawan teror" (*war on terror*), dan khususnya skandal seputar perlakuan terhadap para tahanan di penjara Abu Ghraib di Irak. Perdebatan yang mencuat bukan sekadar mengenai apakah perlakuan buruk tersebut benar-benar terjadi dan, jika ya, siapa yang memberinya wewenang; melainkan apakah tindakan semacam itu mutlak salah secara moral.</p><p>Dilema Hadi adalah versi sederhana dari situasi yang sangat mungkin dihadapi oleh orang-orang bermoral dan bertanggung jawab. Para pembela penyiksaan dalam keadaan seperti ini akan berargumen bahwa betapa pun mengerikannya hal itu, Anda hampir tidak punya pilihan lain selain melaksanakannya. Sebagai contoh, bagaimana mungkin Anda mempertaruhkan terjadinya tragedi 9/11 lainnya hanya karena menolak menyiksa satu orang atau segelintir orang? Bukankah sikap tersebut merupakan semacam pemanjaan diri moral (*moral self-indulgence*)? Anda menjaga tangan Anda tetap bersih dengan tidak melakukan perbuatan kotor yang diperlukan, namun dengan mengorbankan nyawa orang-orang tak berdosa. Dan jika Anda dapat memahami alasan Hadi memerintahkan penyiksaan terhadap Wesley—yang notabene tidak bersalah—maka alasan untuk menyiksa orang yang bersalah menjadi jauh lebih kuat lagi.</p><p>Argumen ini menghadirkan tantangan berat bagi para pembela hak asasi manusia, yang selama ini cenderung memandang segala bentuk penyiksaan sebagai tindakan yang sama sekali tidak dapat dijustifikasi. Untuk mempertahankan posisi mereka, mereka dapat mengadopsi salah satu dari dua strategi.</p><p>Strategi pertama adalah bersikukuh bahwa penyiksaan secara prinsipil adalah salah. Sekalipun penyiksaan itu dapat menyelamatkan ribuan nyawa, terdapat batasan-batasan moral tertentu yang tidak boleh dilanggar. Ada argumen yang dapat diajukan untuk membela posisi ini, namun tuduhan bahwa sikap tersebut mencerminkan ketidakpedulian terhadap nyawa orang-orang yang akhirnya tewas akibat penolakan itu sangat sulit untuk ditepis.</p><p>Strategi kedua adalah berargumen bahwa kendati secara teori penyiksaan terkadang dapat diterima secara moral dalam kasus-kasus yang sangat langka, kita perlu mempertahankan larangan mutlak terhadapnya demi menjaga benteng moral. Dalam praktiknya, jika penyiksaan terkadang diizinkan, penyiksaan tersebut tak terelakkan akan merembet dan terjadi pada saat-saat yang semestinya dilarang. Lebih baik kita terkadang luput melakukan penyiksaan ketika itu merupakan pilihan terbaik, daripada sekali waktu melakukan penyiksaan padahal tindakan itu salah.</p><p>Akan tetapi, argumen ini mungkin tidak membantu Hadi. Sebab, kendati terdapat alasan-alasan kuat untuk memberlakukan aturan bahwa penyiksaan tidak boleh dilakukan sama sekali, Hadi dihadapkan pada situasi spesifik di mana manfaat dari penyiksaan tampak nyata. Dilema yang dihadapinya bukanlah apakah penyiksaan secara umum harus diizinkan, melainkan apakah dalam kesempatan kali ini ia harus melanggar aturan dan melakukan apa yang dilarang demi menyelamatkan nyawa orang-orang tak berdosa. Anda mungkin beranggapan bahwa ia tidak boleh melakukannya, namun tentu sangat jelas bahwa pilihannya bukanlah pilihan yang mudah.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Bolehkah menyiksa seorang teroris yang telah ditangkap demi membongkar kode penjinak bom waktu yang akan meledak di kota padat penduduk?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Boleh dan wajib, karena menyelamatkan ribuan nyawa warga tak berdosa jauh lebih penting (Utilitarianisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Tidak boleh dalam kondisi apa pun; larangan penyiksaan dan hak martabat manusia bersifat mutlak (Deontologi).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Boleh hanya sebagai tindakan darurat luar biasa, namun pelaku penyiksaan tetap harus diadili secara hukum.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Serahkan pada keputusan nurani petugas lapangan tanpa perlu ada pedoman moral universal.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="018-rationality-demands.html" class="related-link-card"><span>№ 018</span> <span>Tuntutan rasionalitas</span></a><a href="050-the-good-bribe.html" class="related-link-card"><span>№ 050</span> <span>Suap yang baik</span></a><a href="057-eating-tiddles.html" class="related-link-card"><span>№ 057</span> <span>Memakan si Tiddles</span></a><a href="079-a-clockwork-orange.html" class="related-link-card"><span>№ 079</span> <span>A Clockwork Orange</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="016-racing-tortoises.html" class="nav-arrow-btn">&larr; 016. Balapan kura-kura</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="018-rationality-demands.html" class="nav-arrow-btn">018. Tuntutan rasionalitas &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

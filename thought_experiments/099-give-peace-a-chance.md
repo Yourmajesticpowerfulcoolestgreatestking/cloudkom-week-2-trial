@@ -1,0 +1,20 @@
+# 099. Give peace a chance?
+
+[← 098. The experience machine](098-the-experience-machine.md) | [Index](README.md) | [100. The Nest Café →](100-the-nest-cafe.md)
+
+---
+
+The emissary had been sent by Hitler under the utmost secrecy. If the British ever tried to reveal the nature of his mission publicly, Berlin would deny all knowledge of the trip and denounce him as a traitor. But that would surely not be necessary. No one could see how Churchill could refuse the deal he had to offer. Hitler knew that Churchill wanted to avoid needless casualties. Both leaders realised that a conflict between the two nations would cost countless thousands of lives. But war could be averted. Hitler was offering guarantees that, once the Final Solution was completed, no further offensives would be launched and only insurgents within the lands he occupied would be killed. That would certainly mean there would be fewer lives lost than if Britain attempted to liberate France and overthrow the Nazi regime in Germany. The Führer was sure this would appeal to the leader of the country that had invented utilitarianism. After all, who could prefer a course of action that would lead to more deaths over one that would lead to fewer? Although no such mission was in fact undertaken during the Second World War, Hitler did believe at various points that Britain would accept a peace deal that would allow him to keep the territories he had conquered. Perhaps one reason for this was precisely the thought that, since war would cost more in human lives, peace would look like the best option, both pragmatically and morally. There are many, especially those who lost relatives in the concentration camps, who would shudder at the mere thought of such a deal. The proposal seems to buy peace with the lives of the innocent victims of the Holocaust. If you share this response, then think very carefully about how you judge the morality of other wars. A lot of the debate about the ethics of military intervention is conducted in terms of the human cost of action or inaction. For example, anti-war campaigners are quick to point out that it is estimated that in the first year after the invasion of Iraq in March 2003, around 10,000 civilians had been killed. However, Saddam Hussein is believed to have killed 600,000 civilians during his time in power. In response, there are those who argue that UN sanctions, not Saddam's regime, were responsible for the deaths of half a million Iraqi children. And many more numbers are traded in an attempt to justify or condemn going to war. All this seems to assume that if a war costs more lives than it saves, then it is morally wrong. But on this logic, it is easy to imagine a scenario, such as the secret offer of a deal from Hitler, which would have made it better for the allies to have left Europe to fascism. One reason why many think this is unacceptable is that the concentration camps are an evil that seems to demand a response. It may be that it would cost more lives to end the genocide than the action would save, but it is not tolerable to allow such wickedness to go unchecked. Our humanity is more precious than our individual human lives. Even if we factor out the Holocaust, there are still reasons to prefer bloody liberation to bloodless toleration. People choose to risk their lives for their ideals because they think some values are more important than mere survival. Hence the saying that it is better to die a free man than live as a slave. That is why, during the first Gulf war at least, many Iraqis rejoiced even as bombs fell all around them. The morality of war is a thorny issue and one that cannot be resolved by a simplistic totting up of lives lost and lives saved.
+
+---
+
+### See Also
+
+- [017. The torture option](017-the-torture-option.md)
+- [018. Rationality demands](018-rationality-demands.md)
+- [035. Last resort](035-last-resort.md)
+- [079. A Clockwork Orange](079-a-clockwork-orange.md)
+
+---
+
+[← 098. The experience machine](098-the-experience-machine.md) | [Index](README.md) | [100. The Nest Café →](100-the-nest-cafe.md)

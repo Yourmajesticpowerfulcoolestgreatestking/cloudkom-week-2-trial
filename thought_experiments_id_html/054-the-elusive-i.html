@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>054. Sang Aku yang Sukar Dipahami — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0F5FD;
+      color: #1C5BB8;
+      border: 1px solid #C2D7F6;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#054" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Identitas & Memori</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 054</div>
+      <h1>Sang Aku yang Sukar Dipahami</h1>
+      <div class="en-title">Judul Asli: "The elusive I" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>708 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Inilah sesuatu yang bisa Anda coba di rumah. Atau di dalam bus, jika Anda mau. Anda dapat melakukannya dengan mata tertutup atau terbuka, di ruangan yang sunyi atau di jalanan yang bising. Yang perlu Anda lakukan hanyalah ini: identifikasikanlah diri Anda. Maksud saya bukan berdiri dan menyebutkan nama Anda. Maksud saya adalah tangkaplah apa yang hakiki sebagai diri Anda, bukan sekadar hal-hal yang Anda lakukan atau alami. Untuk melakukan ini, pusatkan perhatian Anda pada diri Anda sendiri. Cobalah temukan di dalam kesadaran Anda sang 'Aku' yang merupakan diri Anda—sosok yang sedang merasa gerah atau kedinginan, yang memikirkan pikiran-pikiran Anda, yang mendengar suara-suara di sekitar Anda, dan sebagainya. Saya tidak meminta Anda menemukan perasaan, sensasi, dan pikiran Anda, melainkan sang pribadi, sang diri, yang sedang mengalaminya. Ini seharusnya mudah. Lagi pula, apa yang lebih pasti di dunia ini selain fakta bahwa Anda ada? Sekalipun segala sesuatu di sekitar Anda adalah mimpi atau ilusi, Anda pasti ada untuk mengalami mimpi tersebut, untuk melakukan halusinasi itu. Maka jika Anda memalingkan pikiran Anda ke dalam dan mencoba menyadari diri Anda sendiri semata, tidak perlu waktu lama untuk menemukannya. Ayo. Cobalah. Ada hasil?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Buku I dari A Treatise of Human Nature karya David Hume (1739–40)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Akui saja. Anda gagal. Anda mencari satu hal yang selalu Anda asumsikan selalu ada di sana, dan Anda tidak menemukan apa pun. Apa artinya ini? Bahwa Anda tidak ada? Mari kita perjelas apa yang sebenarnya akan Anda temukan. Begitu Anda menyadari sesuatu, hal itu pastilah sesuatu yang sangat spesifik: sebuah pikiran, sebuah perasaan, sebuah sensasi, sebuah suara, sebuah bebauan. Namun dalam semua kasus tersebut, Anda sama sekali tidak pernah menyadari diri Anda sendiri sebagai entitas murni. Anda dapat mendeskripsikan setiap pengalaman yang Anda alami, tetapi bukan 'sang Anda' yang mengalaminya.</p><p>Namun, Anda mungkin memprotes: bagaimana mungkin saya tidak sadar bahwa sayalah yang mengalami pengalaman-pengalaman ini? Sebagai contoh, memang benar bahwa ketika saya melihat buku di hadapan saya, apa yang saya sadari adalah buku itu dan bukan diri saya. Tetapi dalam pengertian lain, saya sadar bahwa sayalah yang sedang melihat buku tersebut. Rasanya mustahil memisahkan diri saya dari pengalaman itu, itulah sebabnya tidak ada kesadaran khusus akan sang 'Aku', melainkan hanya kesadaran akan apa yang sedang saya sadari. Kendati demikian, bukan berarti sang 'Aku' dapat dihilangkan begitu saja dari perhitungannya. Argumen itu mungkin terdengar meyakinkan, tetapi tetap belum memadai: masalahnya tetap terletak pada kenyataan bahwa sang 'Aku' ini sesungguhnya adalah sebuah ketiadaan. Ia ibarat sudut pandang (*point of view*) dari mana sebuah lukisan pemandangan dibuat. Dalam satu pengertian, sudut pandang itu tidak dapat dipisahkan dari lukisan tersebut, karena lukisan itu menampilkan pemandangan dari perspektif tertentu, yang tanpanya lukisan itu tidak akan menjadi wujudnya saat ini. Namun sudut pandang ini sendiri tidak pernah tertampakkan di dalam kanvas lukisan. Bisa saja, sudut pandang itu adalah sebuah bukit berumput, sebuah mobil yang sedang parkir, atau sebuah blok gedung perkantoran dari beton. Diri yang memiliki pengalaman dapat dipandang dengan cara yang persis sama. Memang benar bahwa jika saya melihat buku di depan saya, saya sadar bukan hanya bahwa ada sebuah pengalaman visual, melainkan juga bahwa itu adalah pengalaman dari sudut pandang tertentu. Namun tak satu pun hakikat dari sudut pandang tersebut tersingkap oleh pengalaman itu. Dengan demikian, sang 'Aku' tetaplah sebuah ketiadaan, sebuah titik pusat tanpa isi di mana pengalaman-pengalaman berterbangan mengelilinginya layaknya kupu-kupu. Berdasarkan pandangan ini, jika kita bertanya apakah hakikat sang diri, jawabannya adalah bahwa ia tidak lebih dari sekadar jumlah total seluruh pengalaman yang saling terhubung semata-mata karena berbagi satu sudut pandang yang sama ini. Diri bukanlah sebuah benda substansial dan ia jelas tidak dapat diketahui oleh dirinya sendiri. Kita tidak memiliki kesadaran tentang apa diri kita sesungguhnya, melainkan hanya kesadaran tentang apa yang kita alami. Hal ini tidak berarti kita tidak ada, melainkan berarti bahwa kita tidak memiliki inti keberadaan yang konstan—suatu diri tunggal abadi yang melintasi waktu—yang begitu sering, dan keliru, kita asumsikan sebagai pembentuk jati diri kita sebagai individu.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Terkait persoalan eksistensial dalam "Sang Aku yang Sukar Dipahami", apa faktor penentu utama yang menjaga keutuhan identitas diri seseorang?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Keberlanjutan kesadaran psikologis, rangkaian memori masa lalu, dan karakter batin yang berkesinambungan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Keutuhan materi fisik raga biologis dan kontinuitas organisme tubuh yang sama sepanjang waktu.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Identitas diri adalah kesatuan jiwa rohani non-materiil yang mandiri dari perubahan jasmani.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsep diri adalah ilusi konvensional; manusia terus berubah tanpa ada substansi inti yang tetap.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="056-the-total-perspective-vortex.html" class="related-link-card"><span>№ 056</span> <span>Pusaran Perspektif Total</span></a><a href="062-i-think-therefore.html" class="related-link-card"><span>№ 062</span> <span>Aku berpikir, maka?</span></a><a href="065-soul-power.html" class="related-link-card"><span>№ 065</span> <span>Daya jiwa</span></a><a href="088-total-lack-of-recall.html" class="related-link-card"><span>№ 088</span> <span>Hilang ingatan total</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="053-double-trouble.html" class="nav-arrow-btn">&larr; 053. Masalah Ganda</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="055-sustainable-development.html" class="nav-arrow-btn">055. Pembangunan Berkelanjutan &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

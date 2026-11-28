@@ -1,0 +1,115 @@
+# Log Progress Translasi Eksperimen Pikiran Julian Baggini
+
+**Status Terkini:**
+- Total Eksperimen: 100
+- Selesai: 100 (100.0%)
+- Tersisa: 0
+- Terakhir Diperbarui: 2026-08-26 10:21:56
+
+## Konvensi & Aturan Sistem
+- Target Folder: `thought_experiments_id/`
+- Manifest: `translation_state/manifest.json`
+- Glosarium: `translation_state/glossary.json`
+- Thread Concurrency Max: 3 Subagents
+
+## Daftar Eksperimen Terkini:
+- ✅ `[001]` The evil demon -> **Iblis jahat**
+- ✅ `[002]` Beam me up... -> **Pancarkan aku...**
+- ✅ `[003]` The Indian and the ice -> **Orang India dan es**
+- ✅ `[004]` A byte on the side -> **Bita sampingan**
+- ✅ `[005]` The pig that wants to be eaten -> **Babi yang ingin dimakan**
+- ✅ `[006]` Wheel of fortune -> **Roda keberuntungan**
+- ✅ `[007]` When no one wins -> **Saat tak ada yang menang**
+- ✅ `[008]` Good God -> **Tuhan yang baik**
+- ✅ `[009]` Bigger Brother -> **Bigger Brother**
+- ✅ `[010]` The veil of ignorance -> **Selubung ketidaktahuan**
+- ✅ `[011]` The ship Theseus -> **Kapal Theseus**
+- ✅ `[012]` Picasso on the beach -> **Picasso di pantai**
+- ✅ `[013]` Black, white and red all over -> **Hitam, putih, dan merah di mana-mana**
+- ✅ `[014]` Bank error in your favour -> **Kesalahan bank yang menguntungkan Anda**
+- ✅ `[015]` Ordinary heroism -> **Kepahlawanan biasa**
+- ✅ `[016]` Racing tortoises -> **Balapan kura-kura**
+- ✅ `[017]` The torture option -> **Opsi penyiksaan**
+- ✅ `[018]` Rationality demands -> **Tuntutan rasionalitas**
+- ✅ `[019]` Bursting the soap bubble -> **Meletuskan gelembung sabun**
+- ✅ `[020]` Condemned to life -> **Dikutuk untuk hidup**
+- ✅ `[021]` Land of the Epiphens -> **Negeri Kaum Epifen**
+- ✅ `[022]` The lifeboat -> **Sekoci Penyelamat**
+- ✅ `[023]` The beetle in the box -> **Kumbang di dalam Kotak**
+- ✅ `[024]` Squaring the circle -> **Lingkaran Persegi**
+- ✅ `[025]` Buridan's an ass -> **Keledai Buridan**
+- ✅ `[026]` Pain's remains -> **Yang Tersisa dari Rasa Sakit**
+- ✅ `[027]` Duties done -> **Menunaikan Kewajiban**
+- ✅ `[028]` The nightmare scenario -> **Skenario Mimpi Buruk**
+- ✅ `[029]` Life dependency -> **Ketergantungan Hidup**
+- ✅ `[030]` Memories are made of this -> **Dari Inilah Ingatan Terbuat**
+- ✅ `[031]` Just so -> **Begitu saja**
+- ✅ `[032]` Free Simone -> **Bebaskan Simone**
+- ✅ `[033]` The free-speech booth -> **Bilik kebebasan berbicara**
+- ✅ `[034]` Don't blame me -> **Jangan salahkan aku**
+- ✅ `[035]` Last resort -> **Pilihan terakhir**
+- ✅ `[036]` Pre-emptive justice -> **Keadilan pencegahan**
+- ✅ `[037]` Nature the artist -> **Alam sang seniman**
+- ✅ `[038]` I am a brain -> **Aku adalah otak**
+- ✅ `[039]` The Chinese Room -> **Kamar Cina**
+- ✅ `[040]` The rocking-horse winner -> **Pemenang Kuda Goyang**
+- ✅ `[041]` Getting the blues -> **Merasakan warna biru**
+- ✅ `[042]` Take the money and run -> **Ambil uangnya dan lari**
+- ✅ `[043]` Future shock -> **Guncangan masa depan**
+- ✅ `[044]` Till death us do part -> **Hingga maut memisahkan**
+- ✅ `[045]` The invisible gardener -> **Sang tukang kebun tak kasat mata**
+- ✅ `[046]` Amoebaesque -> **Mirip amuba**
+- ✅ `[047]` Rabbit! -> **Kelinci!**
+- ✅ `[048]` Evil genius -> **Jenius Jahat**
+- ✅ `[049]` The hole in the sum of the parts -> **Lubang dalam Jumlah Bagian-Bagiannya**
+- ✅ `[050]` The good bribe -> **Suap yang Baik**
+- ✅ `[051]` Living in a vat -> **Hidup di dalam Bejana**
+- ✅ `[052]` More or less -> **Kurang Lebih**
+- ✅ `[053]` Double trouble -> **Masalah Ganda**
+- ✅ `[054]` The elusive I -> **Sang Aku yang Sukar Dipahami**
+- ✅ `[055]` Sustainable development -> **Pembangunan Berkelanjutan**
+- ✅ `[056]` The total perspective vortex -> **Pusaran Perspektif Total**
+- ✅ `[057]` Eating Tiddles -> **Memakan Tiddles**
+- ✅ `[058]` Divine command -> **Perintah Ilahi**
+- ✅ `[059]` The eyes have it -> **Mata yang Menentukan**
+- ✅ `[060]` Do as I say, not as I do -> **Lakukan yang Kukatakan, Bukan yang Kulakukan**
+- ✅ `[061]` Mozzarella moon -> **Bulan Mozzarella**
+- ✅ `[062]` I think, therefore? -> **Aku Berpikir, Maka?**
+- ✅ `[063]` No know -> **Tak Tahu**
+- ✅ `[064]` Nipping the bud -> **Memangkas Sejak Dini**
+- ✅ `[065]` Soul power -> **Kekuatan Jiwa**
+- ✅ `[066]` The forger -> **Sang Pemalsu**
+- ✅ `[067]` The poppadom paradox -> **Paradoks Poppadom**
+- ✅ `[068]` Mad pain -> **Rasa Sakit yang Gila**
+- ✅ `[069]` The horror -> **Kengerian**
+- ✅ `[070]` An inspector calls -> **Kunjungan Sang Inspektur**
+- ✅ `[071]` Life support -> **Penopang Hidup**
+- ✅ `[072]` Free Percy -> **Bebaskan Percy**
+- ✅ `[073]` Being a bat -> **Menjadi Seekor Kelelawar**
+- ✅ `[074]` Water, water, everywhere -> **Air, Air di Mana-mana**
+- ✅ `[075]` The ring of Gyges -> **Cincin Gyges**
+- ✅ `[076]` Net head -> **Kepala Jaringan**
+- ✅ `[077]` The scapegoat -> **Kambing Hitam**
+- ✅ `[078]` Gambling on God -> **Bertaruh pada Tuhan**
+- ✅ `[079]` A Clockwork Orange -> **A Clockwork Orange**
+- ✅ `[080]` Hearts and heads -> **Hati dan Pikiran**
+- ✅ `[081]` Sense and sensibility -> **Akal Sehat dan Kepekaan**
+- ✅ `[082]` The freeloader -> **Penunggang Bebas**
+- ✅ `[083]` The golden rule -> **Kaidah Emas**
+- ✅ `[084]` The pleasure principle -> **Prinsip Kenikmatan**
+- ✅ `[085]` The nowhere man -> **Manusia Antah-Berantah**
+- ✅ `[086]` Art for art's sake -> **Seni untuk Seni**
+- ✅ `[087]` Fair inequality -> **Ketimpangan yang Adil**
+- ✅ `[088]` Total lack of recall -> **Amnesia Total**
+- ✅ `[089]` Kill and let die -> **Membunuh dan Membiarkan Mati**
+- ✅ `[090]` Something we know not what -> **Sesuatu yang Tak Kita Ketahui**
+- ✅ `[091]` No one gets hurt -> **Tak Ada yang Terluka**
+- ✅ `[092]` Autogovernment -> **Pemerintahan Otomatis**
+- ✅ `[093]` Zombies -> **Zombi**
+- ✅ `[094]` The Sorites tax -> **Pajak Sorites**
+- ✅ `[095]` The problem of evil -> **Masalah Kejahatan**
+- ✅ `[096]` Family first -> **Keluarga yang Utama**
+- ✅ `[097]` Moral luck -> **Keberuntungan Moral**
+- ✅ `[098]` The experience machine -> **Mesin Pengalaman**
+- ✅ `[099]` Give peace a chance? -> **Beri Kesempatan pada Perdamaian?**
+- ✅ `[100]` The Nest Café -> **Kafe Nest**

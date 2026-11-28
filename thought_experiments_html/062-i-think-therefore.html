@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>062. I think, therefore? - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #062</div>
+      <h1>062. I think, therefore?</h1>
+      
+      <div class="nav-bar">
+  <div><a href="061-mozzarella-moon.html" class="nav-btn">← 061. Mozzarella moon</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="063-no-know.html" class="nav-btn">063. No know →</a></div>
+</div>
+
+      <div class="content">
+        <p>My name is René. I remember reading once that if there is one thing I can always be certain of, it&#x27;s that as long as I&#x27;m thinking, I exist. If I, David, am thinking right now, I must exist in order for the thinking to go on. That&#x27;s right, isn&#x27;t it? I may be dreaming or I may be mad, or maybe I don&#x27;t live in Taunton at all, but as long as I&#x27;m thinking I know that Lucy (that&#x27;s me) exists. I find this comforting. My life in Munich can be very stressful, and knowing that I can be certain of the existence of my self provides some security. Walking down the Champs-Elysées every morning, I often find myself wondering if the real world exists. Do I really live in Charlottesville, as I think? Friends say to me, &#x27;Madeleine, you will drive yourself mad with your speculations!&#x27; But I don&#x27;t think I&#x27;m nuts. I&#x27;ve found certainty in an uncertain world. Cogito ergo sum. I, Nigel, think, therefore I am indeed Cedric.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Discourse on Method by René Descartes (1637)</em>
+</div>
+        <p>, Schriften und Briefe by G. C. Lichtenberg (Carl Hanser Verlag, 1971) Is this monologue coherent? In one sense it clearly is not. The speaker keeps changing his or her name, and makes conflicting claims about where s/he lives. Superficially it&#x27;s a mess. However, in one important sense it is completely coherent. More specifically, it is entirely consistent with the truth of &#x27;I think, therefore I am&#x27;. René Descartes, who first wrote that, took it to establish the existence of an immaterial soul or self. But critics have argued that in doing so he claimed more than his argument had proved. Our bizarre monologue shows why. The key point is that the certainty you get from &#x27;I think, therefore I am&#x27; comes only in the moment of its thinking. It is indeed true that in order for there to be a thought, there must indeed be a thinker to have it. But that momentary certainty does not demonstrate that the same thinker exists over time, or is the same one who had a thought a few minutes ago. Indeed, it is consistent with the thinker popping into existence only for the time it takes to have the thought. This is how to make sense of the monologue. These are not the words of a single, continuous self, but a series of thoughts by a sequence of selves, all of whom take turns to occupy the position of the speaker. We do not need to think of this in occult terms. Think rather of someone with an acute multiple personality disorder. The different personae take it turns, in rapid succession, to control the voice function. At the time each of them says &#x27;I think, therefore I am&#x27; what they say is absolutely true. It is just that it is no sooner said than the &#x27;I&#x27;, whose existence was so incontrovertible, disappears. Perhaps we could even have the situation portrayed by the last sentence, in which a second &#x27;I&#x27; completes the thought of the first. Given that most of us do not have multiple personalities, what is the significance of this for us? The point of the monologue is to show that Descartes&#x27;s famous words demonstrate a great deal less than we often take them to. The fact that we think may show that we exist, but it does not tell us anything about what kind of thing we are, or whether we continue to exist as the same person over time. The certainty we get from cogito ergo sum comes at a high price: complete uncertainty once we step outside the moment in which the thought occurs.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="003-the-indian-and-the-ice.html" class="see-also-card"><strong>003.</strong> The Indian and the ice</a>
+<a href="028-the-nightmare-scenario.html" class="see-also-card"><strong>028.</strong> The nightmare scenario</a>
+<a href="051-living-in-a-vat.html" class="see-also-card"><strong>051.</strong> Living in a vat</a>
+<a href="054-the-elusive-i.html" class="see-also-card"><strong>054.</strong> The elusive I</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="061-mozzarella-moon.html" class="nav-btn">← 061. Mozzarella moon</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="063-no-know.html" class="nav-btn">063. No know →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

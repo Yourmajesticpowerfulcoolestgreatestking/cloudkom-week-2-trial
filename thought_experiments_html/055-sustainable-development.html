@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>055. Sustainable development - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #055</div>
+      <h1>055. Sustainable development</h1>
+      
+      <div class="nav-bar">
+  <div><a href="054-the-elusive-i.html" class="nav-btn">← 054. The elusive I</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="056-the-total-perspective-vortex.html" class="nav-btn">056. The total perspective vortex →</a></div>
+</div>
+
+      <div class="content">
+        <p>The Green family realised that their success was exacting a high price. Their country farmhouse was their home as well as their business premises. But while their enterprise was creating a healthy profit, the vibrations caused by the heavy machinery used on site was slowly destroying the fabric of the building. If they carried on as they were, in five years the damage would make the building unsafe and they would be forced out. Nor were their profits sufficient to fund new premises or undertake the necessary repairs and structural improvements required. Mr and Mrs Green were determined to preserve their home for their children. And so they decided to slow production and thus the spread of the damage. Ten years later, the Greens passed away and the children inherited the family estate. The farmhouse, however, was falling to pieces. Builders came in, shook their heads and said it would cost £1 million to put right. The youngest of the Greens, who had been the accountant for the business for many years, grimaced and buried his head in his hands. &#x27;If we had carried on at full production and not worried about the building, we would have had enough money to put this right five years ago. Now, after ten years of underperformance, we&#x27;re broke.&#x27; His parents had tried to protect his inheritance. In fact, they had destroyed it.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>The Skeptical Environmentalist by Bjorn Lomborg (Cambridge University Press, 2001)</em>
+</div>
+        <p>This parable could be taken simply as a lesson about forward planning in business. But it is more interesting than that, for the tale can be seen as mirroring a serious dilemma of much wider concern: how do we respond to the environmental threats facing us today? Take climate change. Experts agree that it is happening and that it is probably man-made. But there are no measures we can realistically take now that will stop it altogether. The Kyoto agreement, for example, would only delay it by about six years. However, the cost to the United States alone of implementing the agreement would be the equivalent of the money required to extend provision of clean drinking water to all the world&#x27;s population. You have therefore to ask whether the cost of Kyoto is worth paying. The point is not that, without Kyoto, the US would in fact provide clean water for all. The point is rather in the parallel to the Greens. Could we end up with a situation where we merely delay the inevitable at the cost of economic growth, thus depriving future generations of the funds they would need to sort out the problems they will inherit? It can&#x27;t be better to postpone the problem of global warming if doing so merely leaves us less well equipped to confront it when it starts to hurt. That is not to say that we should do nothing about global warming. It is merely to point out that we should make sure what we do is effective and doesn&#x27;t inadvertently make things worse. That requires us to take into account more than just the spread of environmental damage, but future generations&#x27; ability to deal with it. A lot of green campaigners seek to avoid damage to the environment at all costs, but that is as shortsighted as the Greens&#x27; strategy of minimising damage to their farmhouse at all costs. This would seem to be just common sense, but it is intuitively unappealing to those who care about the environment, for three reasons. First, it suggests it is sometimes better to let the Earth get more polluted in the short term. Second, it emphasises the role of economic growth in providing the source of solutions to problems. That emphasis on finance and economics is anathema to many greens. Third, it is often linked to the idea that future technologies will help bring solutions. And technology is seen by many environmentalists as a source of our problems, not their solution. Those three reasons might explain why Greens resist the argument, but not why they should.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="010-the-veil-of-ignorance.html" class="see-also-card"><strong>010.</strong> The veil of ignorance</a>
+<a href="022-the-lifeboat.html" class="see-also-card"><strong>022.</strong> The lifeboat</a>
+<a href="060-do-as-i-say-not-as-i-do.html" class="see-also-card"><strong>060.</strong> Do as I say, not as I do</a>
+<a href="087-fair-inequality.html" class="see-also-card"><strong>087.</strong> Fair inequality</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="054-the-elusive-i.html" class="nav-btn">← 054. The elusive I</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="056-the-total-perspective-vortex.html" class="nav-btn">056. The total perspective vortex →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

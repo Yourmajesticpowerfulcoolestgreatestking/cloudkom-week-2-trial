@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>008. Good God - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #008</div>
+      <h1>008. Good God</h1>
+      
+      <div class="nav-bar">
+  <div><a href="007-when-no-one-wins.html" class="nav-btn">← 007. When no one wins</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="009-bigger-brother.html" class="nav-btn">009. Bigger Brother →</a></div>
+</div>
+
+      <div class="content">
+        <p>And the Lord spake unto the philosopher, &#x27;I am the Lord thy God, and I am the source of all that is good. Why does thy secular moral philosophy ignore me?&#x27; And the philosopher spake unto the Lord, &#x27;To answer I must first ask you some questions. You command us to do what is good. But is it good because you command it, or do you command it because it is good?&#x27; &#x27;Ur,&#x27; said the Lord. &#x27;It&#x27;s good because I command it?&#x27; &#x27;The wrong answer, surely, your mightiness! If the good is only good because you say it is so, then you could, if you wished, make it so that torturing infants was good. But that would be absurd, wouldn&#x27;t it?&#x27; &#x27;Of course!&#x27; replieth the Lord. &#x27;I tested thee and thou hast made me pleased. What was the other choice again?&#x27; &#x27;You choose what is good because it is good. But that shows quite clearly that goodness does not depend on you at all. So we don&#x27;t need to study God to study the good.&#x27; &#x27;Even so,&#x27; spake the Lord, &#x27;you&#x27;ve got to admit I&#x27;ve written some pretty good textbooks on the subject ...&#x27;</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Euthyphro by Plato (380 BCE)</em>
+</div>
+        <p>When I was at school, we used to sing a hymn in which God was equated with virtually every positive attribute. We sang that God is love, God is good, God is truth, and God is beauty. No wonder the chorus ended &#x27;praise him!&#x27;. The idea that God is good, however, is ambiguous. It could mean that God is good in the same way that cake is good, or Jo is good. In these cases, &#x27;is&#x27; functions to attribute a quality or property to something, such as goodness or blueness. Equally, however, &#x27;God is good&#x27; could be a sentence like &#x27;Water is H2O&#x27; or &#x27;Plato is the author of The Republic&#x27;. Here, &#x27;is&#x27; indicates an identity between the two terms: the one thing is identical to the other.</p>
+<p>In the hymn, the &#x27;is&#x27; seemed to be one of identity, not attribution. God is not loving but love; not beautiful but beauty. God doesn&#x27;t just have these fine qualities, he is them. Hence &#x27;God is good&#x27; implies that the notions of God and goodness are inextricably linked, that the essence of the good is God. If this is so, then it is no wonder that many believe that there can be no morality without God. If goodness and Godness cannot be separated, secular morality is a contradiction in terms. However, our imaginary conversation seems to demonstrate very clearly and simply that this cannot be so. If God is good, it is because God is and chooses to do what is already good. God doesn&#x27;t make something good by choosing it; he chooses it because it is good. Some might protest that this argument works only because it separates what cannot be separated. If God really is good, then it doesn&#x27;t make sense to pose a dilemma in which the good and God are distinguished. But since it seems to make perfect sense to ask whether the good is good because God commands it, or God commands it because it is good, this objection simply begs the question. Even if God and the good really were one, it would still be reasonable to ask what makes this identity true. The answer would surely be that we know what good is and it is this which would enable us to say truly that God is good. If God advocated pointless torture, we would know that he was not good. This shows that we can understand the nature of goodness independently of God. And that shows that a godless morality is not an oxymoron.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="017-the-torture-option.html" class="see-also-card"><strong>017.</strong> The torture option</a>
+<a href="057-eating-tiddles.html" class="see-also-card"><strong>057.</strong> Eating Tiddles</a>
+<a href="058-divine-command.html" class="see-also-card"><strong>058.</strong> Divine command</a>
+<a href="095-the-problem-of-evil.html" class="see-also-card"><strong>095.</strong> The problem of evil</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="007-when-no-one-wins.html" class="nav-btn">← 007. When no one wins</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="009-bigger-brother.html" class="nav-btn">009. Bigger Brother →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

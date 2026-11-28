@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>001. Iblis jahat — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF7F0;
+      color: #945800;
+      border: 1px solid #EAD6B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#001" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Epistemologi & Realitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 001</div>
+      <h1>Iblis jahat</h1>
+      <div class="en-title">Judul Asli: "The evil demon" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>687 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Adakah sesuatu yang begitu jelas dengan sendirinya hingga mustahil untuk diragukan? Mungkinkah kehidupan kita tidak lebih dari sekadar mimpi, atau bahwa dunia ini hanyalah rekaan imajinasi kita? Betapapun anehnya gagasan-gagasan ini, fakta sederhana bahwa hal itu dapat dibayangkan menunjukkan bahwa kenyataan dunia fisik memang dapat diragukan. Namun, ada gagasan-gagasan lain yang tampak begitu gamblang dan jelas dengan sendirinya sehingga pasti benar. Misalnya, baik saat Anda terjaga maupun tertidur, dua tambah dua adalah empat. Sebuah segitiga pasti memiliki tiga sisi, entah di dunia nyata ataupun khayalan terdapat segitiga atau tidak. Tetapi bagaimana jika Tuhan, atau sesosok demon jahat yang maha kuasa dan berniat buruk, sedang memperdaya Anda? Tidak bisakah roh jahat semacam itu membodohi Anda agar percaya bahwa apa yang keliru itu sungguh-sungguh benar? Bukankah kita pernah melihat para penghipnotis membuat orang berhitung sampai sepuluh tanpa sadar bahwa mereka telah melewatkan angka tujuh? Dan bagaimana dengan seseorang yang, dalam mimpi, mendengar lonceng menara jam berdentang empat kali lalu mendapati dirinya berpikir, 'Aneh sekali. Jamnya berdentang pukul satu sebanyak empat kali!' Jika iblis jahat itu sebuah kemungkinan, adakah sesuatu yang berada di luar keraguan?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Meditasi pertama dari Meditations karya René Descartes (1641)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Para filsuf memiliki kebiasaan menemukan sesuatu yang kita kira kita semua ketahui, lalu memberikan alasan-alasan yang membuat kita meragukan bahwa kita benar-benar mengetahuinya. Hukum-hukum alam, dunia fisik, Tuhan, kebaikan, pikiran liyan, keadilan, waktu—para filsuf telah menemukan alasan untuk meragukan semuanya. Demi mengajukan argumen yang sangat skeptis semacam itu, seorang filsuf perlu menggunakan satu hal yang tidak boleh ia ragukan: kemampuannya sendiri untuk berpikir secara rasional.</p><p>Sebagai contoh, realitas waktu dapat diragukan karena konsep tradisional mengenai waktu mengandung kontradiksi. Kontradiksi ini melibatkan pelanggaran terhadap prinsip-prinsip logika dasar, seperti kemustahilan untuk ada sekaligus tiada pada saat yang bersamaan. Kemampuan mengenali bahwa hal-hal tersebut adalah kontradiksi logislah yang memungkinkan sang filsuf bernalar dan membenarkan keraguannya.</p><p>Namun, jika kita berada di bawah pengaruh demon penipu yang maha kuasa—sebuah kemungkinan yang pertama kali diajukan oleh filsuf Prancis abad ketujuh belas, René Descartes—kita mungkin keliru menganggap prinsip-prinsip logika dasar ini sebagai kebenaran. Bagi kita, prinsip-prinsip itu tampak jelas dan aksiomatis, tetapi bagi orang yang berada di bawah pengaruh hipnosis, tampak jelas dan wajar pula bahwa angka delapan datang setelah angka enam. Bagi pemimpi yang terpedaya, tampak jelas dan masuk akal bahwa lonceng berdentang pukul satu sebanyak empat kali, padahal kita semua 'tahu' lonceng tersebut sebenarnya berdentang empat kali untuk menandakan pukul empat.</p><p>Gagasan tentang iblis penipu mungkin tampak agak berlebihan, tetapi keraguan yang sama dapat dimunculkan melalui cara-cara lain. Kita bisa saja gila, dan kegilaan kita membutakan kita dari kenyataan bahwa orang lain tidak melihat dunia sebagaimana kita memandangnya. Atau mungkin evolusi telah membekali pikiran kita semua dengan serangkaian prinsip logika yang cacat secara mendasar. Mungkin kita lebih teradaptasi untuk bertahan hidup jika kita menganggap kepalsuan tertentu sebagai hal yang 'jelas-jelas benar'. Demon tersebut mungkin saja terkodekan dalam DNA kita.</p><p>Kejeniusan eksperimen pikiran ini adalah bahwa, demi menilai kemasukakalannya, kita harus mengandalkan satu-satunya hal yang justru hendak diuji dan diragukan oleh eksperimen tersebut: kapasitas nalar kita yang baik. Kita harus menilai apakah kita mampu berpikir secara benar dengan cara berpikir sebaik mungkin yang kita bisa. Dengan demikian, kita tidak dapat memisahkan diri kita dari fakultas pikiran yang seharusnya kita nilai untuk menilainya dari sudut pandang yang netral. Ini ibarat mencoba menggunakan timbangan yang diragukan keandalannya untuk menimbang dirinya sendiri demi menguji keakuratannya.</p><p>Mungkin inilah faedah dari eksperimen pikiran ini: kapasitas nalar kita harus diterima sebagai hal yang paling mendasar agar setiap pemikiran yang serius dapat dilakukan sama sekali. Kita dapat meragukan apakah penalaran tertentu itu sahih atau tidak dengan memikirkannya secara mendalam. Namun, kita tidak dapat meragukan apakah kapasitas nalar kita secara umum cacat atau tidak. Paling banter, kita dapat mengatakan bahwa nalar tampaknya melayani kita dengan cukup baik. Apakah itu cukup untuk menegakkan rasionalitas, ataukah justru membiarkannya tetap rapuh?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Jika seluruh pengalaman indrawi berpotensi merupakan ilusi tipuan iblis penipu, apa kepastian paling mendasar yang tidak dapat diragukan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Keberadaan kesadaran diri sendiri yang sedang berpikir dan meragukan (Cogito Ergo Sum).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Tidak ada satu pun hal yang pasti atau nyata di dunia semesta ini (Skeptisisme Total).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Hukum fisika dan materi di luar tubuh kita tetap pasti nyata secara independen.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Persepsi indrawi pada dasarnya selalu dapat dipercaya secara intuitif tanpa uji nalar.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="019-bursting-the-soap-bubble.html" class="related-link-card"><span>№ 019</span> <span>Meletuskan gelembung sabun</span></a><a href="028-the-nightmare-scenario.html" class="related-link-card"><span>№ 028</span> <span>Skenario mimpi buruk</span></a><a href="051-living-in-a-vat.html" class="related-link-card"><span>№ 051</span> <span>Hidup dalam wadah</span></a><a href="098-the-experience-machine.html" class="related-link-card"><span>№ 098</span> <span>Mesin pengalaman</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <span class="nav-arrow-btn disabled">&larr; Awal Buku</span>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="002-beam-me-up.html" class="nav-arrow-btn">002. Pancarkan aku... &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

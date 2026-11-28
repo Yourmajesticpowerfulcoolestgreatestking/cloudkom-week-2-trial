@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pig That Wants to Be Eaten - 100 Thought Experiments</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>The Pig That Wants to Be Eaten</h1>
+      <div class="subtitle">And Ninety-Nine Other Thought Experiments • By Julian Baggini</div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible('preface-content')">
+          <span>📖 Preface</span>
+          <span id="preface-arrow">▼</span>
+        </div>
+        <div id="preface-content" class="collapsible-content" style="display: none;">
+          <p>Imagination without reason is mere fancy, but reason without imagination is sterile. That is partly why scientists and philosophers alike have always used imaginary scenarios to help sharpen their ideas and push them to their limits. The purpose of such &#x27;thought experiments&#x27; is to strip away the things that complicate matters in real life in order to focus clearly on the essence of a problem. So, for example, a real-life ethical dilemma will always be complicated by contingent, context-specific factors. Take the general issue of whether eating meat is morally wrong. If you consider whether it is wrong to eat the meat you have an opportunity to consume, multiple factors come into play. Some animals will have been factory farmed, some humanely reared, some caught wild. Some animals will have been raised on land that was once rainforest, others will have freely grazed on open pastures. Some meat will be organic, some will be genetically modified, some will have been shipped from the other side of the world. Deciding the ethical rights and wrongs requires untangling all these multiple factors, and weighing up the different considerations accordingly. Thought experiments can help because, like scientific experiments, they aim to isolate the key variables, the specific factors under examination, to see what difference they, and they alone, make to our understanding of the world. So if we want to consider the ethics of eating animals we can imagine situations in which the particular issue of concern is the only one to differ between two scenarios. If we&#x27;re worried about how we treat farm animals, let us imagine what difference good treatment, and good treatment alone, makes. If our intentions are under scrutiny, we can ask what difference does it make if the chicken in your kiev died in an accident whereas mine had its neck wrung intentionally, but before that they had lived identical lives. We can simply stipulate that all other things are equal, so the only question we need to settle is the core moral one. Thought experiments do not just have the advantage of being tidier than real life. They can actually help us think about things that we could, or would, not test in real life. Sometimes they require us to imagine what is impractical or even impossible, either for us right now or for all people at all times. Although what these experiments ask us to consider can seem outlandish, the purpose is the same as for any thought experiment: to keep our focus on one core concept or problem. If an impossible scenario helps us to do that, then its impossibility need not concern us. The experiment is merely a tool to aid our thinking, it does not pretend to describe actual life. The 100 scenarios in this book are inspired mostly, but not always, by the arguments of philosophers. Sometimes they take assumptions we rarely question and turn them upside down. Sometimes they suggest ways of resolving what seem to be intractable problems. And sometimes they make us see problems which don&#x27;t seem like problems at all until you follow through their implications. This is neither a reference book nor a collection of answers to old puzzles; it is rather a provocation, a stimulus to further thought. In the comments that follow the scenarios, I may suggest a way out of the difficulty or I may be playing devil&#x27;s advocate: it is for you to decide which. Similarly, the cross-referencing is intended to be suggestive, not scientific. Sometimes the connections between the scenarios will be obvious. On other occasions the link is itself a means of making you look at the problem in a new light. Many lines of thought can be started from this book. But none ends in it.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible('sources-content')">
+          <span>📚 A Note on Sources</span>
+          <span id="sources-arrow">▼</span>
+        </div>
+        <div id="sources-content" class="collapsible-content" style="display: none;">
+          <p>Where there are one or more identifiable sources for an experiment, I have included details of them at the end of the scenario. It should be noted, however, that although my versions are sometimes very similar to those in the source material, on other occasions they are very different. Readers should therefore assume that these sources provide no more than the inspiration for the scenarios in this book. Where no source is given, it is usually because the thought experiment is inspired by a wider debate in which no one or two sources can be singled out. It should not be taken necessarily to indicate originality on my part. Some of these scenarios may have sources of which I am unaware and have therefore not credited. I would be happy to rectify any such omissions in any future editions.</p>
+        </div>
+      </div>
+
+      <h2>Table of Contents</h2>
+      <p style="margin-top: 0.5rem;">Browse all 100 thought experiments or use the instant filter below:</p>
+
+      <div class="search-container">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Search by title, number, or keyword (e.g. 'demon', 'pig', '5', 'morality')..." oninput="filterExperiments()">
+      </div>
+
+      <div id="toc-grid" class="toc-grid">
+        <a href="001-the-evil-demon.html" class="toc-card" data-title="the evil demon" data-num="1"><span class="toc-num">001</span><span class="toc-title">The evil demon</span></a>
+<a href="002-beam-me-up.html" class="toc-card" data-title="beam me up..." data-num="2"><span class="toc-num">002</span><span class="toc-title">Beam me up...</span></a>
+<a href="003-the-indian-and-the-ice.html" class="toc-card" data-title="the indian and the ice" data-num="3"><span class="toc-num">003</span><span class="toc-title">The Indian and the ice</span></a>
+<a href="004-a-byte-on-the-side.html" class="toc-card" data-title="a byte on the side" data-num="4"><span class="toc-num">004</span><span class="toc-title">A byte on the side</span></a>
+<a href="005-the-pig-that-wants-to-be-eaten.html" class="toc-card" data-title="the pig that wants to be eaten" data-num="5"><span class="toc-num">005</span><span class="toc-title">The pig that wants to be eaten</span></a>
+<a href="006-wheel-of-fortune.html" class="toc-card" data-title="wheel of fortune" data-num="6"><span class="toc-num">006</span><span class="toc-title">Wheel of fortune</span></a>
+<a href="007-when-no-one-wins.html" class="toc-card" data-title="when no one wins" data-num="7"><span class="toc-num">007</span><span class="toc-title">When no one wins</span></a>
+<a href="008-good-god.html" class="toc-card" data-title="good god" data-num="8"><span class="toc-num">008</span><span class="toc-title">Good God</span></a>
+<a href="009-bigger-brother.html" class="toc-card" data-title="bigger brother" data-num="9"><span class="toc-num">009</span><span class="toc-title">Bigger Brother</span></a>
+<a href="010-the-veil-of-ignorance.html" class="toc-card" data-title="the veil of ignorance" data-num="10"><span class="toc-num">010</span><span class="toc-title">The veil of ignorance</span></a>
+<a href="011-the-ship-theseus.html" class="toc-card" data-title="the ship theseus" data-num="11"><span class="toc-num">011</span><span class="toc-title">The ship Theseus</span></a>
+<a href="012-picasso-on-the-beach.html" class="toc-card" data-title="picasso on the beach" data-num="12"><span class="toc-num">012</span><span class="toc-title">Picasso on the beach</span></a>
+<a href="013-black-white-and-red-all-over.html" class="toc-card" data-title="black, white and red all over" data-num="13"><span class="toc-num">013</span><span class="toc-title">Black, white and red all over</span></a>
+<a href="014-bank-error-in-your-favour.html" class="toc-card" data-title="bank error in your favour" data-num="14"><span class="toc-num">014</span><span class="toc-title">Bank error in your favour</span></a>
+<a href="015-ordinary-heroism.html" class="toc-card" data-title="ordinary heroism" data-num="15"><span class="toc-num">015</span><span class="toc-title">Ordinary heroism</span></a>
+<a href="016-racing-tortoises.html" class="toc-card" data-title="racing tortoises" data-num="16"><span class="toc-num">016</span><span class="toc-title">Racing tortoises</span></a>
+<a href="017-the-torture-option.html" class="toc-card" data-title="the torture option" data-num="17"><span class="toc-num">017</span><span class="toc-title">The torture option</span></a>
+<a href="018-rationality-demands.html" class="toc-card" data-title="rationality demands" data-num="18"><span class="toc-num">018</span><span class="toc-title">Rationality demands</span></a>
+<a href="019-bursting-the-soap-bubble.html" class="toc-card" data-title="bursting the soap bubble" data-num="19"><span class="toc-num">019</span><span class="toc-title">Bursting the soap bubble</span></a>
+<a href="020-condemned-to-life.html" class="toc-card" data-title="condemned to life" data-num="20"><span class="toc-num">020</span><span class="toc-title">Condemned to life</span></a>
+<a href="021-land-of-the-epiphens.html" class="toc-card" data-title="land of the epiphens" data-num="21"><span class="toc-num">021</span><span class="toc-title">Land of the Epiphens</span></a>
+<a href="022-the-lifeboat.html" class="toc-card" data-title="the lifeboat" data-num="22"><span class="toc-num">022</span><span class="toc-title">The lifeboat</span></a>
+<a href="023-the-beetle-in-the-box.html" class="toc-card" data-title="the beetle in the box" data-num="23"><span class="toc-num">023</span><span class="toc-title">The beetle in the box</span></a>
+<a href="024-squaring-the-circle.html" class="toc-card" data-title="squaring the circle" data-num="24"><span class="toc-num">024</span><span class="toc-title">Squaring the circle</span></a>
+<a href="025-buridans-an-ass.html" class="toc-card" data-title="buridan&#x27;s an ass" data-num="25"><span class="toc-num">025</span><span class="toc-title">Buridan&#x27;s an ass</span></a>
+<a href="026-pains-remains.html" class="toc-card" data-title="pain&#x27;s remains" data-num="26"><span class="toc-num">026</span><span class="toc-title">Pain&#x27;s remains</span></a>
+<a href="027-duties-done.html" class="toc-card" data-title="duties done" data-num="27"><span class="toc-num">027</span><span class="toc-title">Duties done</span></a>
+<a href="028-the-nightmare-scenario.html" class="toc-card" data-title="the nightmare scenario" data-num="28"><span class="toc-num">028</span><span class="toc-title">The nightmare scenario</span></a>
+<a href="029-life-dependency.html" class="toc-card" data-title="life dependency" data-num="29"><span class="toc-num">029</span><span class="toc-title">Life dependency</span></a>
+<a href="030-memories-are-made-of-this.html" class="toc-card" data-title="memories are made of this" data-num="30"><span class="toc-num">030</span><span class="toc-title">Memories are made of this</span></a>
+<a href="031-just-so.html" class="toc-card" data-title="just so" data-num="31"><span class="toc-num">031</span><span class="toc-title">Just so</span></a>
+<a href="032-free-simone.html" class="toc-card" data-title="free simone" data-num="32"><span class="toc-num">032</span><span class="toc-title">Free Simone</span></a>
+<a href="033-the-free-speech-booth.html" class="toc-card" data-title="the free-speech booth" data-num="33"><span class="toc-num">033</span><span class="toc-title">The free-speech booth</span></a>
+<a href="034-dont-blame-me.html" class="toc-card" data-title="don&#x27;t blame me" data-num="34"><span class="toc-num">034</span><span class="toc-title">Don&#x27;t blame me</span></a>
+<a href="035-last-resort.html" class="toc-card" data-title="last resort" data-num="35"><span class="toc-num">035</span><span class="toc-title">Last resort</span></a>
+<a href="036-pre-emptive-justice.html" class="toc-card" data-title="pre-emptive justice" data-num="36"><span class="toc-num">036</span><span class="toc-title">Pre-emptive justice</span></a>
+<a href="037-nature-the-artist.html" class="toc-card" data-title="nature the artist" data-num="37"><span class="toc-num">037</span><span class="toc-title">Nature the artist</span></a>
+<a href="038-i-am-a-brain.html" class="toc-card" data-title="i am a brain" data-num="38"><span class="toc-num">038</span><span class="toc-title">I am a brain</span></a>
+<a href="039-the-chinese-room.html" class="toc-card" data-title="the chinese room" data-num="39"><span class="toc-num">039</span><span class="toc-title">The Chinese Room</span></a>
+<a href="040-the-rocking-horse-winner.html" class="toc-card" data-title="the rocking-horse winner" data-num="40"><span class="toc-num">040</span><span class="toc-title">The rocking-horse winner</span></a>
+<a href="041-getting-the-blues.html" class="toc-card" data-title="getting the blues" data-num="41"><span class="toc-num">041</span><span class="toc-title">Getting the blues</span></a>
+<a href="042-take-the-money-and-run.html" class="toc-card" data-title="take the money and run" data-num="42"><span class="toc-num">042</span><span class="toc-title">Take the money and run</span></a>
+<a href="043-future-shock.html" class="toc-card" data-title="future shock" data-num="43"><span class="toc-num">043</span><span class="toc-title">Future shock</span></a>
+<a href="044-till-death-us-do-part.html" class="toc-card" data-title="till death us do part" data-num="44"><span class="toc-num">044</span><span class="toc-title">Till death us do part</span></a>
+<a href="045-the-invisible-gardener.html" class="toc-card" data-title="the invisible gardener" data-num="45"><span class="toc-num">045</span><span class="toc-title">The invisible gardener</span></a>
+<a href="046-amoebaesque.html" class="toc-card" data-title="amoebaesque" data-num="46"><span class="toc-num">046</span><span class="toc-title">Amoebaesque</span></a>
+<a href="047-rabbit.html" class="toc-card" data-title="rabbit!" data-num="47"><span class="toc-num">047</span><span class="toc-title">Rabbit!</span></a>
+<a href="048-evil-genius.html" class="toc-card" data-title="evil genius" data-num="48"><span class="toc-num">048</span><span class="toc-title">Evil genius</span></a>
+<a href="049-the-hole-in-the-sum-of-the-parts.html" class="toc-card" data-title="the hole in the sum of the parts" data-num="49"><span class="toc-num">049</span><span class="toc-title">The hole in the sum of the parts</span></a>
+<a href="050-the-good-bribe.html" class="toc-card" data-title="the good bribe" data-num="50"><span class="toc-num">050</span><span class="toc-title">The good bribe</span></a>
+<a href="051-living-in-a-vat.html" class="toc-card" data-title="living in a vat" data-num="51"><span class="toc-num">051</span><span class="toc-title">Living in a vat</span></a>
+<a href="052-more-or-less.html" class="toc-card" data-title="more or less" data-num="52"><span class="toc-num">052</span><span class="toc-title">More or less</span></a>
+<a href="053-double-trouble.html" class="toc-card" data-title="double trouble" data-num="53"><span class="toc-num">053</span><span class="toc-title">Double trouble</span></a>
+<a href="054-the-elusive-i.html" class="toc-card" data-title="the elusive i" data-num="54"><span class="toc-num">054</span><span class="toc-title">The elusive I</span></a>
+<a href="055-sustainable-development.html" class="toc-card" data-title="sustainable development" data-num="55"><span class="toc-num">055</span><span class="toc-title">Sustainable development</span></a>
+<a href="056-the-total-perspective-vortex.html" class="toc-card" data-title="the total perspective vortex" data-num="56"><span class="toc-num">056</span><span class="toc-title">The total perspective vortex</span></a>
+<a href="057-eating-tiddles.html" class="toc-card" data-title="eating tiddles" data-num="57"><span class="toc-num">057</span><span class="toc-title">Eating Tiddles</span></a>
+<a href="058-divine-command.html" class="toc-card" data-title="divine command" data-num="58"><span class="toc-num">058</span><span class="toc-title">Divine command</span></a>
+<a href="059-the-eyes-have-it.html" class="toc-card" data-title="the eyes have it" data-num="59"><span class="toc-num">059</span><span class="toc-title">The eyes have it</span></a>
+<a href="060-do-as-i-say-not-as-i-do.html" class="toc-card" data-title="do as i say, not as i do" data-num="60"><span class="toc-num">060</span><span class="toc-title">Do as I say, not as I do</span></a>
+<a href="061-mozzarella-moon.html" class="toc-card" data-title="mozzarella moon" data-num="61"><span class="toc-num">061</span><span class="toc-title">Mozzarella moon</span></a>
+<a href="062-i-think-therefore.html" class="toc-card" data-title="i think, therefore?" data-num="62"><span class="toc-num">062</span><span class="toc-title">I think, therefore?</span></a>
+<a href="063-no-know.html" class="toc-card" data-title="no know" data-num="63"><span class="toc-num">063</span><span class="toc-title">No know</span></a>
+<a href="064-nipping-the-bud.html" class="toc-card" data-title="nipping the bud" data-num="64"><span class="toc-num">064</span><span class="toc-title">Nipping the bud</span></a>
+<a href="065-soul-power.html" class="toc-card" data-title="soul power" data-num="65"><span class="toc-num">065</span><span class="toc-title">Soul power</span></a>
+<a href="066-the-forger.html" class="toc-card" data-title="the forger" data-num="66"><span class="toc-num">066</span><span class="toc-title">The forger</span></a>
+<a href="067-the-poppadom-paradox.html" class="toc-card" data-title="the poppadom paradox" data-num="67"><span class="toc-num">067</span><span class="toc-title">The poppadom paradox</span></a>
+<a href="068-mad-pain.html" class="toc-card" data-title="mad pain" data-num="68"><span class="toc-num">068</span><span class="toc-title">Mad pain</span></a>
+<a href="069-the-horror.html" class="toc-card" data-title="the horror" data-num="69"><span class="toc-num">069</span><span class="toc-title">The horror</span></a>
+<a href="070-an-inspector-calls.html" class="toc-card" data-title="an inspector calls" data-num="70"><span class="toc-num">070</span><span class="toc-title">An inspector calls</span></a>
+<a href="071-life-support.html" class="toc-card" data-title="life support" data-num="71"><span class="toc-num">071</span><span class="toc-title">Life support</span></a>
+<a href="072-free-percy.html" class="toc-card" data-title="free percy" data-num="72"><span class="toc-num">072</span><span class="toc-title">Free Percy</span></a>
+<a href="073-being-a-bat.html" class="toc-card" data-title="being a bat" data-num="73"><span class="toc-num">073</span><span class="toc-title">Being a bat</span></a>
+<a href="074-water-water-everywhere.html" class="toc-card" data-title="water, water, everywhere" data-num="74"><span class="toc-num">074</span><span class="toc-title">Water, water, everywhere</span></a>
+<a href="075-the-ring-of-gyges.html" class="toc-card" data-title="the ring of gyges" data-num="75"><span class="toc-num">075</span><span class="toc-title">The ring of Gyges</span></a>
+<a href="076-net-head.html" class="toc-card" data-title="net head" data-num="76"><span class="toc-num">076</span><span class="toc-title">Net head</span></a>
+<a href="077-the-scapegoat.html" class="toc-card" data-title="the scapegoat" data-num="77"><span class="toc-num">077</span><span class="toc-title">The scapegoat</span></a>
+<a href="078-gambling-on-god.html" class="toc-card" data-title="gambling on god" data-num="78"><span class="toc-num">078</span><span class="toc-title">Gambling on God</span></a>
+<a href="079-a-clockwork-orange.html" class="toc-card" data-title="a clockwork orange" data-num="79"><span class="toc-num">079</span><span class="toc-title">A Clockwork Orange</span></a>
+<a href="080-hearts-and-heads.html" class="toc-card" data-title="hearts and heads" data-num="80"><span class="toc-num">080</span><span class="toc-title">Hearts and heads</span></a>
+<a href="081-sense-and-sensibility.html" class="toc-card" data-title="sense and sensibility" data-num="81"><span class="toc-num">081</span><span class="toc-title">Sense and sensibility</span></a>
+<a href="082-the-freeloader.html" class="toc-card" data-title="the freeloader" data-num="82"><span class="toc-num">082</span><span class="toc-title">The freeloader</span></a>
+<a href="083-the-golden-rule.html" class="toc-card" data-title="the golden rule" data-num="83"><span class="toc-num">083</span><span class="toc-title">The golden rule</span></a>
+<a href="084-the-pleasure-principle.html" class="toc-card" data-title="the pleasure principle" data-num="84"><span class="toc-num">084</span><span class="toc-title">The pleasure principle</span></a>
+<a href="085-the-nowhere-man.html" class="toc-card" data-title="the nowhere man" data-num="85"><span class="toc-num">085</span><span class="toc-title">The nowhere man</span></a>
+<a href="086-art-for-arts-sake.html" class="toc-card" data-title="art for art&#x27;s sake" data-num="86"><span class="toc-num">086</span><span class="toc-title">Art for art&#x27;s sake</span></a>
+<a href="087-fair-inequality.html" class="toc-card" data-title="fair inequality" data-num="87"><span class="toc-num">087</span><span class="toc-title">Fair inequality</span></a>
+<a href="088-total-lack-of-recall.html" class="toc-card" data-title="total lack of recall" data-num="88"><span class="toc-num">088</span><span class="toc-title">Total lack of recall</span></a>
+<a href="089-kill-and-let-die.html" class="toc-card" data-title="kill and let die" data-num="89"><span class="toc-num">089</span><span class="toc-title">Kill and let die</span></a>
+<a href="090-something-we-know-not-what.html" class="toc-card" data-title="something we know not what" data-num="90"><span class="toc-num">090</span><span class="toc-title">Something we know not what</span></a>
+<a href="091-no-one-gets-hurt.html" class="toc-card" data-title="no one gets hurt" data-num="91"><span class="toc-num">091</span><span class="toc-title">No one gets hurt</span></a>
+<a href="092-autogovernment.html" class="toc-card" data-title="autogovernment" data-num="92"><span class="toc-num">092</span><span class="toc-title">Autogovernment</span></a>
+<a href="093-zombies.html" class="toc-card" data-title="zombies" data-num="93"><span class="toc-num">093</span><span class="toc-title">Zombies</span></a>
+<a href="094-the-sorites-tax.html" class="toc-card" data-title="the sorites tax" data-num="94"><span class="toc-num">094</span><span class="toc-title">The Sorites tax</span></a>
+<a href="095-the-problem-of-evil.html" class="toc-card" data-title="the problem of evil" data-num="95"><span class="toc-num">095</span><span class="toc-title">The problem of evil</span></a>
+<a href="096-family-first.html" class="toc-card" data-title="family first" data-num="96"><span class="toc-num">096</span><span class="toc-title">Family first</span></a>
+<a href="097-moral-luck.html" class="toc-card" data-title="moral luck" data-num="97"><span class="toc-num">097</span><span class="toc-title">Moral luck</span></a>
+<a href="098-the-experience-machine.html" class="toc-card" data-title="the experience machine" data-num="98"><span class="toc-num">098</span><span class="toc-title">The experience machine</span></a>
+<a href="099-give-peace-a-chance.html" class="toc-card" data-title="give peace a chance?" data-num="99"><span class="toc-num">099</span><span class="toc-title">Give peace a chance?</span></a>
+<a href="100-the-nest-cafe.html" class="toc-card" data-title="the nest café" data-num="100"><span class="toc-num">100</span><span class="toc-title">The Nest Café</span></a>
+      </div>
+
+      <div id="no-results" style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+        No thought experiments match your search query.
+      </div>
+    </div>
+
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini • 100 Thought Experiments
+    </footer>
+  </div>
+
+  <script>
+
+function toggleCollapsible(id) {
+  const content = document.getElementById(id);
+  const arrow = document.getElementById(id === 'preface-content' ? 'preface-arrow' : 'sources-arrow');
+  if (content.style.display === 'none') {
+    content.style.display = 'block';
+    arrow.textContent = '▲';
+  } else {
+    content.style.display = 'none';
+    arrow.textContent = '▼';
+  }
+}
+
+function filterExperiments() {
+  const query = document.getElementById('search-input').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.toc-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const title = card.getAttribute('data-title');
+    const num = card.getAttribute('data-num');
+    const paddedNum = num.padStart(3, '0');
+
+    if (!query || title.includes(query) || num === query || paddedNum === query) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+  </script>
+</body>
+</html>

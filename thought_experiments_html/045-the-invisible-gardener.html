@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>045. The invisible gardener - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #045</div>
+      <h1>045. The invisible gardener</h1>
+      
+      <div class="nav-bar">
+  <div><a href="044-till-death-us-do-part.html" class="nav-btn">← 044. Till death us do part</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="046-amoebaesque.html" class="nav-btn">046. Amoebaesque →</a></div>
+</div>
+
+      <div class="content">
+        <p>Stanley and Livingston had been observing the picturesque clearing for over two weeks, from the safety of their makeshift hideout. &#x27;We&#x27;ve seen no one at all,&#x27; said Stanley, &#x27;and the clearing has not deteriorated in any way. Now will you finally admit that you were wrong: no gardener tends this site.&#x27; &#x27;My dear Stanley,&#x27; replied Livingston, &#x27;remember I did allow that it might be an invisible gardener.&#x27; &#x27;But this gardener has made not even the quietest of noises nor disturbed so much as a single leaf. Thus, I maintain, it is no gardener at all.&#x27; &#x27;My invisible gardener,&#x27; continued Livingston, &#x27;is also silent and intangible.&#x27; Stanley was exasperated. &#x27;Damn it! What the hell is the difference between a silent, invisible, intangible gardener and no gardener at all?&#x27; &#x27;Easy,&#x27; replied the serene Livingston. &#x27;One looks after gardens. The other does not.&#x27; &#x27;Dr Livingston, I presume,&#x27; said Stanley, with a sigh, &#x27;will therefore have no objection if I swiftly dispatch him to a soundless, odourless, invisible and intangible heaven.&#x27; From the murderous look in Stanley&#x27;s eye, he was not entirely joking.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>&#x27;Theology and Falsification&#x27; by Antony Flew, republished in New Essays in Philosophical Theology, edited by A. Flew and A. MacIntyre (SCM Press, 1955)</em>
+</div>
+        <p>The force of this parable depends on the reader assuming, with Stanley, that Livingston is an irrational fool. He is persisting with an opinion for which there is no evidence. What is worse, to maintain his belief in the gardener, he has made the very idea of this mysterious being so flimsy as to dissolve it into thin air. What is left of a gardener after you have removed all that is visible and tangible about him? For sure, Stanley cannot prove that such a greenfingered ghost does not exist, but he can rightly ask what purpose it serves to continue believing in something so nebulous. Such, it is argued, is the case with God. Just as Livingston sees the hand of the gardener in the beauty of the clearing, so many religious people see the hand of God in the beauty of nature. Perhaps, at first sight, it is reasonable to hypothesise the existence of an all-powerful, benign creator of this marvellously complex world. But like Stanley and Livingston, we have more than first impressions to go on. And our continuing observations seem to strip away, one by one, the characteristics that give this God life. First, the world runs itself according to physical laws. God is not required to turn on the rain or raise the sun each day. But, says the Livingstonian believer, it was God who lit the blue touch paper and set the universe in motion. Then, however, we notice that nature is far from gentle and kind. There is terrible suffering and downright evil in the world. Where is the good God now? Ah, the believer maintains, God made things as good as possible, but human sin can mess things up. But then even the blameless suffer and when they cry out for help, no God answers. Ah, comes the reply – as their God retreats further and further into the shadows – the good that comes of this suffering is not in this life, but in the life to come. And what are we finally left with? A God who leaves no trace, makes no sound and interferes not one jot in the progress of the universe. A few miracles are claimed here and there, but even most religious believers don&#x27;t seriously believe in them. Other than that, God is absent. We do not see as much as his fingernail in nature, let alone his hand. What then is the difference between this God and no god at all? Is it not as foolish to maintain that he exists as it is to insist that a gardener tends the clearing Livingston and Stanley discovered? If God is to be more than a word or a hope, surely we need some sign that he is active in the world?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="003-the-indian-and-the-ice.html" class="see-also-card"><strong>003.</strong> The Indian and the ice</a>
+<a href="078-gambling-on-god.html" class="see-also-card"><strong>078.</strong> Gambling on God</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="044-till-death-us-do-part.html" class="nav-btn">← 044. Till death us do part</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="046-amoebaesque.html" class="nav-btn">046. Amoebaesque →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

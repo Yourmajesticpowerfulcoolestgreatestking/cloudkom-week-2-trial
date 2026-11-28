@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>038. I am a brain - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #038</div>
+      <h1>038. I am a brain</h1>
+      
+      <div class="nav-bar">
+  <div><a href="037-nature-the-artist.html" class="nav-btn">← 037. Nature the artist</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="039-the-chinese-room.html" class="nav-btn">039. The Chinese Room →</a></div>
+</div>
+
+      <div class="content">
+        <p>When Ceri Braum accepted the gift of eternal life, this was not quite what she had in mind. Sure, she knew that her brain would be removed from her body and kept alive in a vat. She also knew her only connection with the outside world would be via a camera, a microphone and a speaker. But at the time, living for ever like this seemed a pretty good deal, especially compared to living for not much longer in her second, deteriorating body. In retrospect, however, perhaps she had been convinced too easily that she was just her brain. When her first body had given out, surgeons had taken out her brain and put it into the body of someone whose own brain had failed. Waking up in the new body, she had no doubt that she was still the same person, Ceri Braum. And since it was only her brain that remained from her old self, it also seemed safe to conclude that she was, therefore, essentially her brain. But life just as a brain strikes Ceri as extremely impoverished. How she longs for the fleshiness of a more complete existence. Nevertheless, since it is her, Ceri, now having these thoughts and doubts, is she nonetheless right to conclude that she is, in essence, nothing more or less than her brain?</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Chapter 3 of The View From Nowhere by Thomas Nagel (Oxford University Press, 1986)</em>
+</div>
+        <p>Among all the talk about the mysteries of human consciousness – of which there are many – it can easily be forgotten that one fact is surely firmly established: thought is dependent on a healthy, functioning brain. The evidence that this is the case is overwhelming. Drugs, bumps on the head and degenerative diseases all affect our cognitive abilities. The mind cannot protect itself against attacks on the brain.</p>
+<p>The evidence against is tiny. Anecdotal accounts of messages from the dead and departed can sound impressive, but the truth is that nothing even approaching strong evidence that they are genuine has yet been produced. Given that we think we are the individuals who have our thoughts, feelings and memories, and that it is the brain that makes all these possible, would we then be right to conclude that we are our brains? Surely where our brains go, we go too? If my brain is successfully transplanted to your body and vice versa, then wouldn&#x27;t I be living on in your body and you in mine? We should be careful before drawing this strong conclusion. We may well depend upon our brains for our existence, but this is very different from saying we are our brains. Compare the situation with a musical score. It can exist only in something physical: sheet music, a computer file, perhaps even the brain of a musician. But it would be wrong to conclude that a score therefore is any of these objects. The score is, in essence, a kind of code which needs to be inscribed somewhere to continue to exist. But it is the code, not the somewhere, which makes it what it is. Might this not also be true of the human self? The notes and keys that make up the individual personality could be the thoughts, memories and character traits that together define who we are. There is nowhere else for this score to be written but in the human brain. That does not, however, mean we are our brains. If that is the case, it would explain why Ceri&#x27;s new existence feels so thin. Just as a musical score that is never performed remains potential rather than actual, a human mind that cannot inhabit a human body is a diminished shadow of its true self. And yet it is possible to lose all feeling in one&#x27;s body and to become effectively a mind imprisoned in an insensate body. Are not such people, who of course actually exist, living examples of brains being kept alive by physical processes? And if so, doesn&#x27;t that suggest we can be no more than our brains after all?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="002-beam-me-up.html" class="see-also-card"><strong>002.</strong> Beam me up...</a>
+<a href="030-memories-are-made-of-this.html" class="see-also-card"><strong>030.</strong> Memories are made of this</a>
+<a href="046-amoebaesque.html" class="see-also-card"><strong>046.</strong> Amoebaesque</a>
+<a href="051-living-in-a-vat.html" class="see-also-card"><strong>051.</strong> Living in a vat</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="037-nature-the-artist.html" class="nav-btn">← 037. Nature the artist</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="039-the-chinese-room.html" class="nav-btn">039. The Chinese Room →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

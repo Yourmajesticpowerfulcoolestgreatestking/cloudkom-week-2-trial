@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>089. Membunuh dan Membiarkan Mati — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#089" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 089</div>
+      <h1>Membunuh dan Membiarkan Mati</h1>
+      <div class="en-title">Judul Asli: "Kill and let die" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>708 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Greg hanya memiliki waktu satu menit untuk membuat keputusan yang menyiksa batin. Kereta api tanpa kendali sedang meluncur kencang menuruni rel menuju persimpangan tempat ia berdiri. Lebih jauh di lintasan itu, terlalu jauh untuk bisa ia capai tepat waktu, empat puluh pekerja sedang bekerja di dalam terowongan. Jika kereta itu mencapai mereka, dapat dipastikan banyak dari mereka akan tewas. Greg tidak bisa menghentikan kereta tersebut. Namun ia dapat menarik tuas yang akan mengalihkan kereta ke jalur lain. Lebih jauh di lintasan alternatif ini, di terowongan lain, hanya ada lima pekerja yang sedang bekerja. Jumlah korban jiwa sudah pasti akan jauh lebih sedikit. Tetapi jika Greg menarik tuas itu, ia sengaja memilih untuk mendatangkan kematian bagi kelima orang tersebut. Jika ia membiarkannya saja, bukan dia yang menyebabkan kematian di antara empat puluh orang itu. Ia harus mendatangkan kematian bagi beberapa orang, atau membiarkan lebih banyak orang mati. Namun bukankah membunuh seseorang lebih buruk daripada sekadar membiarkan mereka mati? Rel mulai berdengung kencang, deru mesin semakin memekakkan telinga. Greg hanya punya beberapa detik untuk membuat pilihan. Membunuh, atau membiarkan mati?</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> 'The Problem of Abortion and the Doctrine of Double Effect' karya Philippa Foot, diterbitkan kembali dalam Virtues and Vices (Oxford University Press, 2002)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Dilema Greg terkadang memancing intuisi yang sangat kuat di kedua sisi. Bagi sebagian orang, tampak sangat jelas bahwa ia harus menarik tuas tersebut. Dengan melakukannya, ia hampir pasti akan mengurangi jumlah korban jiwa, dan itulah yang niscaya dilakukan oleh setiap orang yang bermoral dan berpikiran sehat. Bagi yang lain, jika Greg menarik tuas itu, ia menempatkan dirinya pada posisi Tuhan, menentukan siapa yang harus hidup dan siapa yang harus mati. Tentu saja, kita harus berusaha menyelamatkan nyawa, tetapi bukan jika kita hanya bisa melakukannya dengan membunuh orang lain. Jika kita membenarkan pembunuhan demi menyelamatkan nyawa orang lain, kita sedang berada di lereng yang sangat licin (*slippery slope*).</p><p>Masalah dari alur penalaran kedua ini adalah bahwa Greg tampaknya tetap memilih siapa yang akan mati, entah ia menarik tuas itu ataupun tidak. Dia tidak secara sukarela mengambil peran Tuhan; peran itu telah dipaksakan ke pundaknya. Poin pentingnya bukanlah apakah ia bertindak atau tidak bertindak, melainkan bahwa berada dalam kuasanya untuk bertindak atau tidak bertindak, dan dalam situasi mana pun ia harus memikul tanggung jawab atas pilihannya. Bukankah benar bahwa kita sama bertanggung jawabnya atas apa yang dapat dengan mudah kita lakukan namun kita pilih untuk tidak lakukan, sebagaimana kita bertanggung jawab atas apa yang kita lakukan? Jika saya tahu segelas air mengandung racun dan saya melihat Anda hendak meminumnya, bukankah saya sama bertanggung jawabnya atas kematian Anda jika saya membiarkan Anda meminumnya seperti halnya jika saya mendorong Anda untuk meneguknya? Jika saya melihat seorang anak kecil berjalan menuju jalan raya yang ramai dan saya melenggang lewat begitu saja padahal saya bisa dengan mudah menariknya kembali ke trotoar, bukankah saya setidaknya ikut bertanggung jawab atas kematiannya? Dan bukankah keliru jika dikatakan bahwa Greg bertanggung jawab atas kematian para pekerja di rel jika ia menarik tuas, tetapi sama sekali bebas dari tanggung jawab jika ia tidak melakukannya?</p><p>Kendati demikian, jika kita tidak membuat perbedaan moral antara membunuh dan membiarkan mati, bukankah akan muncul dampak-dampak lanjutan yang semakin tidak nyaman? Yang paling gamblang: jika kita menganggap wajar bagi dokter untuk membiarkan pasien yang sakit parah meninggal alih-alih memperpanjang hidup mereka di luar kehendak mereka, mengapa tidak wajar pula untuk membantu mereka menuju kematian yang mudah dan tanpa rasa sakit jika mereka memintanya? Yang kurang kentara, tetapi bahkan lebih mencolok, adalah klaim bahwa kita bertanggung jawab atas kematian orang-orang di negara berkembang yang kita biarkan mati karena kekurangan air, makanan, dan obat-obatan yang sebenarnya dapat dengan mudah kita berikan tanpa membebani diri kita secara berlebihan. Jika mengklaim bahwa terdapat jurang pemisah yang sangat besar antara membunuh dan membiarkan mati terasa tidak masuk akal, maka menyatakan bahwa tidak ada perbedaan sama sekali di antara keduanya justru menciptakan serangkaian dilema moral yang sama sekali baru.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Sebuah lori meluncur ke arah 5 pekerja. Anda dapat menarik tuas wesel untuk mengalihkannya ke jalur samping di mana lori akan menewaskan 1 pekerja. Apa tindakan yang tepat?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Tarik tuas, karena menyelamatkan 5 nyawa dengan mengorbankan 1 nyawa menghasilkan dampak terbaik.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Jangan tarik tuas; membunuh 1 orang secara sengaja bersalah secara moral dibanding membiarkan takdir berjalan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Hanya tarik tuas jika Anda mengenal para pekerja yang terancam di jalur utama.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Keputusan moral apa pun dalam situasi ini sama-sama cacat karena tidak ada pilihan yang benar.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="015-ordinary-heroism.html" class="related-link-card"><span>№ 015</span> <span>Kepahlawanan biasa</span></a><a href="029-life-dependency.html" class="related-link-card"><span>№ 029</span> <span>Ketergantungan Hidup</span></a><a href="053-double-trouble.html" class="related-link-card"><span>№ 053</span> <span>Masalah Ganda</span></a><a href="071-life-support.html" class="related-link-card"><span>№ 071</span> <span>Penopang Hidup</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="088-total-lack-of-recall.html" class="nav-arrow-btn">&larr; 088. Amnesia Total</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="090-something-we-know-not-what.html" class="nav-arrow-btn">090. Sesuatu yang Tak Kita Ketahui &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

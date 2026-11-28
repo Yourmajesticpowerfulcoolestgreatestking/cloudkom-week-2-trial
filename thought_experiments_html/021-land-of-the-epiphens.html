@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>021. Land of the Epiphens - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #021</div>
+      <h1>021. Land of the Epiphens</h1>
+      
+      <div class="nav-bar">
+  <div><a href="020-condemned-to-life.html" class="nav-btn">← 020. Condemned to life</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="022-the-lifeboat.html" class="nav-btn">022. The lifeboat →</a></div>
+</div>
+
+      <div class="content">
+        <p>Epiphenia was a remarkable planet. So like Earth in appearance, and yet its inhabitants were different in one remarkable way. As one of them, Huxley, explained to the visiting Earthling Dirk, the Epiphens had long ago &#x27;discovered&#x27;that their thoughts did not affect their actions. Thoughts were the effects of bodily processes, not the other way around. Dirk found this baffling. &#x27;You can&#x27;t really believe this,&#x27; he protested to Huxley. &#x27;For instance, when we met in this bar, you said, &quot;Gee, I could kill for a beer,&quot; and ordered one. Are you saying that the thought &quot;I want a beer&quot; had no effect on your actions?&#x27; &#x27;Of course it didn&#x27;t,&#x27; replied Huxley, as though the question were idiotic. &#x27;We have thoughts and these often precede actions. But we know full well that these thoughts aren&#x27;t causing the actions. My body and brain were already gearing up to order a beer. The thought &quot;I could kill a beer&quot; was just something that popped into my head as a result of what was happening in the physical brain and body. Thoughts don&#x27;t cause actions.&#x27; &#x27;For Epiphens, maybe,&#x27; replied Dirk. &#x27;Well I can&#x27;t see what&#x27;s different about humans,&#x27; said Huxley, and for a while at least, nor could Dirk.</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Although he didn&#x27;t use the term, &#x27;epiphenomenalism&#x27; was championed by T. H. Huxley, notably in an 1874 paper called &#x27;On the Hypothesis that Animals are Automata, and its History&#x27;, republished in Method and Results: Essays by Thomas H. Huxley (D. Appleton and Company, 1898)</em>
+</div>
+        <p>. The American philosopher Jerry Fodor once said that if epiphe-nomenalism were true, it would be the end of the world. Epiphenomenalism is the view that thoughts and other mental events do not cause anything in the physical world, including our actions. Rather, the brain and the body work like some kind of purely physical machine, and our conscious experience is a byproduct, caused by the machine but not affecting it. The reason why this would be the end of the world is that everything we seem to believe about what we are apparently depends on the idea that thoughts do cause actions. If what goes on in our minds has no impact on what we actually do, the world as we think of it is just an illusion. But is this really the consequence of accepting epiphenome-nalism? The imaginary land of Epiphenia is designed to test the idea that no one can live with the truth of epiphenomenalism. The suggestion is that people could come to see epiphenomenal-ism as some banal truth which does not affect the way they live their lives. The crucial point is that how it feels to be an Epiphen is exactly the same as what it feels like to be a human being. In both cases, thought accompanies action in just the same way. The only difference is that Epiphens do not believe their thoughts are doing any causing. Is it really possible, however, to divorce what we believe about the link between thought and action and how we actually live? People such as Fodor think not, but it is far from obvious why this separation can&#x27;t be achieved. For example, take a situation where the thinking does seem to be crucial. Let&#x27;s say you&#x27;re trying to work out a solution to a tricky logical or mathematical problem. Eventually, the eureka moment comes. In this case, surely the actual thinking has to play a part in the explanation for your actions? Well, no. Why can&#x27;t I believe that the conscious experience of thinking is just a byproduct of the computing that is going on at brain level? It may be the necessary byproduct. But just as the noise that a boiling pot of water makes is an inevitable byproduct of the heating without that meaning it is the noise which cooks the egg, so thought could be the necessary byproduct of neural computation that doesn&#x27;t itself produce the solution to the problem. Indeed, if you think about thinking, there does seem to be something almost involuntary about it. Solutions &#x27;come to us&#x27;, for example, not we to them. Reflect on what it really feels like to think, and the idea that it is a byproduct of a process you are not conscious of may not seem quite so fanciful.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="009-bigger-brother.html" class="see-also-card"><strong>009.</strong> Bigger Brother</a>
+<a href="054-the-elusive-i.html" class="see-also-card"><strong>054.</strong> The elusive I</a>
+<a href="062-i-think-therefore.html" class="see-also-card"><strong>062.</strong> I think, therefore?</a>
+<a href="068-mad-pain.html" class="see-also-card"><strong>068.</strong> Mad pain</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="020-condemned-to-life.html" class="nav-btn">← 020. Condemned to life</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="022-the-lifeboat.html" class="nav-btn">022. The lifeboat →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

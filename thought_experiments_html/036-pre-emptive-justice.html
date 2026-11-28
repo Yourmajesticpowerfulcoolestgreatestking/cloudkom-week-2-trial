@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>036. Pre-emptive justice - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #036</div>
+      <h1>036. Pre-emptive justice</h1>
+      
+      <div class="nav-bar">
+  <div><a href="035-last-resort.html" class="nav-btn">← 035. Last resort</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="037-nature-the-artist.html" class="nav-btn">037. Nature the artist →</a></div>
+</div>
+
+      <div class="content">
+        <p>Damn liberals. Chief Inspector Andrews had worked miracles in this city. Murders down 90 per cent. Robberies down 80 per cent. Street crime down 85 per cent. Car theft down 70 per cent. But now she was in the dock and all that good work in jeopardy. Her police authority was the first in the country to implement the newly legalised pre-emptive justice programme. Advances in computing and AI now made it possible to predict who would commit what sort of crime in the near future. People could be tested for all sorts of reasons: as part of a random programme or on the basis of a specific suspicion. If there were found to be future criminals, then they would be arrested and punished in advance. Andrews did not think the scheme draconian. In fact, because no crime had been committed at the time of the arrest, sentences were much more lenient. A future murderer would go on an intense programme designed to make sure they didn&#x27;t go on and kill and would only be released when tests showed they wouldn&#x27;t. Often that meant detention of less than a year. Had they been left to actually commit the crime, they would have been looking at life imprisonment and, more importantly, a person would be dead. But still these damn liberals protested that you can&#x27;t lock someone up for something they didn&#x27;t do. Andrews grimaced, and wondered how many she could pull in for testing ...</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>Minority Report, directed by Steven Spielberg (2002)</em>
+</div>
+        <p>; &#x27;The Minority Report&#x27; by Philip K. Dick, republished in Minority Report: The Collected Short Stories of Philip K. Dick (Gollancz, 2000) Stated boldly, the idea that you could be locked up for crimes you have not committed looks like the epitome of injustice. But, in fact, we do already punish people for behaviour that could, but does not, lead to harm. For example, we punish reckless driving, even if no one is hurt. Conspiracy to murder is a crime, even though no murder is attempted. So what would be wrong with punishing someone for a crime we knew they would commit, before they committed it? Consider the main justifications for punishment: reform, public protection, retribution and deterrence. If someone is going to commit a crime, then their character is as much in need of reform as if they had actually done so. Therefore, if punishment is justified on the grounds of reform of the criminal, it is justified pre-emptively. If someone is going to commit a crime, they are at least as much a danger to the public as if they had actually done so. Therefore, if punishment is justified on the grounds of public protection, it is justified pre-emptively. If the aim of punishment is to deter, then making people realise they will be punished before committing the crime should deter people from even harbouring criminal thoughts. Retribution is the one justification of punishment that doesn&#x27;t fit preemptive justice. However, in many ways it is the weakest of the four justifications, and arguably, reform, deterrence and protection together are justification enough. Does that mean the case for pre-emptive justice is made? Not quite. We have not yet considered the possible negative effects of implementing such a system. Creating a society in which our thoughts are being policed may so undermine our sense of freedom and trust in the authorities that the price is just too high. There is also the possibility that the deterrence effect could spectacularly backfire. If people fear they will be punished for thoughts they cannot help having, they may lose the sense that they are in control of their criminality. If you cannot be sure you can keep yourself on the right side of the law, you may care less about being the wrong side of it. As our scenario is a thought experiment, we can simply stipulate that the system works perfectly. However, there are reasons for doubting such a scheme could ever become a reality. In the film of Philip K. Dick&#x27;s book Minority Report, which is developed on a similar scenario, the ultimate message is that human free will can always step in, right up to the last minute, and pull back from doing what is predicted. We may not be as free as the movie imagines. But nonetheless, there may be good reasons for thinking that human behaviour can never be predicted with 100 per cent accuracy.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="009-bigger-brother.html" class="see-also-card"><strong>009.</strong> Bigger Brother</a>
+<a href="035-last-resort.html" class="see-also-card"><strong>035.</strong> Last resort</a>
+<a href="064-nipping-the-bud.html" class="see-also-card"><strong>064.</strong> Nipping the bud</a>
+<a href="077-the-scapegoat.html" class="see-also-card"><strong>077.</strong> The scapegoat</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="035-last-resort.html" class="nav-btn">← 035. Last resort</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="037-nature-the-artist.html" class="nav-btn">037. Nature the artist →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

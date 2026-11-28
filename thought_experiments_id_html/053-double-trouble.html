@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>053. Masalah Ganda — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0F5FD;
+      color: #1C5BB8;
+      border: 1px solid #C2D7F6;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#053" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Identitas & Memori</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 053</div>
+      <h1>Masalah Ganda</h1>
+      <div class="en-title">Judul Asli: "Double trouble" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>693 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>"Dokter, Anda harus menolong saya. Rasa sakit saya luar biasa dan saya tahu saya sedang sekarat. Akhirilah penderitaan saya. Bunuh saya sekarang dengan cepat dan tanpa rasa sakit. Saya tidak sanggup bertahan lebih lama lagi."</p><p>"Biar saya perjelas," jawab Dr. Hyde. "Apakah Anda mengusulkan agar saya, katakanlah, memberi Anda dosis obat pereda nyeri yang sangat tinggi—mungkin 20 mg morfin sulfat—dosis yang begitu tinggi sehingga Anda akan segera kehilangan kesadaran dan tak lama kemudian meninggal?"</p>
+      </div>
+
+      
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>"Ya! Tolong bermurah hatilah," kata sang pasien.</p><p>"Sayang sekali itu adalah sesuatu yang tidak bisa saya lakukan," jawab Dr. Hyde. "Namun, saya melihat Anda kesakitan, jadi inilah yang bisa saya lakukan. Demi meredakan rasa sakit Anda, saya perlu memberi Anda dosis obat pereda nyeri yang sangat tinggi, katakanlah 20 mg morfin sulfat, dosis yang sedemikian tinggi sehingga Anda akan segera kehilangan kesadaran dan tak lama kemudian meninggal dunia. Bagaimana kedengarannya?"</p><p>"Persis seperti usulan pertama Anda," sahut pasien yang kebingungan itu.</p><p>"Oh, justru ada perbedaan yang luar biasa besar!" jawab sang dokter. "Usulan pertama saya adalah bahwa saya membunuh Anda, sedangkan yang kedua adalah bahwa saya meredakan rasa sakit Anda. Saya bukan pembunuh dan eutanasia adalah tindakan ilegal di negara kita."</p><p>"Tapi dengan cara mana pun, penderitaan saya berakhir," protes sang pasien.</p><p>"Benar," kata sang dokter. "Tetapi hanya salah satu cara yang membebaskan penderitaan batin saya."</p><p>Penjelasan Dr. Hyde mengenai perbedaan antara kedua usulannya yang tampak luar biasa serupa dapat dipandang sebagai sekadar sofisteri—upaya untuk mengabulkan keinginan pasien sembari tetap bertahan dalam batas-batas koridor hukum. Sebab di banyak negara, seperti halnya Inggris, memperpendek nyawa seorang pasien secara sengaja merupakan tindakan ilegal, sekalipun pasien tersebut berada dalam derita luar biasa dan memintanya secara sadar. Kendati demikian, mengambil tindakan demi mengurangi rasa sakit diperbolehkan secara hukum, bahkan jika telah dapat diperkirakan bahwa tindakan itu akan mempercepat kematian. Dengan demikian, niat menjadi faktor penentu. Tindakan yang sama persis—menyuntikkan 20 mg morfin sulfat—dengan konsekuensi yang sama persis, dapat bernilai legal jika niatnya adalah meredakan rasa sakit, namun berstatus ilegal jika niatnya adalah mencabut nyawa.</p><p>Hal ini bukan semata-mata produk sampingan hukum yang ganjil. Di balik pembedaan ini terdapat sebuah prinsip moralitas yang sangat kuno dengan akar pada teologi Katolik. Doktrin atau prinsip akibat ganda (*principle of double effect*) menyatakan bahwa melakukan sesuatu demi mewujudkan suatu kebaikan dapat diterima secara moral, bahkan jika Anda dapat memperkirakan bahwa tindakan tersebut juga akan mendatangkan akibat buruk, selama niat utamanya adalah konsekuensi yang baik dan bukan konsekuensi yang buruk. Kuncinya terletak pada pandangan bahwa memperkirakan (*to foresee*) tidaklah sama dengan meniatkan (*to intend*), dan niatlah yang menjadi tolok ukur utama. Prinsip ini terkadang menuai reputasi buruk karena tampak seperti sebuah dalih untuk membenarkan pilihan-pilihan moral yang canggung. Namun jika ditanggapi secara serius, prinsip ini tidak dengan serta-merta menjadi klausul pelepasan tanggung jawab yang manipulatif. Sebagai contoh, kita cenderung berasumsi bahwa dalam kasus Dr. Hyde, ia sesungguhnya memang ingin memenuhi permintaan pasiennya dan sekadar mencari celah hukum. Namun kita perlu mempertimbangkan kemungkinan serius bahwa Dr. Hyde sama sekali tidak berkehendak membunuh pasiennya. Kendati begitu, ia dengan berat hati bersedia menempuh suatu tindakan demi tujuan mulia meredakan penderitaan, sekalipun ia sadar bahwa tindakan itu juga akan berujung pada kematian. Perbedaan antara perkiraan masa depan dan niat bisa jadi teramat krusial bagi bagaimana Dr. Hyde memandang hati nuraninya sendiri.</p><p>Namun, keraguan yang terus mengusik tetap ada: apakah kita bertanggung jawab atas apa yang kita perkirakan sama besarnya dengan apa yang kita niatkan? Jika saya mulai menembakkan senapan saya ke dalam hutan dengan kesadaran bahwa peluru itu dapat dengan mudah merenggut nyawa orang yang lewat, bukanlah pembelaan yang sah untuk berdalih bahwa karena membunuh orang bukanlah niat saya, maka saya lepas dari jerat moral jika saya tidak sengaja menembak mati seseorang. Jika prinsip akibat ganda ingin dapat dipertahankan secara rasional, prinsip ini harus mampu menjelaskan mengapa ia juga menolak perilaku sembrono yang sedemikian nyata.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Terkait persoalan eksistensial dalam "Masalah Ganda", apa faktor penentu utama yang menjaga keutuhan identitas diri seseorang?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Keberlanjutan kesadaran psikologis, rangkaian memori masa lalu, dan karakter batin yang berkesinambungan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Keutuhan materi fisik raga biologis dan kontinuitas organisme tubuh yang sama sepanjang waktu.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Identitas diri adalah kesatuan jiwa rohani non-materiil yang mandiri dari perubahan jasmani.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsep diri adalah ilusi konvensional; manusia terus berubah tanpa ada substansi inti yang tetap.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="015-ordinary-heroism.html" class="related-link-card"><span>№ 015</span> <span>Kepahlawanan biasa</span></a><a href="029-life-dependency.html" class="related-link-card"><span>№ 029</span> <span>Ketergantungan Hidup</span></a><a href="071-life-support.html" class="related-link-card"><span>№ 071</span> <span>Penopang hidup</span></a><a href="089-kill-and-let-die.html" class="related-link-card"><span>№ 089</span> <span>Membunuh dan membiarkan mati</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="052-more-or-less.html" class="nav-arrow-btn">&larr; 052. Kurang Lebih</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="054-the-elusive-i.html" class="nav-arrow-btn">054. Sang Aku yang Sukar Dipahami &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

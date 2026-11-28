@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>022. Sekoci Penyelamat — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF4F2;
+      color: #B83A24;
+      border: 1px solid #ECC5BC;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#022" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Etika & Moralitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 022</div>
+      <h1>Sekoci Penyelamat</h1>
+      <div class="en-title">Judul Asli: "The lifeboat" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>755 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>"Baiklah," kata Roger, yang mengangkat dirinya sendiri sebagai kapten sekoci. "Ada dua belas orang di antara kita di atas perahu ini, dan itu bagus sekali, karena perahu ini muat hingga dua puluh orang. Kita juga punya banyak jatah makanan untuk bertahan sampai regu penolong datang, yang tidak akan lebih dari dua puluh empat jam. Jadi, kurasa itu artinya kita bisa dengan aman memanjakan diri dengan sepotong biskuit cokelat ekstra dan seteguk rum untuk masing-masing orang. Ada keberatan?"</p><p>"Meskipun aku tentu saja ingin menikmati biskuit ekstra itu," kata Tuan Mates, "bukankah prioritas utama kita saat ini adalah mendayung sekoci ke sana dan menolong wanita malang yang sedang tenggelam dan berteriak meminta tolong kepada kita selama setengah jam terakhir?"</p><p>Beberapa orang menunduk memandangi lantai sekoci karena merasa canggung, sementara yang lain menggelengkan kepala tanda tak percaya.</p><p>"Kira kita sudah sepakat," sahut Roger. "Bukan salah kita dia tenggelam, dan jika kita menaikkannya ke perahu, kita tidak akan bisa menikmati jatah ekstra kita. Mengapa kita harus mengacaukan keadaan kita yang sudah nyaman ini?"</p><p>Terdengar gumaman tanda setuju dari beberapa penumpang.</p><p>"Karena kita bisa menyelamatkannya, dan jika kita tidak menolongnya dia akan mati. Bukankah alasan itu sudah cukup?"</p><p>"Hidup ini memang keras," balas Roger. "Jika dia mati, itu bukan karena kita yang membunuhnya. Ada yang mau biskuit gandum lagi?"</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> 'Lifeboat Earth' karya Onora O'Neill, diterbitkan kembali dalam World Hunger and Moral Obligation, disunting oleh W. Aiken dan H. La Follette (Prentice-Hall, 1977)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Metafora sekoci penyelamat ini cukup mudah untuk diterjemahkan ke dunia nyata. Sekoci tersebut mewakili Dunia Barat yang makmur, sementara wanita yang sedang tenggelam itu mewakili orang-orang yang sekarat karena kekurangan gizi dan penyakit yang sebenarnya dapat dicegah di negara-negara berkembang. Dan sikap negara maju, dalam pandangan ini, sama dingin dan kejamnya dengan sikap Roger. Kita memiliki persediaan makanan dan obat-obatan yang cukup untuk semua orang, tetapi kita lebih memilih menikmati kemewahan dan membiarkan orang lain mati daripada mengorbankan 'biskuit ekstra' kita demi menyelamatkan mereka. Jika orang-orang di sekoci itu dianggap sangat tidak bermoral, maka demikian pula halnya dengan kita.</p><p>Tindakan amoral ini bahkan tampak semakin mencolok dalam versi analogi lain, di mana sekoci tersebut mewakili seluruh planet Bumi dan sebagian orang menolak membagikan makanan kepada orang lain yang sudah berada di atas sekoci. Jika membiarkan dan tidak berusaha menaikkan orang lain ke atas perahu terasa kejam, maka menolak memberikan perbekalan bagi mereka yang sudah berhasil diangkat dari air terasa jauh lebih kejam lagi.</p><p>Gambaran ini begitu kuat dan pesannya sangat mengguncang. Namun, apakah analogi ini benar-benar tepat? Sebagian orang mungkin berpendapat bahwa skenario sekoci mengabaikan pentingnya hak milik (*property rights*). Barang-barang yang diletakkan di sekoci penyelamat diperuntukkan bagi siapa saja yang membutuhkannya, dan tidak ada yang memiliki klaim lebih besar atas barang-barang tersebut dibanding orang lain. Maka kita berangkat dari asumsi bahwa pembagian apa pun selain pembagian setara berdasarkan kebutuhan adalah tidak adil, kecuali dapat dibuktikan sebaliknya.</p><p>Namun di dunia nyata, makanan dan barang-barang lainnya tidak sekadar tergeletak di sana menunggu untuk dibagikan. Kekayaan diciptakan dan dihasilkan melalui kerja. Jadi, jika saya menolak memberikan sebagian dari kelebihan harta saya kepada orang lain, saya tidak sedang merampas secara tidak adil apa yang menjadi haknya; saya hanya mempertahankan apa yang secara sah menjadi milik saya.</p><p>Akan tetapi, bahkan jika analogi tersebut diubah untuk mencerminkan fakta ini, keburukan moral yang tampak tidak serta-merta lenyap. Mari kita bayangkan bahwa semua makanan dan perbekalan di atas sekoci adalah milik pribadi masing-masing individu di dalamnya. Kendati demikian, begitu berada di dalam sekoci dan begitu kebutuhan wanita yang tenggelam itu disadari, bukankah tetap salah jika kita berkata, "Biarkan saja dia mati. Biskuit-biskuit ini milikku!"? Selama masih ada persediaan berlebih yang cukup untuk menolongnya juga, kenyataan bahwa ia sedang meregang nyawa seharusnya mendorong kita merelakan sebagian perbekalan milik pribadi kita untuknya.</p><p>PBB telah menetapkan target bagi negara-negara maju untuk menyumbangkan 0,7 persen dari PDB mereka bagi bantuan luar negeri. Hanya sedikit yang memenuhinya. Bagi sebagian besar orang, menyumbangkan bahkan hanya 1 persen dari pendapatan mereka untuk membantu kaum miskin hampir tidak akan berdampak apa pun pada kualitas hidup mereka. Analogi sekoci penyelamat menyiratkan bahwa persoalannya bukanlah kita menjadi orang yang luar biasa baik jika melakukannya, melainkan bahwa kita sangat bersalah secara moral jika tidak melakukannya.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Di sekoci penyelamat yang kelebihan beban dan hampir tenggelam, apakah dibenarkan melempar sebagian penumpang ke laut agar penumpang lainnya selamat?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Dibenarkan, demi meminimalkan total korban jiwa dibanding membiarkan semua orang tenggelam (Konsekuensialisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Tidak dibenarkan, karena membunuh orang yang tidak bersalah secara sengaja adalah kejahatan moral mutlak.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Hanya dibenarkan jika pemilihan orang yang dikorbankan dilakukan melalui undian yang adil dan transparan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Hanya dibenarkan jika yang dikorbankan adalah mereka yang sukarela mengorbankan diri demi orang lain.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="010-the-veil-of-ignorance.html" class="related-link-card"><span>№ 010</span> <span>The veil of ignorance</span></a><a href="055-sustainable-development.html" class="related-link-card"><span>№ 055</span> <span>Sustainable development</span></a><a href="087-fair-inequality.html" class="related-link-card"><span>№ 087</span> <span>Fair inequality</span></a><a href="100-the-nest-cafe.html" class="related-link-card"><span>№ 100</span> <span>The Nest Café</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="021-land-of-the-epiphens.html" class="nav-arrow-btn">&larr; 021. Negeri Kaum Epifen</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="023-the-beetle-in-the-box.html" class="nav-arrow-btn">023. Kumbang di dalam Kotak &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

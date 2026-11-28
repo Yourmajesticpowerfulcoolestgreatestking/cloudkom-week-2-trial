@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>011. Kapal Theseus — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F0F5FD;
+      color: #1C5BB8;
+      border: 1px solid #C2D7F6;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#011" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Identitas & Memori</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 011</div>
+      <h1>Kapal Theseus</h1>
+      <div class="en-title">Judul Asli: "The ship Theseus" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>651 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Bukan situasi seperti ini yang diharapkan Ray North. Sebagai gembong kriminal kelas kakap internasional, ia selalu membanggakan kemampuannya untuk menuntaskan pekerjaan apa pun. Klien terbarunya menuntut agar ia mencuri kapal pesiar termasyhur *Theseus*—kapal tempat taipan surat kabar asal Inggris, Lucas Grub, menjatuhkan dirinya menuju kematian, dan yang belum lama berselang menjadi lokasi pembunuhan penyanyi *rap* asal LA, Daddy Iced Tea. Namun di sinilah ia sekarang, berada di dok kering tempat kapal itu baru saja selesai diperbaiki, berhadapan dengan dua kapal pesiar yang tampak identik.</p><p>North menoleh ke arah petugas keamanan yang sedang ditodong pistol oleh salah satu anak buahnya. "Kalau kau masih ingin hidup, sebaiknya beri tahu aku mana di antara kedua kapal ini yang merupakan *Theseus* asli," tuntut Ray.</p><p>"Itu tergantung..." jawab petugas itu dengan gugup. "Begini, ketika kami mulai memperbaiki kapal tersebut, kami perlu mengganti banyak komponen. Namun, kami tetap menyimpan semua komponen lama. Seiring berjalannya perbaikan, akhirnya hampir seluruh bagian kapal kami ganti. Begitu selesai, beberapa kawan berpikir alangkah bagusnya jika semua bagian lama itu digunakan untuk merekonstruksi versi lain dari kapal tersebut. Jadi, itulah yang kami miliki sekarang. Di sebelah kiri adalah *Theseus* yang diperbaiki dengan suku cadang baru, dan di sebelah kanan adalah *Theseus* yang direkonstruksi dari suku cadang lama."</p><p>"Tapi mana *Theseus* yang asli?" desak Ray.</p><p>"Hanya itu yang saya tahu!" teriak penjaga itu saat anak buah Ray mempererat cengkeramannya.</p><p>Ray menggaruk-garuk kepalanya dan mulai memikirkan bagaimana caranya agar ia bisa membawa kabur kedua kapal itu sekaligus...</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Leviathan karya Thomas Hobbes (1651)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Filsafat memusatkan perhatiannya pada pertanyaan-pertanyaan yang tetap belum terjawab bahkan setelah semua fakta terkumpul. Dalam skenario ini, Ray mengetahui semua fakta relevan mengenai kedua kapal itu. Namun, jawaban atas pertanyaannya tetap menyisakan misteri.</p><p>Bagi sebagian orang, secara intuitif tampak sangat jelas mana *Theseus* yang asli. Namun, jawaban mana yang mereka berikan akan sangat bergantung pada bagaimana cerita tersebut dikisahkan. Jika Ray adalah seorang detektif yang berusaha mengumpulkan bukti forensik mengenai kematian Lucas Grub dan Daddy Iced Tea, tampak sangat gamblang bahwa ia akan menganggap *Theseus* hasil rekonstruksi sebagai benda aslinya. Ia mungkin akan sampai pada kesimpulan serupa jika ia seorang kolektor barang-barang bernilai sejarah.</p><p>Akan tetapi, jika terjadi sengketa kepemilikan, *Theseus* yang telah diperbaikilah yang akan dianggap sebagai kapal orisinal. Kapal itulah yang berhak dilayarkan oleh pemiliknya. Selain itu, seandainya Anda memasang kamera selang-waktu (*time-lapse*) di dok kering dan merekam seluruh proses pengerjaan, Anda akan melihat kapal yang masuk perlahan-lahan dikerjakan hingga menghasilkan versi perbaikan sebagai hasil akhirnya, sementara kapal hasil rekonstruksi baru mulai mewujud di sebelahnya belakangan. Dengan demikian, kapal yang diperbaiki memiliki kesinambungan eksistensi (*continuity of existence*) yang tidak dimiliki oleh kapal hasil rekonstruksi.</p><p>Maka, Anda mungkin beranggapan bahwa pertanyaan tentang mana *Theseus* yang "asli" bukanlah pertanyaan dengan jawaban tunggal. Segalanya tergantung pada apa kepentingan Anda terhadap kapal tersebut. Namun, kesimpulan ini dapat membawa konsekuensi yang meresahkan. Sebab, bukankah manusia mirip dengan *Theseus*? Seiring kita menjalani hidup, sel-sel di dalam tubuh kita terus-menerus mati dan diperbarui. Pikiran kita pun berubah, sehingga hanya sedikit dari apa yang ada di kepala kita saat berusia sepuluh tahun yang masih tersisa ketika kita menginjak usia dua puluh tahun, dan gagasan, ingatan, keyakinan, serta watak tersebut pada gilirannya akan terus berganti seiring bertambahnya usia.</p><p>Lantas, apakah kita harus mengatakan bahwa tidak ada jawaban yang pasti mengenai apakah kita masih merupakan orang yang sama dengan diri kita bertahun-tahun yang lalu, dan bahwa hal itu semata-mata bergantung pada sudut pandang kepentingan kita terhadap diri kita sendiri? Jika identitas *Theseus* bukanlah persoalan faktual, lalu dapatkah ada kepastian fakta mengenai identitas dari segala sesuatu yang perlahan-lahan berubah seiring berjalannya waktu—termasuk diri manusia?</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Jika seluruh papan kayu Kapal Theseus diganti satu per satu hingga tuntas, lalu kayu bekasnya dirakit kembali menjadi kapal baru, manakah Kapal Theseus asli?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Kapal yang terus diperbaiki (identitas didasarkan pada keberlanjutan fungsi dan riwayat waktu).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Kapal yang dirakit dari kayu-kayu lama (identitas didasarkan pada materi asal pembentuknya).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Keduanya sama-sama memiliki klaim sah atas identitas Kapal Theseus (Identitas Ganda).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Tidak ada satupun; kapal asli telah lenyap begitu mengalami perubahan materi total.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="002-beam-me-up.html" class="related-link-card"><span>№ 002</span> <span>Pancarkan aku ke atas...</span></a><a href="046-amoebaesque.html" class="related-link-card"><span>№ 046</span> <span>Mirip amuba</span></a><a href="065-soul-power.html" class="related-link-card"><span>№ 065</span> <span>Kekuatan jiwa</span></a><a href="074-water-water-everywhere.html" class="related-link-card"><span>№ 074</span> <span>Air, air, di mana-mana</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="010-the-veil-of-ignorance.html" class="nav-arrow-btn">&larr; 010. Selubung ketidaktahuan</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="012-picasso-on-the-beach.html" class="nav-arrow-btn">012. Picasso di pantai &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

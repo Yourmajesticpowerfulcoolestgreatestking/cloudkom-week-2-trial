@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>087. Ketimpangan yang Adil — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #F2FAF4;
+      color: #286D38;
+      border: 1px solid #BEE0CA;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#087" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Politik & Keadilan</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 087</div>
+      <h1>Ketimpangan yang Adil</h1>
+      <div class="en-title">Judul Asli: "Fair inequality" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>5 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>730 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>John dan Margaret pergi berbelanja untuk membeli hadiah Natal bagi ketiga putra mereka: Matthew, yang berusia empat belas tahun, Mark, dua belas tahun, dan Luke, sepuluh tahun. Orang tua yang penuh kasih ini selalu berusaha memperlakukan anak-anak mereka secara setara. Tahun ini, mereka menganggarkan £100 untuk masing-masing anak. Untuk sekali ini, tampaknya belanja mereka akan lancar tanpa masalah, karena mereka segera menemukan apa yang mereka cari: konsol game genggam PlayBoy seharga £100 per unit. Tepat saat mereka hendak membawa tiga unit ke kasir, John melihat sebuah penawaran khusus. Jika membeli dua konsol PlayBoyPlusMax model terbaru dan tercanggih seharga £150 per unit, mereka akan mendapatkan satu unit PlayBoy orisinal secara gratis. Mereka dapat membelanjakan jumlah uang yang sama dan mendapatkan barang yang lebih unggul.</p><p>"Kita tidak bisa melakukan itu," kata Margaret. "Itu tidak adil, karena salah satu dari anak kita akan mendapatkan hadiah yang lebih murah daripada yang lain."</p><p>"Tapi Margaret," kata John, yang bersemangat membayangkan bisa meminjam mainan baru putra-putranya, "bagaimana mungkin itu tidak adil? Dengan cara ini, tidak ada satu pun dari mereka yang mendapat hadiah lebih buruk daripada rencana semula, dan dua di antara mereka bahkan mendapat yang jauh lebih baik. Jika kita tidak mengambil tawaran ini, dua anak kita akan berada dalam kondisi yang lebih buruk daripada yang sebenarnya bisa mereka dapatkan."</p><p>"Aku ingin mereka semua setara," jawab Margaret.</p><p>"Bahkan jika itu berarti membuat mereka berada dalam keadaan yang lebih buruk?"</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> A Theory of Justice karya John Rawls (Harvard University Press, 1971)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Banyak orang menganggap kesetaraan (*equality*) sebagai hal yang patut diinginkan, tetapi hanya sedikit orang saat ini yang menerima bahwa kesetaraan harus dikejar dengan segala cara. Hal ini karena tampaknya ada sesuatu yang sengaja dipaksakan dan merugikan jika kita mencapai kesetaraan dengan cara memukul rata ke bawah (*levelling down*). Kita dapat dengan mudah membuat semua orang setara hanya dengan membuat setiap orang menjadi semiskin orang termiskin di masyarakat. Namun itu jelas tindakan yang bodoh karena tidak membantu siapa pun. Orang termiskin tetap sama miskinnya seperti sebelumnya, sementara semua orang lainnya dirugikan.</p><p>Kendati demikian, hanya karena kita menerima bahwa memaksakan kesetaraan tidak selalu bermanfaat, bukan berarti kita harus menerima segala bentuk ketimpangan tanpa mempertanyakannya. Yang perlu kita tanyakan adalah kapan ketimpangan (*inequality*) dapat diterima. Penjelasan John kepada Margaret mengenai mengapa mereka harus memperlakukan putra-putra mereka secara berbeda memberikan satu jawaban: ketimpangan diizinkan apabila tidak ada seorang pun yang dirugikan (*worse off*) sebagai akibatnya, sementara sebagian orang menjadi lebih diuntungkan (*better off*).</p><p>Hal ini sangat mirip dengan apa yang disebut oleh filsuf politik John Rawls sebagai 'prinsip perbedaan' (*difference principle*). Pada intinya, prinsip ini menyatakan bahwa ketimpangan hanya diizinkan jika ketimpangan tersebut menguntungkan pihak yang paling kurang beruntung (*the least well off*). Namun demikian, tidak jelas apakah prinsip ini berlaku untuk Matthew, Mark, dan Luke. Berdasarkan rencana hadiah semula, mereka membentuk sebuah masyarakat mikro tanpa kelas di mana masing-masing berada pada posisi terbaik sekaligus terburuk secara setara. Rencana untuk mengambil paket penawaran PlayBoyPlusMax memang membuat dua anak yang semula berada di kelompok paling kurang beruntung menjadi lebih beruntung, tetapi tidak memberikan bantuan apa pun kepada anak yang satunya. Jadi, apakah tepat jika dikatakan bahwa rencana tersebut menguntungkan pihak yang paling kurang beruntung secara keseluruhan?</p><p>Tentu saja, ada perbedaan penting ketika prinsip ini diterapkan di ranah politik dibandingkan di ranah keluarga. Dalam masyarakat luas, argumen John tampak persuasif secara intuitif. Namun dalam lingkup keluarga, mungkin ada alasan kuat untuk menempatkan prioritas lebih tinggi pada kesetaraan, karena dalam kelompok yang sangat kecil, ketimpangan dirasakan lebih tajam dan dapat memicu kecemburuan serta ketegangan batin. Pertimbangan yang sama ini bagaimanapun meluas ke ranah politik. Sebab salah satu alasan untuk menolak ketimpangan justru adalah dampaknya terhadap kohesi sosial dan harga diri kaum miskin. Sebagaimana telah dikemukakan oleh para psikolog sosial, meskipun secara materi orang-orang tidak menjadi lebih miskin ketika tetangga mereka mendadak kaya tanpa membebani biaya apa pun pada mereka, secara psikologis mereka tetap dapat dirugikan oleh meningkatnya kesadaran akan kesenjangan kekayaan di antara mereka. Memandang kesetaraan dan ketimpangan semata-mata dari kacamata materi dengan demikian bisa menjadi kesalahan fatal, baik dalam politik maupun dalam keluarga.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Dalam menata relasi kekuasaan dan hukum pada skenario "Ketimpangan yang Adil", prinsip mana yang paling utama untuk ditegakkan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Perlindungan maksimal terhadap hak asasi, kebebasan individu, dan kepemilikan pribadi tanpa campur tangan berlebih.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Pemerataan keadilan distributif demi melindungi dan mengangkat martabat kelompok masyarakat paling rentan.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Ketaatan mutlak pada supremasi hukum dan stabilitas negara demi mencegah anarki kekacauan publik.</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Konsensus musyawarah demokratis partisipatif di mana seluruh warga memiliki hak suara setara.</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="007-when-no-one-wins.html" class="related-link-card"><span>№ 007</span> <span>Saat tak ada yang menang</span></a><a href="010-the-veil-of-ignorance.html" class="related-link-card"><span>№ 010</span> <span>Selubung ketidaktahuan</span></a><a href="022-the-lifeboat.html" class="related-link-card"><span>№ 022</span> <span>Sekoci Penyelamat</span></a><a href="055-sustainable-development.html" class="related-link-card"><span>№ 055</span> <span>Pembangunan Berkelanjutan</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="086-art-for-arts-sake.html" class="nav-arrow-btn">&larr; 086. Seni untuk Seni</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="088-total-lack-of-recall.html" class="nav-arrow-btn">088. Amnesia Total &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>009. Bigger Brother - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #009</div>
+      <h1>009. Bigger Brother</h1>
+      
+      <div class="nav-bar">
+  <div><a href="008-good-god.html" class="nav-btn">← 008. Good God</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="010-the-veil-of-ignorance.html" class="nav-btn">010. The veil of ignorance →</a></div>
+</div>
+
+      <div class="content">
+        <p>For the seventy-third series of Big Brother, the producers had introduced a fiendish new toy: Pierre. The show&#x27;s consultant psychologist explained how it would work. &#x27;As you know, the brain is the engine of thought and action, and the brain is entirely physical. Our understanding of the laws of physics is such that we can now accurately predict how people&#x27;s brains will react – and thus how people will think – in response to events in their environment. &#x27;On entering the Big Brother space station, a brain scanner maps the brain states of all the participants. Our supercomputer, Pierre, monitors the various stimuli the contestants are exposed to and is able then to predict what their future behaviour will be. &#x27;Of course, all this is so fiendishly complicated that there are severe limits. That is why the technology works best in a controlled, enclosed environment such as the Big Brother space station, and also why predictions can only be made for a few moments ahead, since tiny errors in predictions soon compound themselves into large ones. But viewers will enjoy seeing the computer predict how the contestants are about to react. In a sense, we will know their minds better than they do themselves.&#x27;</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>The deterministic thesis of the French mathematician Pierre-Simon Laplace (1749–1827)</em>
+</div>
+        <p>The French scientist Pierre Laplace suggested that if we knew both the laws of physics and the location of every particle in the universe, we would be able to predict everything that would come to pass in the future. Quantum theory has shown that to be false since not all causal processes are strictly determined by prior conditions. There is more indeterminacy in the universe than Laplace supposed.</p>
+<p>Nevertheless, quantum effects occur only at the smallest level, and most objects in the world do work as though they were strictly determined by prior causes, just as Laplace thought. It therefore seems possible that we could adopt something less complete than the stance of Laplace&#x27;s all-seeing observer and make more modest predictions. In short, the Big Brother computer is still a theoretical possibility. It could be very unsettling to watch the show with the benefit of Pierre&#x27;s predictions. We would see people behave time and time again exactly as predicted by a computer that had knowledge only of the physical states of their brains and environments. Contestants would be making decisions that the computer calculated they were bound to make. In short, they would appear not to be free agents making autonomous choices, but automata. How should we respond to this prospect? One way is to deny its possibility. Human beings do have free will, and that means no computer could ever do what we imagine Pierre doing. However, this response looks like an example of simply refusing to accept what we don&#x27;t like. We need to know why Pierre is not possible, not merely be told that it isn&#x27;t. The appeal to quantum indeterminacy won&#x27;t do. Even if it is true that quantum theory introduces more unpredictability than our thought experiment has allowed, all it would do is replace an entirely predictable causal process with one which contains unpredictable, random elements. But our actions are no more free if they are the result of random causal processes than if they are the result of strictly determined ones. Free will appears to require that we escape the physical causal chain altogether. And that, it seems, we cannot do. The second response is to accept that Pierre is possible, but argue that free will, in some important sense, is not threatened by it. One possible route is to drive a wedge between the notions of predictability and freedom. We can often predict, for example, what food or drink our friends will order, but we do not suppose that their choice is therefore not free. If that is true, why should we think that being able to predict all of a person&#x27;s behaviour would show that they are not free? But would that really save free will? What is freedom if not the ability to do what you choose, irrespective of what has happened up until the moment of the choice?</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="036-pre-emptive-justice.html" class="see-also-card"><strong>036.</strong> Pre-emptive justice</a>
+<a href="039-the-chinese-room.html" class="see-also-card"><strong>039.</strong> The Chinese Room</a>
+<a href="064-nipping-the-bud.html" class="see-also-card"><strong>064.</strong> Nipping the bud</a>
+<a href="092-autogovernment.html" class="see-also-card"><strong>092.</strong> Autogovernment</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="008-good-god.html" class="nav-btn">← 008. Good God</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="010-the-veil-of-ignorance.html" class="nav-btn">010. The veil of ignorance →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

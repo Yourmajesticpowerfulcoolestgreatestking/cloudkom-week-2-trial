@@ -1,0 +1,20 @@
+# 064. Nipping the bud
+
+[← 063. No know](063-no-know.md) | [Index](README.md) | [065. Soul power →](065-soul-power.md)
+
+---
+
+The president lowered his voice and said, 'What you are suggesting is illegal.' 'Yes indeed, Mr President,' replied the general. 'But you have to ask yourself how best to protect the lives of your citizens. The situation is simple: Tatum is determined both to mount a campaign of ethnic cleansing in his own country and to launch military attacks on us. Our intelligence tells us that he is almost alone in this view and that if we were to take him out, he would be replaced by the far more moderate Nesta.' 'Yes, but you talk about us taking him out. Assassination of a foreign leader is contrary to international law.' The general sighed. 'But Mr President, you must see how simple your choice is. One bullet, followed by a few more as security services clean up afterwards, will be enough to avert a widespread massacre and probable war. I know you don't want the blood of a foreign leader on your hands, but would you prefer to be drowning in the blood of thousands of his, and your own, people?' Morality is a higher authority than the law. That is why we approve of civil disobedience when the state's laws are manifestly unjust and there are no legal ways to oppose them. We might disagree as to what particular actions were justified in the African National Congress's struggle against apartheid, but the idea that South Africa provided ample opportunities for legal protests by the country's blacks is ludicrous. It is not difficult to imagine situations where law-breaking is the right thing to do. It is more important to save life than honour speed limits. You should not give up the pursuit of a dangerous criminal in order to avoid trespassing. It is better to steal than starve to death. If we accept that, then the mere fact that what our President is being asked to do is contrary to international law does not settle the question of whether he should go ahead. The question is rather, are the circumstances so serious that there is no way to avoid a terrible outcome without resorting to illegal acts? If the calculations presented by the general are correct, then it would seem that the assassination would be justified. As the well-worn example runs, if you knew what Hitler would go on to do, would you have killed him in his youth? If not, why do you value his life over those of the six million killed in the Holocaust and countless others in his wars? However, as the overthrow of Saddam Hussein showed, the problem is that intelligence is far from infallible. The fact is that, although in hindsight we might wish we had acted earlier, we can never know for sure what the future will bring. Assassination might prevent ethnic cleansing and war. On the other hand, it might provoke greater unrest, or simply leave someone else to command the killing. The law of unintended consequences needs to be respected. But the President cannot afford the luxury of shrugging his shoulders and saying 'que será, será'. The politician's job is to make decisions based on the best possible estimation of present and future circumstances. The fact that estimates can be wrong is no excuse for inaction. Decisions are never made on the basis of absolute certainty but probability. So the dilemma remains. If Tatum is not assassinated and he goes on to do what is predicted, it would be a weak defence for the President to say, 'Yes, I knew that was probable but I couldn't be sure, so I sat on my hands.' At the same time, he cannot flout international laws regularly on the basis of potentially unreliable information. How then does he reach his decision in this particular case? With great difficulty, for sure.
+
+---
+
+### See Also
+
+- [009. Bigger Brother](009-bigger-brother.md)
+- [036. Pre-emptive justice](036-pre-emptive-justice.md)
+- [050. The good bribe](050-the-good-bribe.md)
+- [077. The scapegoat](077-the-scapegoat.md)
+
+---
+
+[← 063. No know](063-no-know.md) | [Index](README.md) | [065. Soul power →](065-soul-power.md)

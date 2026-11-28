@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>037. Nature the artist - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #037</div>
+      <h1>037. Nature the artist</h1>
+      
+      <div class="nav-bar">
+  <div><a href="036-pre-emptive-justice.html" class="nav-btn">← 036. Pre-emptive justice</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="038-i-am-a-brain.html" class="nav-btn">038. I am a brain →</a></div>
+</div>
+
+      <div class="content">
+        <p>Daphne Stone could not decide what to do with her favourite exhibit. As curator of the art gallery, she had always adored an untitled piece by Henry Moore, only posthumously discovered. She admired the combination of its sensuous contours and geometric balance, which together captured the mathematical and spiritual aspects of nature. At least, that&#x27;s what she thought up until last week, when it was revealed that it wasn&#x27;t a Moore at all. Worse, it wasn&#x27;t shaped by human hand but by wind and rain. Moore had bought the stone to work on, only to conclude that he couldn&#x27;t improve on nature. But when it was found, everyone assumed that Moore must have carved it. Stone was stunned by the discovery and her immediate reaction was to remove the &#x27;work&#x27; from display. But then she realised that this revelation had not changed the stone itself, which still had all the qualities she had admired. Why should her new knowledge of how the stone came to be change her opinion of what it is now, in itself? The idea that we need to understand what an artist wanted to achieve in order to appreciate their works properly has fallen out of fashion since Wimsatt and Beardsley criticised it as the &#x27;intentional fallacy&#x27; in the 1950s. The new orthodoxy was that, once created, art works take on lives of their own, independent of their creators. The artist&#x27;s interpretation of the work has no special authority. The gap between the artist and her work had been opened up many decades before. The idea that artists had to have a hand in creating their work was challenged in 1917, when Duchamp signed and exhibited a urinal. &#x27;Found&#x27; objects, or &#x27;readymades&#x27;, had just as much claim to the status of art as the Mona Lisa. In this historical perspective, it would seem that the fact that Moore didn&#x27;t carve Stone&#x27;s exhibit should not matter. And yet it seems it does. The artist can be separated from her work, but not eliminated altogether.</p>
+<p>Consider the Mona Lisa. Our admiration for it may not depend on knowing what Leonardo had in mind while he was painting it, but it surely is rooted in our knowledge that it is a human artefact. Even with Duchamp&#x27;s urinal, our awareness that it was not created as a work of art but that Duchamp selected it and placed it in the context of art is essential to us seeing it as art. In both cases, the role of human agency is vital. So it is no wonder that it does make a difference to Stone whether or not Moore carved the rock. It doesn&#x27;t change what she sees, but it transforms how she sees it. Does this justify downgrading the rock to &#x27;non-art&#x27;? For sure, there are many forms of appreciation no longer appropriate for it: we cannot admire the skill of its creator, how it fits into his wider oeuvre or vision, how it responded to and shaped the history of sculpture and so on. But we can still appreciate its formal features – its beauty, symmetry, colours and balance – as well as respond to what it suggests to us about nature or sensual experience. Perhaps the problem is simply that art is many faceted, and Stone&#x27;s rock does not share many of art&#x27;s most common features. But if it shares some, and those are among the most important and valuable, why should this matter? If we accept this we then go one step further than Duchamp. First, art was created by artists. Then, with Duchamp, art became only what the artists decreed was art. Finally, art became whatever is seen as art. But if art really is in the eye of the beholder, hasn&#x27;t the very notion of art become so thin as to be meaningless? Surely my deciding that my spice rack is a work of art can&#x27;t just make it art? If art is to mean anything at all, don&#x27;t we need a more rigorous way to distinguish art from non- art?</p>
+        
+        
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="012-picasso-on-the-beach.html" class="see-also-card"><strong>012.</strong> Picasso on the beach</a>
+<a href="048-evil-genius.html" class="see-also-card"><strong>048.</strong> Evil genius</a>
+<a href="066-the-forger.html" class="see-also-card"><strong>066.</strong> The forger</a>
+<a href="086-art-for-arts-sake.html" class="see-also-card"><strong>086.</strong> Art for art&#x27;s sake</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="036-pre-emptive-justice.html" class="nav-btn">← 036. Pre-emptive justice</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="038-i-am-a-brain.html" class="nav-btn">038. I am a brain →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>029. Life dependency - The Pig That Wants to Be Eaten</title>
+  <style>
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #eff6ff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-light: #1e3a8a;
+    --border: #334155;
+    --border-focus: #60a5fa;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 2rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.3rem;
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  text-align: justify;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--accent-light);
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.nav-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.source-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.source-box strong {
+  color: var(--text-primary);
+}
+
+.see-also-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.see-also-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.see-also-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.see-also-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.see-also-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.search-container {
+  margin: 1.5rem 0 2rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.toc-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.collapsible {
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.collapsible-header:hover {
+  background: var(--accent-light);
+}
+
+.collapsible-content {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">The Pig That Wants to Be Eaten • Thought Experiment #029</div>
+      <h1>029. Life dependency</h1>
+      
+      <div class="nav-bar">
+  <div><a href="028-the-nightmare-scenario.html" class="nav-btn">← 028. The nightmare scenario</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="030-memories-are-made-of-this.html" class="nav-btn">030. Memories are made of this →</a></div>
+</div>
+
+      <div class="content">
+        <p>Dick had made a mistake, but surely the price he was paying was too high. He of course knew that level six of the hospital was a restricted area. But after he had drunk one too many glasses of wine with his colleagues at the finance department Christmas party, he had inadvertently staggered out of the elevator on the sixth floor and passed out on one of the empty beds. When he woke up he discovered to his horror that he had been mistaken for a volunteer in a new life- saving procedure. Patients who required vital organ transplants to survive were being hooked up to volunteers, whose own vital organs kept both alive. This would continue until a donor organ could be found, which was usually around nine months later. Dick quickly called over a nurse to explain the mistake, who in turn brought over a worried-looking doctor. &#x27;I understand your anger,&#x27; explained the doctor, &#x27;but you did behave irresponsibly, and now you are in this position, the brutal truth is that if we disconnect you, the world-renowned violinist who depends on you will die. You would in fact be murdering him.&#x27; &#x27;But you have no right!&#x27; protested Dick. &#x27;Even if he dies without me, how can you force me to give up nine months of my life to save him?&#x27; &#x27;I think the question you should be asking,&#x27; said the doctor sternly, &#x27;is how you could choose to end this violinist&#x27;s life.&#x27;</p>
+        <div class="source-box">
+  <strong>Source:</strong> <em>&#x27;A defense of abortion&#x27; by Judith Jarvis Thomson, in Philosophy and Public Affairs 1 (1971)</em>
+</div>
+        <p>and widely anthologised A pretty fanciful scenario, you might think. But think again. Someone makes a mistake, even though they should know better, possibly because they had too much to drink. As a consequence, a second life becomes dependent on their body for nine months, after which time it becomes independent. Dick&#x27;s predicament mirrors quite closely an unplanned pregnancy. The most crucial parallel is that, in both cases, in order to free themselves from their unwanted role as a human life-support machine, both the pregnant woman and Dick have to do something which will lead to the death of the being dependent on them. How you think Dick should behave therefore has consequences for how you think the pregnant woman should behave. Many would think that it is unfair to demand that Dick stay connected to the violinist for nine months. It would be very good of him if he did, but we cannot demand of anyone that they put their own lives on hold for so long in the service of others. Although it is true that the violinist would die without Dick, it is too much to say that Dick therefore is a murderer if we assert his right to liberty. If Dick is entitled to disconnect himself, then why isn&#x27;t the pregnant woman entitled to abort her foetus? Indeed, it may seem that she has more right to do so than Dick has to disconnect himself. First, it is not just nine months of pregnancy that she will have to deal with: the birth of her child will create a responsibility for life. Second, she will not be ending the life of someone fully grown with a talent and prospects ahead of him, but – in the first few months of pregnancy at least – a mere potential person that has no awareness of self or environment. The parallels provide a way for pro-abortionists to tackle head-on the accusation that abortion results in killing by claiming that, nonetheless, the pregnant woman has a right to end the foetus&#x27;s life. Of course, arguments can be made on the other side. The foetus is helpless, it is said, which is more reason, not less, to protect it. The inconvenience to the pregnant woman is much less than that to the effectively imprisoned and immobilised Dick. And it can even be claimed that Dick is obliged to stay connected to the violinist for nine months. Sometimes a combination of irresponsible behaviour and bad luck results in serious consequences which we cannot just walk away from. Perhaps, then, Dick&#x27;s dilemma is just as difficult as that of the pregnant woman and so makes it no clearer to us at all.</p>
+      </div>
+
+      <div class="see-also-section">
+  <div class="see-also-title">See Also:</div>
+  <div class="see-also-grid">
+    <a href="015-ordinary-heroism.html" class="see-also-card"><strong>015.</strong> Ordinary heroism</a>
+<a href="053-double-trouble.html" class="see-also-card"><strong>053.</strong> Double trouble</a>
+<a href="071-life-support.html" class="see-also-card"><strong>071.</strong> Life support</a>
+<a href="089-kill-and-let-die.html" class="see-also-card"><strong>089.</strong> Kill and let die</a>
+  </div>
+</div>
+
+      <div class="nav-bar">
+  <div><a href="028-the-nightmare-scenario.html" class="nav-btn">← 028. The nightmare scenario</a></div>
+  <div><a href="index.html" class="nav-btn">☰ Index</a></div>
+  <div><a href="030-memories-are-made-of-this.html" class="nav-btn">030. Memories are made of this →</a></div>
+</div>
+    </div>
+    <footer>
+      The Pig That Wants to Be Eaten by Julian Baggini
+    </footer>
+  </div>
+</body>
+</html>

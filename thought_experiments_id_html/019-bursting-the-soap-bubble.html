@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>019. Meletuskan gelembung sabun — Babi yang Ingin Dimakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-accent-soft: #FAF6F0;
+      --bg-accent-border: #E8E1D5;
+      --text-main: #141518;
+      --text-body: #2B2D33;
+      --text-muted: #62656F;
+      --border-crisp: #E6E2D8;
+      --primary: #A83220;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-crisp);
+      padding: 1rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .portal-link:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #FDF7F0;
+      color: #945800;
+      border: 1px solid #EAD6B8;
+    }
+    .article-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3.5rem 3.5rem 6.5rem;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 4.5rem;
+      align-items: flex-start;
+    }
+    .sidebar-meta {
+      position: sticky;
+      top: 2rem;
+    }
+    .main-text-column {
+      max-width: 920px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+    .en-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+    .scenario-block {
+      background: var(--bg-accent-soft);
+      border: 1.5px solid var(--bg-accent-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 2.25rem 2.65rem;
+      margin-bottom: 2.65rem;
+    }
+    .scenario-block p {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-main);
+      line-height: 1.82;
+      margin-bottom: 1.15rem;
+    }
+    .scenario-block p:last-child { margin-bottom: 0; }
+    .citation-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-crisp);
+      padding: 1rem 1.45rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 2.85rem;
+    }
+    .commentary-wrap p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.92;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.65rem;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .quiz-option-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .option-letter-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .related-link-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      gap: 0.65rem;
+    }
+    .nav-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-crisp);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-arrow-btn:hover {
+      background: var(--text-main);
+      color: #FFF;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-crisp);
+    }
+    @media(max-width:1080px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .sidebar-meta { position: static; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .top-nav-bar { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav-bar">
+    <a href="index.html#019" class="portal-link">&larr; Kembali ke Portal Interaktif</a>
+    <span class="cat-badge">Epistemologi & Realitas</span>
+  </div>
+
+  <div class="article-wrap">
+    <aside class="sidebar-meta">
+      <div style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:0.5rem;">№ 019</div>
+      <h1>Meletuskan gelembung sabun</h1>
+      <div class="en-title">Judul Asli: "Bursting the soap bubble" &bull; Julian Baggini</div>
+
+      <div style="background:var(--bg-base);border:1px solid var(--border-crisp);padding:1.35rem;border-radius:8px;font-size:0.88rem;display:flex;flex-direction:column;gap:0.65rem;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Waktu Baca:</span> <strong>4 mnt</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-muted);">
+          <span>Jumlah Kata:</span> <strong>713 kata</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-text-column">
+      <div class="scenario-block">
+        <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;margin-bottom:0.95rem;">Skenario Eksperimen Pikiran</div>
+        <p>Para anggota sekte Weatherfield yang ganjil menjalani kehidupan yang sangat terasing di St Hilda Hogden House. Seluruh anggota kecuali sang pemimpin dilarang berhubungan dengan dunia luar dan diajarkan bahwa realitas sejati adalah dunia yang digambarkan dalam sinetron opera sabun (*soap opera*)—satu-satunya tayangan televisi yang diizinkan untuk mereka tonton. Bagi kaum Weatherfield, begitu mereka dikenal, *Coronation Street*, *The Bold and the Beautiful*, *EastEnders*, dan *Neighbours* bukanlah karya fiksi melainkan film dokumenter kehidupan nyata (*fly-on-the-wall documentaries*). Dan karena sebagian besar anggota lahir di dalam komune tersebut, kepura-puraan ini tidak sulit untuk dipertahankan.</p><p>Namun pada suatu hari, seorang pengikut bernama Kenneth, yang memang selalu memiliki sedikit sifat pemberontak, memutuskan untuk meninggalkan kediaman Hogden dan mengunjungi tempat-tempat yang begitu sering ia lihat di kotak altar. Hal ini, tentu saja, dilarang keras. Namun Kenneth berhasil melarikan diri.</p><p>Apa yang ia jumpai membuatnya terperangah. Kejutan terbesar datang ketika ia berhasil sampai ke *Coronation Street* dan mendapati bahwa tempat itu sama sekali tidak berada di Weatherfield, melainkan sekadar set panggung di Granada Studios. Namun ketika ia diam-diam kembali ke kediaman Hogden dan menceritakan temuannya kepada sesama pengikut, ia justru dicap sebagai orang gila.</p><p>"Kau seharusnya tidak pernah pergi ke sana," kata mereka kepadanya. "Di luar sana tidak aman. Pikiranmu sedang mempermainkanmu!" Dan bersamaan dengan itu, mereka mengusirnya dari komune dan melarangnya untuk kembali masuk selamanya.</p>
+      </div>
+
+      <div class="citation-block"><strong>Sumber Teks:</strong> Alegori gua dalam The Republic karya Plato (360 SM)</div>
+
+      <div class="commentary-wrap">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.5rem;border-bottom:1.5px solid var(--border-crisp);padding-bottom:0.5rem;">Analisis & Refleksi Filosofis</div>
+        <p>Kisah kaum Weatherfield ini jelas merupakan sebuah alegori. Namun apa yang diwakili oleh berbagai unsur di dalamnya? Ada banyak cara untuk menafsirkan perumpamaan ini.</p><p>Ada pihak yang mengklaim bahwa dunia pengalaman sehari-hari adalah sebuah ilusi, dan bahwa pintu menuju dunia nyata hanya dapat disingkapkan melalui obat-obatan sakral atau praktik meditasi. Orang-orang yang mengaku telah melihat kebenaran sejati melalui jalan ini biasanya dicap sebagai pecandu atau orang aneh; namun mereka menganggap kitalah yang bodoh, karena kita terperangkap di dalam dunia pengalaman indrawi yang terbatas.</p><p>Dalam tataran yang lebih lumrah, kaum Weatherfield di dunia nyata adalah mereka yang tidak pernah mempertanyakan apa yang diberitahukan kepada mereka, dan menelan mentah-mentah segala sesuatu yang disajikan kehidupan tanpa sikap kritis. Mereka mungkin tidak secara harfiah percaya bahwa opera sabun adalah kenyataan, tetapi mereka menerima begitu saja pandangan umum yang diwariskan, apa yang mereka baca di surat kabar, dan apa yang mereka tonton di televisi. Apa tepatnya pandangan ini bergantung pada bagaimana mereka disosialisasikan. Sebagai contoh, sebagian orang menganggap gila jika ada yang meyakini bahwa Presiden Amerika Serikat bisa bersalah atas tindakan terorisme. Yang lain menganggap sama gilanya untuk menyatakan bahwa, sebenarnya, sang presiden adalah orang yang cukup cerdas.</p><p>Hal ini memunculkan pertanyaan tentang apa padanan nyata dari St Hilda Hogden House di dunia kita. Kita umumnya tidak mengurung diri kita dengan dinding bata dan semen, namun kita membatasi jangkauan pengalaman kita dengan cara-cara yang jauh lebih halus. Jika Anda hanya pernah membaca satu surat kabar saja, Anda sedang membatasi ruang intelektual yang Anda huni secara drastis. Jika Anda hanya pernah mendiskusikan politik dengan orang-orang yang memiliki pandangan serupa dengan Anda, Anda sedang mendirikan pagar metaforis lainnya di sekeliling dunia kecil Anda. Jika Anda tidak pernah mencoba memandang dunia dari sudut pandang orang lain, apalagi berjalan satu mil dengan kaki telanjang mereka, Anda sekali lagi menolak untuk melihat melampaui dinding dunia kecil nan nyaman yang Anda bangun untuk diri Anda sendiri.</p><p>Barangkali kesulitan terbesar yang kita hadapi dalam hal ini adalah mengenali sosok Kenneth di dalam diri kita. Bagaimana kita membedakan antara orang-orang bodoh yang terdelusi dengan pandangan dunia yang gila, dan mereka yang benar-benar telah menemukan dimensi kehidupan tak kasat mata yang luput dari pandangan kita? Kita tidak bisa memberikan kelonggaran prasangka baik (*benefit of the doubt*) kepada setiap orang yang mengklaim telah mengakses kebenaran tersembunyi. Salah satu alasannya, karena mereka semua mengklaim hal-hal yang saling bertentangan, sehingga mustahil semuanya benar. Namun jika kita menolak mereka semua begitu saja dengan tergesa-gesa, kita berisiko menjadi seperti kaum Weatherfield yang naif dan dungu: ditakdirkan untuk menerima kehidupan yang penuh ilusi alih-alih merengkuh realitas sejati.</p>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem;">Uji Pendirian Filosofis Anda</div>
+        <div class="quiz-question">Menghadapi problem keraguan dan realitas dalam "Meletuskan gelembung sabun", bagaimana cara kita dapat memastikan kebenaran klaim pengetahuan?</div>
+        <div class="quiz-options-grid"><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">A</div>
+                <div class="option-text-content">Melalui analisis nalar kritis, deduksi logis, dan pembuktian prinsip dasar yang aksiomatis (Rasionalisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">B</div>
+                <div class="option-text-content">Melalui observasi empiris, data indrawi, dan uji eksperimen langsung yang terukur (Empirisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">C</div>
+                <div class="option-text-content">Kita harus menunda penilaian karena semua persepsi indrawi rentan terhadap ilusi dan bias (Skeptisisme).</div>
+              </div>
+            </div><div class="quiz-option-card">
+              <div class="option-top-row">
+                <div class="option-letter-badge">D</div>
+                <div class="option-text-content">Kebenaran diukur dari kegunaan praktis dan keberhasilan penerapannya dalam kehidupan nyata (Pragmatisme).</div>
+              </div>
+            </div></div>
+      </div>
+
+      <div style="margin-top:3.5rem;padding-top:2rem;border-top:1.5px solid var(--border-crisp);">
+        <div style="font-family:var(--font-sans);font-size:0.88rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Gagasan Terkait</div>
+        <div class="related-grid"><a href="001-the-evil-demon.html" class="related-link-card"><span>№ 001</span> <span>Iblis jahat</span></a><a href="049-the-hole-in-the-sum-of-the-parts.html" class="related-link-card"><span>№ 049</span> <span>Celah dalam jumlah keseluruhan bagian</span></a><a href="051-living-in-a-vat.html" class="related-link-card"><span>№ 051</span> <span>Hidup dalam wadah</span></a><a href="061-mozzarella-moon.html" class="related-link-card"><span>№ 061</span> <span>Bulan mozzarella</span></a></div>
+      </div>
+
+      <div class="nav-footer">
+        <a href="018-rationality-demands.html" class="nav-arrow-btn">&larr; 018. Tuntutan rasionalitas</a>
+        <a href="index.html" class="nav-arrow-btn">Daftar Isi Lengkap</a>
+        <a href="020-condemned-to-life.html" class="nav-arrow-btn">020. Dikutuk untuk hidup &rarr;</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
